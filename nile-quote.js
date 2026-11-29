@@ -143,7 +143,7 @@
       Array.prototype.forEach.call(sel.options, function (o) { if (o.text === category) sel.value = o.text; });
     }
     if (date) form.querySelector('#ncq-date').value = date;
-    if (occasion) setOccasion(occasion);
+    if (occasion != null) setOccasion(occasion);
     lastFocus = document.activeElement;
     overlay.hidden = false;
     document.documentElement.classList.add('ncq-open');
@@ -209,7 +209,7 @@
     var a = e.target.closest('[data-quote]');
     if (!a) return;
     e.preventDefault();
-    open(a.getAttribute('data-category'), null, a.getAttribute('data-occasion'));
+    open(a.getAttribute('data-category'), null, a.getAttribute('data-occasion') || '');
   });
 
   // Quick start bar under the hero: carries the chosen category and date into the form

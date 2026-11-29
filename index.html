@@ -496,6 +496,9 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 @media (min-width:700px) and (max-width:1023px){.gl-col .cats.ncs-fun .cat{flex-direction:column;justify-content:center;text-align:center;padding:12px 8px 24px;gap:6px}.gl-col .cats.ncs-fun .cat img{flex:0 0 auto;width:auto;height:46px}.gl-col .cats.ncs-fun .cat h3{font-size:14px}.gl-col .cats.ncs-fun .cat::after{inset:auto auto 6px 50%;transform:translateX(-50%)}.ncs-shop-lead{font-size:16px}}
 @media (min-width:700px){body[data-layout="c"] .gl-first:has(.wc-stage.wc-open) .gl-block[data-b="shop"]{height:auto!important;position:sticky!important;top:90px}body[data-layout="c"] .gl-first:has(.wc-stage.wc-open) .ncs-shop-card{flex:0 0 auto;min-height:432px}}
 @media (max-width:699px){.gl-tabs button{flex-direction:row;gap:8px;min-height:60px;padding:6px 8px}.gl-tabs button::before{flex:0 0 auto;width:auto;height:36px;aspect-ratio:1.3}#glTabR::before{aspect-ratio:2.03}}
+
+/* optimize: tighter phone shop cards so the music box clears them */
+@media (max-width:699px){.gl-col .cats.ncs-fun .cat{min-height:120px!important;padding:10px 8px 22px;gap:6px}.gl-col .cats.ncs-fun .cat img{height:48px}.ncs-shop-lead{font-size:17px;margin:2px 0 8px}}
 </style>
 </head>
 <body data-layout="c">
@@ -634,22 +637,22 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 <div id="glBlocks">
   <div class="gl-block" data-b="shop" id="shop">
     <div class="gl-head"><p class="eyebrow" data-a="Shop" data-c="Everyday" data-bb="Every Occasion"></p><h2 data-a="Shop <em>collections</em>" data-c="Everyday gift <em>shop</em>" data-bb="For <em>every occasion</em>"></h2></div>
-    <div class="ncs-shop-card"><div class="ncs-shop-crest"><img src="logo-shop.webp" alt="Nile Crafted Studio everyday shop" width="720" height="354"><span>Everyday Gifts</span></div><p class="ncs-shop-lead">Custom T-shirts, mugs, gifts &amp; more, all year round</p>
+    <div class="ncs-shop-card"><div class="ncs-shop-crest"><img src="logo-shop.webp" alt="Nile Crafted Studio everyday shop" width="560" height="275"><span>Everyday Gifts</span></div><p class="ncs-shop-lead">Custom T-shirts, mugs, gifts &amp; more, all year round</p>
     <div class="cats gl-cats ncs-fun" id="glCats"><a class="cat cat-bridal" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding">
         <img src="logo.jpg" alt="Nile Crafted Studio gold monogram with blush flowers" loading="lazy">
         <div class="cat-body"><div><h3>Bridal &amp; Bridal<br>Party Gifts</h3><span class="eyebrow">Start Yours &rarr;</span></div>
           <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
       </a><a class="cat ncs-f-k" href="#custom-orders" data-quote data-category="Events &amp; Celebrations" data-occasion="Birthday">
-        <img src="ic-balloon.webp" alt="" width="300" height="565" loading="lazy">
+        <img src="ic-balloon.webp" alt="" width="200" height="377" loading="lazy">
         <div class="cat-body"><div><h3>Birthdays &amp; Celebrations</h3></div></div>
       </a><a class="cat ncs-f-b" href="#apparel">
-        <img src="ic-shirt.webp" alt="" width="300" height="280" loading="lazy">
+        <img src="ic-shirt.webp" alt="" width="200" height="187" loading="lazy">
         <div class="cat-body"><div><h3>Personalized Apparel</h3></div></div>
       </a><a class="cat ncs-f-p" href="#custom-orders" data-quote data-category="Gifts &amp; Keepsakes">
-        <img src="ic-gift.webp" alt="" width="300" height="383" loading="lazy">
+        <img src="ic-gift.webp" alt="" width="200" height="255" loading="lazy">
         <div class="cat-body"><div><h3>Gifts &amp; Keepsakes</h3></div></div>
       </a><a class="cat ncs-f-g" href="#custom-orders" data-quote data-category="Business &amp; Group Orders">
-        <img src="ic-mug.webp" alt="" width="300" height="310" loading="lazy">
+        <img src="ic-mug.webp" alt="" width="200" height="207" loading="lazy">
         <div class="cat-body"><div><h3>Business &amp; Group Orders</h3></div></div>
       </a></div></div>
   </div>
@@ -897,7 +900,7 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
   </button>
 
   <script src="site.js?v=20261024b" defer></script>
-  <script src="nile-quote.js?v=20261105" defer></script>
+  <script src="nile-quote.js?v=20261129" defer></script>
   <script src="nile-apparel.js?v=20261105" defer></script>
   <script src="nile-musicbox.js?v=20261102b" defer></script>
   <script src="nile-carriage.js?v=20261031" defer></script>
