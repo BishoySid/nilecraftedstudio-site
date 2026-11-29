@@ -490,6 +490,12 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 @media (min-width:700px){body[data-layout="c"] .gl-first .gl-block[data-b="shop"]{height:100%!important;position:static!important}}
 @media (max-width:720px){.music-btn.egg-ready{width:54px;height:70px;right:6px}}
 @media (max-width:699px){.gl-crest-logo img.ncs-main.ncs-lotus{height:26px!important;width:26px!important}.ncs-wed-crest img{width:72px}.ncs-wed-crest b{font-size:17px}.gl-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:6px 4px;font-size:18px}.gl-tabs button::before{content:"";display:block;width:100%;height:42px;background:center/contain no-repeat}#glTabL::before{background-image:url(mark-weddings.webp)}#glTabR::before{background-image:url(logo-shop.webp)}.gl-tabs button[aria-selected="false"]::before{opacity:.7}.ncs-shop-card{min-height:0;padding:14px 12px}.ncs-shop-crest img{height:62px}.gl-col .cats.ncs-fun .cat{flex-direction:column;justify-content:center;text-align:center;min-height:138px!important;padding:14px 8px 24px;gap:8px}.gl-col .cats.ncs-fun .cat img{flex:0 0 auto;width:auto;height:54px}.gl-col .cats.ncs-fun .cat h3{font-size:15px}.gl-col .cats.ncs-fun .cat::after{inset:auto auto 6px 50%;transform:translateX(-50%)}}
+
+/* polish: tablet tiles, open carriage, compact phone tabs */
+.gl-col .cats.ncs-fun .cat h3{text-wrap:balance;overflow-wrap:break-word}
+@media (min-width:700px) and (max-width:1023px){.gl-col .cats.ncs-fun .cat{flex-direction:column;justify-content:center;text-align:center;padding:12px 8px 24px;gap:6px}.gl-col .cats.ncs-fun .cat img{flex:0 0 auto;width:auto;height:46px}.gl-col .cats.ncs-fun .cat h3{font-size:14px}.gl-col .cats.ncs-fun .cat::after{inset:auto auto 6px 50%;transform:translateX(-50%)}.ncs-shop-lead{font-size:16px}}
+@media (min-width:700px){body[data-layout="c"] .gl-first:has(.wc-stage.wc-open) .gl-block[data-b="shop"]{height:auto!important;position:sticky!important;top:90px}body[data-layout="c"] .gl-first:has(.wc-stage.wc-open) .ncs-shop-card{flex:0 0 auto;min-height:432px}}
+@media (max-width:699px){.gl-tabs button{flex-direction:row;gap:8px;min-height:60px;padding:6px 8px}.gl-tabs button::before{flex:0 0 auto;width:auto;height:36px;aspect-ratio:1.3}#glTabR::before{aspect-ratio:2.03}}
 </style>
 </head>
 <body data-layout="c">
@@ -635,16 +641,16 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
           <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
       </a><a class="cat ncs-f-k" href="#custom-orders" data-quote data-category="Events &amp; Celebrations" data-occasion="Birthday">
         <img src="ic-balloon.webp" alt="" width="300" height="565" loading="lazy">
-        <div class="cat-body"><div><h3>Birthdays &amp;<br>Celebrations</h3></div></div>
+        <div class="cat-body"><div><h3>Birthdays &amp; Celebrations</h3></div></div>
       </a><a class="cat ncs-f-b" href="#apparel">
         <img src="ic-shirt.webp" alt="" width="300" height="280" loading="lazy">
-        <div class="cat-body"><div><h3>Personalized<br>Apparel</h3></div></div>
+        <div class="cat-body"><div><h3>Personalized Apparel</h3></div></div>
       </a><a class="cat ncs-f-p" href="#custom-orders" data-quote data-category="Gifts &amp; Keepsakes">
         <img src="ic-gift.webp" alt="" width="300" height="383" loading="lazy">
-        <div class="cat-body"><div><h3>Gifts &amp;<br>Keepsakes</h3></div></div>
+        <div class="cat-body"><div><h3>Gifts &amp; Keepsakes</h3></div></div>
       </a><a class="cat ncs-f-g" href="#custom-orders" data-quote data-category="Business &amp; Group Orders">
         <img src="ic-mug.webp" alt="" width="300" height="310" loading="lazy">
-        <div class="cat-body"><div><h3>Business &amp;<br>Group Orders</h3></div></div>
+        <div class="cat-body"><div><h3>Business &amp; Group Orders</h3></div></div>
       </a></div></div>
   </div>
   <div class="gl-block" data-b="steps" id="custom-orders">
