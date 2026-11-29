@@ -455,7 +455,18 @@
   </style>
   <link rel="stylesheet" href="golden.css?v=20261106">
   <link rel="stylesheet" href="nile-polish.css?v=20261108">
-<style id="ncs-main-logo">.gl-crest-logo img.ncs-main{width:auto;height:clamp(84px,8vw,108px);max-width:none}@media (min-width:1700px){.gl-crest-logo img.ncs-main{width:auto;height:120px}}@media (min-width:2200px){.gl-crest-logo img.ncs-main{width:auto;height:140px}}@media (max-width:699px){.gl-crest-logo img.ncs-main{width:min(250px,70vw);height:auto}}@media (max-width:560px) and (max-height:790px){.gl-crest-logo img.ncs-main{width:min(220px,64vw);height:auto}}@media (max-height:500px){.gl-crest-logo img.ncs-main{width:auto;height:56px}}.ncs-wed-crest{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 0 4px}.ncs-wed-crest img{width:70px;height:auto;display:block}.ncs-wed-crest b{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:17px;line-height:1.15;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#c9992a;background:linear-gradient(180deg,#ddb037 0%,#e9c14c 35%,#e2b740 70%,#bb8d1e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(93,63,9,.6))}.ncs-wed-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#6b4a0c}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 250px)*1.733))}@media (max-width:699px){.ncs-wed-crest img{width:60px}.ncs-wed-crest b{font-size:15px}.ncs-wed-crest span{font-size:8px}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 196px)*1.733))}}</style>
+<style id="ncs-main-logo">.gl-crest-logo img.ncs-main{width:auto;height:clamp(84px,8vw,108px);max-width:none}@media (min-width:1700px){.gl-crest-logo img.ncs-main{width:auto;height:120px}}@media (min-width:2200px){.gl-crest-logo img.ncs-main{width:auto;height:140px}}@media (max-width:699px){.gl-crest-logo img.ncs-main{width:min(250px,70vw);height:auto}}@media (max-width:560px) and (max-height:790px){.gl-crest-logo img.ncs-main{width:min(220px,64vw);height:auto}}@media (max-height:500px){.gl-crest-logo img.ncs-main{width:auto;height:56px}}.ncs-wed-crest{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 0 4px}.ncs-wed-crest img{width:70px;height:auto;display:block}.ncs-wed-crest b{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:17px;line-height:1.15;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#c9992a;background:linear-gradient(180deg,#ddb037 0%,#e9c14c 35%,#e2b740 70%,#bb8d1e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(93,63,9,.6))}.ncs-wed-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#6b4a0c}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 250px)*1.733))}@media (max-width:699px){.ncs-wed-crest img{width:60px}.ncs-wed-crest b{font-size:15px}.ncs-wed-crest span{font-size:8px}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 196px)*1.733))}}
+/* side logo in header, lotus icon in centre band */
+header .brand{display:flex;align-items:center}
+header .brand img.ncs-side{display:block!important;width:auto!important;height:46px!important;max-width:none;opacity:1!important;transition:none!important}
+header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.gl-crest{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important;box-shadow:0 3px 0 -1px #1f5aa6}
+.gl-crest-logo{display:flex!important;align-items:center;gap:12px}
+.gl-crest-logo:before,.gl-crest-logo:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,rgba(200,150,42,0),#c8962a)}
+.gl-crest-logo:after{transform:scaleX(-1)}
+.gl-crest-logo img.ncs-main.ncs-lotus{height:38px!important;width:38px!important}
+@media (max-width:699px){header .brand img.ncs-side{height:40px!important}.gl-crest-logo img.ncs-main.ncs-lotus{height:30px!important;width:30px!important}.gl-crest-logo:before,.gl-crest-logo:after{width:28px}}
+</style>
 </head>
 <body data-layout="c">
   <a class="skip" href="#main">Skip to content</a>
@@ -468,8 +479,8 @@
   <header id="top">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="Nile Crafted Studio home">
-        <img src="mark-lotus.webp" alt="" width="58" height="58">
-        <span>Nile Crafted Studio</span>
+        <img class="ncs-side" src="logo-main.webp" alt="Nile Crafted Studio" width="960" height="274">
+        <span class="ncs-hide">Nile Crafted Studio</span>
       </a>
 
       <ul class="menu" id="menu">
@@ -508,7 +519,7 @@
 
 <div class="gl-crest">
   <h1 class="gl-crest-l">Made with Heart</h1>
-  <a class="gl-crest-logo" href="#top" aria-label="Nile Crafted Studio home"><img class="ncs-main" src="logo-main.webp" alt="Nile Crafted Studio" width="960" height="274"></a>
+  <a class="gl-crest-logo" href="#top" aria-label="Nile Crafted Studio home"><img class="ncs-main ncs-lotus" src="mark-lotus.webp" alt="Nile Crafted Studio" width="256" height="256"></a>
   <p class="gl-crest-r gl-crest-h"><em>Designed for Your Story</em></p>
 </div>
 <div id="glFeatTop"><section class="features" aria-label="Why shop with us">
