@@ -499,6 +499,12 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 
 /* optimize: tighter phone shop cards so the music box clears them */
 @media (max-width:699px){.gl-col .cats.ncs-fun .cat{min-height:120px!important;padding:10px 8px 22px;gap:6px}.gl-col .cats.ncs-fun .cat img{height:48px}.ncs-shop-lead{font-size:17px;margin:2px 0 8px}}
+
+/* shop card titles never break mid-word */
+.gl-col .cats.ncs-fun .cat h3{overflow-wrap:normal;font-size:clamp(15px,1.25vw,18px)}
+@media (min-width:700px) and (max-width:1279px){.gl-col .cats.ncs-fun .cat{flex-direction:column;justify-content:center;text-align:center;padding:12px 8px 24px;gap:6px}.gl-col .cats.ncs-fun .cat img{flex:0 0 auto;width:auto;height:52px}.gl-col .cats.ncs-fun .cat h3{font-size:15px}.gl-col .cats.ncs-fun .cat::after{inset:auto auto 6px 50%;transform:translateX(-50%)}}
+@media (min-width:700px) and (max-width:899px){.gl-col .cats.ncs-fun .cat h3{font-size:13.5px}.gl-col .cats.ncs-fun .cat img{height:44px}}
+@media (max-width:699px){.gl-col .cats.ncs-fun .cat h3{font-size:15px}}
 </style>
 </head>
 <body data-layout="c">
