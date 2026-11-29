@@ -466,6 +466,30 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 .gl-crest-logo:after{transform:scaleX(-1)}
 .gl-crest-logo img.ncs-main.ncs-lotus{height:38px!important;width:38px!important}
 @media (max-width:699px){header .brand img.ncs-side{height:40px!important}.gl-crest-logo img.ncs-main.ncs-lotus{height:30px!important;width:30px!important}.gl-crest-logo:before,.gl-crest-logo:after{width:28px}}
+
+/* two brands, one studio: weddings + everyday shop */
+.ncs-wed-crest img{width:84px}.ncs-wed-crest b{font-size:19px}
+.gl-crest-logo img.ncs-main.ncs-lotus{height:28px!important;width:28px!important}
+.gl-quicklinks{display:none!important}
+.ncs-quiet{font-family:var(--sans);font-size:13px;color:#6e5644;margin:12px 0 0;text-align:center}.ncs-quiet a{color:#8a5f26;border-bottom:1px solid #c9a463;padding-bottom:1px}
+.ncs-shop-card{box-sizing:border-box;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:14px 16px 16px;border-radius:28px;border:1px solid #e3d5c6;background:radial-gradient(at 50% 46%,#fffaf2 0%,#f7f0e8 50%,#e9d6bf 100%)}
+.ncs-shop-crest{display:flex;flex-direction:column;align-items:center;margin:0 0 2px}.ncs-shop-crest img{display:block;width:auto;height:72px}
+.ncs-shop-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#6b4a0c}
+.ncs-shop-lead{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.2;color:#6e5644;margin:4px 0 10px;text-align:center}
+.ncs-shop-card .cats.ncs-fun{flex:1 1 auto!important;width:100%;min-height:0;gap:10px!important;grid-auto-rows:1fr!important}
+.gl-col .cats.ncs-fun .cat-bridal{display:none!important}
+.gl-col .cats.ncs-fun .cat{aspect-ratio:auto!important;min-height:0!important;border:1.5px dashed #c9a463;border-radius:18px;color:#3b2a1e;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:12px 30px 12px 14px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.gl-col .cats.ncs-fun .cat::after{content:"\2192";inset:auto 12px 9px auto;background:none;color:#a87a3d;font:16px/1 var(--sans)}
+.gl-col .cats.ncs-fun .ncs-f-k{background:#f6eaf0}.gl-col .cats.ncs-fun .ncs-f-b{background:#eaf3f7}.gl-col .cats.ncs-fun .ncs-f-p{background:#f8ebe2}.gl-col .cats.ncs-fun .ncs-f-g{background:#eef4e6}
+.gl-col .cats.ncs-fun .cat img{position:static;flex:0 0 32%;width:32%;height:auto;max-height:84px;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.gl-col .cats.ncs-fun .cat:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 12px 22px -16px rgba(60,40,28,.6)}
+.gl-col .cats.ncs-fun .cat:hover img{transform:scale(1.07) rotate(3deg)}
+.gl-col .cats.ncs-fun .cat-body{position:static;display:block;padding:0;min-width:0}
+.gl-col .cats.ncs-fun .cat h3{font-family:var(--serif);font-weight:500;font-size:clamp(15px,1.45vw,18px);line-height:1.1;letter-spacing:.02em;text-transform:uppercase;color:#3b2a1e}
+.music-btn.egg-ready{width:84px;height:109px}
+@media (min-width:700px){body[data-layout="c"] .gl-first .gl-block[data-b="shop"]{height:100%!important;position:static!important}}
+@media (max-width:720px){.music-btn.egg-ready{width:54px;height:70px;right:6px}}
+@media (max-width:699px){.gl-crest-logo img.ncs-main.ncs-lotus{height:26px!important;width:26px!important}.ncs-wed-crest img{width:72px}.ncs-wed-crest b{font-size:17px}.gl-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:86px;padding:6px 4px;font-size:18px}.gl-tabs button::before{content:"";display:block;width:100%;height:42px;background:center/contain no-repeat}#glTabL::before{background-image:url(mark-weddings.webp)}#glTabR::before{background-image:url(logo-shop.webp)}.gl-tabs button[aria-selected="false"]::before{opacity:.7}.ncs-shop-card{min-height:0;padding:14px 12px}.ncs-shop-crest img{height:62px}.gl-col .cats.ncs-fun .cat{flex-direction:column;justify-content:center;text-align:center;min-height:138px!important;padding:14px 8px 24px;gap:8px}.gl-col .cats.ncs-fun .cat img{flex:0 0 auto;width:auto;height:54px}.gl-col .cats.ncs-fun .cat h3{font-size:15px}.gl-col .cats.ncs-fun .cat::after{inset:auto auto 6px 50%;transform:translateX(-50%)}}
 </style>
 </head>
 <body data-layout="c">
@@ -603,28 +627,25 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 
 <div id="glBlocks">
   <div class="gl-block" data-b="shop" id="shop">
-    <div class="gl-head"><p class="eyebrow" data-a="Shop" data-c="Shop" data-bb="Every Occasion"></p><h2 data-a="Shop <em>collections</em>" data-c="Shop <em>everything else</em>" data-bb="For <em>every occasion</em>"></h2></div>
-    <div class="cats gl-cats" id="glCats"><a class="cat cat-bridal" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding">
+    <div class="gl-head"><p class="eyebrow" data-a="Shop" data-c="Everyday" data-bb="Every Occasion"></p><h2 data-a="Shop <em>collections</em>" data-c="Everyday gift <em>shop</em>" data-bb="For <em>every occasion</em>"></h2></div>
+    <div class="ncs-shop-card"><div class="ncs-shop-crest"><img src="logo-shop.webp" alt="Nile Crafted Studio everyday shop" width="720" height="354"><span>Everyday Gifts</span></div><p class="ncs-shop-lead">Custom T-shirts, mugs, gifts &amp; more, all year round</p>
+    <div class="cats gl-cats ncs-fun" id="glCats"><a class="cat cat-bridal" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding">
         <img src="logo.jpg" alt="Nile Crafted Studio gold monogram with blush flowers" loading="lazy">
         <div class="cat-body"><div><h3>Bridal &amp; Bridal<br>Party Gifts</h3><span class="eyebrow">Start Yours &rarr;</span></div>
           <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      </a><a class="cat" href="#apparel">
-        <img src="cat-apparel.jpg" alt="Cream sweatshirt embroidered with MAMA and a heart" loading="lazy">
-        <div class="cat-body"><div><h3>Personalized<br>Apparel</h3><span class="eyebrow">Start Yours &rarr;</span></div>
-          <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      </a><a class="cat" href="#custom-orders" data-quote data-category="Gifts &amp; Keepsakes">
-        <img src="cat-gifts.jpg" alt="Monogrammed mug beside a ribbon-tied gift box" loading="lazy">
-        <div class="cat-body"><div><h3>Gifts &amp;<br>Keepsakes</h3><span class="eyebrow">Start Yours &rarr;</span></div>
-          <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      </a><a class="cat" href="#custom-orders" data-quote data-category="Events &amp; Celebrations">
-        <img src="cat-events.jpg" alt="Acrylic table number sign among candles and peonies" loading="lazy">
-        <div class="cat-body"><div><h3>Events &amp;<br>Celebrations</h3><span class="eyebrow">Start Yours &rarr;</span></div>
-          <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      </a><a class="cat" href="#custom-orders" data-quote data-category="Business &amp; Group Orders">
-        <img src="cat-business.jpg" alt="Folded apparel embroidered with the Nile Crafted Studio logo" loading="lazy">
-        <div class="cat-body"><div><h3>Business &amp;<br>Group Orders</h3><span class="eyebrow">Start Yours &rarr;</span></div>
-          <span class="arrow"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      </a></div>
+      </a><a class="cat ncs-f-k" href="#custom-orders" data-quote data-category="Events &amp; Celebrations" data-occasion="Birthday">
+        <img src="ic-balloon.webp" alt="" width="300" height="565" loading="lazy">
+        <div class="cat-body"><div><h3>Birthdays &amp;<br>Celebrations</h3></div></div>
+      </a><a class="cat ncs-f-b" href="#apparel">
+        <img src="ic-shirt.webp" alt="" width="300" height="280" loading="lazy">
+        <div class="cat-body"><div><h3>Personalized<br>Apparel</h3></div></div>
+      </a><a class="cat ncs-f-p" href="#custom-orders" data-quote data-category="Gifts &amp; Keepsakes">
+        <img src="ic-gift.webp" alt="" width="300" height="383" loading="lazy">
+        <div class="cat-body"><div><h3>Gifts &amp;<br>Keepsakes</h3></div></div>
+      </a><a class="cat ncs-f-g" href="#custom-orders" data-quote data-category="Business &amp; Group Orders">
+        <img src="ic-mug.webp" alt="" width="300" height="310" loading="lazy">
+        <div class="cat-body"><div><h3>Business &amp;<br>Group Orders</h3></div></div>
+      </a></div></div>
   </div>
   <div class="gl-block" data-b="steps" id="custom-orders">
     <div class="gl-head gl-head-s"><p class="eyebrow">Custom Orders</p><h3>How a custom order <em>comes together</em></h3></div>
@@ -751,7 +772,7 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 <use href="#ncpeony" transform="translate(310,171) scale(.5)"></use>
 <use href="#ncpeony" transform="translate(330,171) scale(.5)"></use>
 </g><path class="heart h1" d="M124,96 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e3ad9f"></path><path class="heart h2" d="M150,122 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e8bcb0"></path><path class="heart h3" d="M112,82 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e3ad9f"></path><g transform="translate(272,48) scale(1)"><use class="spark k0" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(374,44) scale(0.8)"><use class="spark k1" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(436,118) scale(0.9)"><use class="spark k2" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(214,142) scale(0.7)"><use class="spark k3" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(478,196) scale(0.8)"><use class="spark k4" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(176,62) scale(0.7)"><use class="spark k0" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(150,152) scale(0.6)"><use class="spark k1" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(508,140) scale(0.9)"><use class="spark k2" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(300,22) scale(0.6)"><use class="spark k3" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(560,180) scale(0.6)"><use class="spark k4" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(110,120) scale(0.6)"><use class="spark k0" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(452,70) scale(0.7)"><use class="spark k1" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g></svg></button>
-            <div class="wc-fade"><button type="button" class="wc-hint" data-wc-open>Plan your wedding gifts</button><button type="button" class="gl-skip" data-wc-open data-gl-fast>Skip straight to the options</button></div>
+            <div class="wc-fade"><button type="button" class="wc-hint" data-wc-open>Plan your wedding gifts</button><p class="ncs-quiet">or go straight to <a href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding">bridal party gifts</a></p></div>
           </div>
 
           <div class="wc-s2">
