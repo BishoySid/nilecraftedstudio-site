@@ -505,6 +505,22 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 @media (min-width:700px) and (max-width:1279px){.gl-col .cats.ncs-fun .cat{flex-direction:column;justify-content:center;text-align:center;padding:12px 8px 24px;gap:6px}.gl-col .cats.ncs-fun .cat img{flex:0 0 auto;width:auto;height:52px}.gl-col .cats.ncs-fun .cat h3{font-size:15px}.gl-col .cats.ncs-fun .cat::after{inset:auto auto 6px 50%;transform:translateX(-50%)}}
 @media (min-width:700px) and (max-width:899px){.gl-col .cats.ncs-fun .cat h3{font-size:13.5px}.gl-col .cats.ncs-fun .cat img{height:44px}}
 @media (max-width:699px){.gl-col .cats.ncs-fun .cat h3{font-size:15px}}
+
+/* crest band: tagline left, trust points right; replaces the strip under the cards */
+body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:7px clamp(18px,2.6vw,36px)!important;text-align:left}
+.gl-crest .gl-crest-logo{order:-1;gap:0!important}.gl-crest .gl-crest-logo:before,.gl-crest .gl-crest-logo:after{display:none}
+.gl-crest h1.gl-crest-l,.gl-crest .gl-crest-h{font-size:22px!important;text-align:left;white-space:nowrap}
+.gl-crest h1.gl-crest-l:after{content:"\00b7";margin-left:12px;color:#c9a463}
+.ncs-trust{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+.ncs-trust li{display:flex;align-items:center;gap:8px;color:#3b2a1e}
+.ncs-trust svg{width:24px;height:24px;flex:0 0 auto;color:#a87a3d}
+.ncs-trust span{display:flex;flex-direction:column;line-height:1.15}
+.ncs-trust b{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+.ncs-trust i{font-family:var(--serif);font-style:normal;font-size:13.5px;color:#6e5644;white-space:nowrap}
+#glFeatC{display:none!important}
+@media (max-width:1239px){.ncs-trust i{display:none}}
+@media (max-width:1099px){.ncs-trust{margin:0;flex:1 0 100%;justify-content:center;gap:22px}}
+@media (max-width:699px){.gl-crest h1.gl-crest-l,.gl-crest .gl-crest-h{font-size:19px!important}.gl-crest h1.gl-crest-l:after{margin-left:8px}body[data-layout="c"] .gl-crest{gap:5px 8px;padding:6px 10px 7px!important}.gl-crest .gl-crest-logo{display:none!important}.ncs-trust{gap:0;justify-content:space-between}.ncs-trust li{flex:1 1 0;flex-direction:column;gap:2px;text-align:center}.ncs-trust svg{width:20px;height:20px}.ncs-trust b{font-size:9px;letter-spacing:.08em}}
 </style>
 </head>
 <body data-layout="c">
@@ -560,6 +576,7 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
   <h1 class="gl-crest-l">Made with Heart</h1>
   <a class="gl-crest-logo" href="#top" aria-label="Nile Crafted Studio home"><img class="ncs-main ncs-lotus" src="mark-lotus.webp" alt="Nile Crafted Studio" width="256" height="256"></a>
   <p class="gl-crest-r gl-crest-h"><em>Designed for Your Story</em></p>
+  <ul class="ncs-trust" aria-label="Why shop with us"><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h24v20H4zM28 19h8l6 7v6H28z"/><circle cx="12" cy="35" r="3.5"/><circle cx="35" cy="35" r="3.5"/></svg><span><b>Local Delivery</b><i>Staten Island &amp; nearby</i></span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 5 41 14v20L24 43 7 34V14z"/><path d="M7 14l17 9 17-9M24 23v20M15.5 9.5l17 9"/></svg><span><b>Shipping</b><i>US &amp; international</i></span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-3 8.5 8.5 0 0 1 17 3c0 12-17 22-17 22Z"/></svg><span><b>Custom Orders</b><i>Your vision, made real</i></span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8h22l8 10-19 23L5 18z"/><path d="M5 18h38M19 8l-4 10 9 23 9-23-4-10"/></svg><span><b>Quality &amp; Care</b><i>Details in every piece</i></span></li></ul>
 </div>
 <div id="glFeatTop"><section class="features" aria-label="Why shop with us">
       <ul class="wrap">
