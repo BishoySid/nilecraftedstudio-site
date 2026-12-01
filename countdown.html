@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Countdown to New Year's Eve | Nile Crafted Studio</title>
+<meta name="description" content="A Christmas advent calendar counting down to the grand opening of Nile Crafted Studio and Weddings by Nile Crafted Studio on New Year's Eve. A new door opens every few days.">
+<link rel="canonical" href="https://www.nilecraftedstudio.com/countdown.html">
+<meta property="og:title" content="Something magical opens on New Year's Eve">
+<meta property="og:description" content="Our Christmas countdown: a new door opens every few days until Nile Crafted Studio opens its doors.">
+<meta property="og:image" content="https://www.nilecraftedstudio.com/logo-main.webp">
+<meta property="og:url" content="https://www.nilecraftedstudio.com/countdown.html">
+<meta name="theme-color" content="#0b1a3d">
+<link rel="icon" type="image/png" href="/favicon-lotus.png">
+<link rel="apple-touch-icon" href="/apple-touch-lotus.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, simple — Christmas night in New York, with the Nile running through it.
+   IDEA: a row of NYC brownstone doors, each with a wreath, opening one by one onto the new site.
+   PICTURE: snowy skyline, a giant lit tree, small trees, garland; the Nile with lotus below; wreathed doors.
+   COLOUR and TYPE: lapis night (logo blue), gold, Christmas red and pine, cream sign; Cormorant Garamond + Jost.
+   LAYOUT: garland → logo sign → title + countdown → skyline & tree → river → doors → reveal → shop/Instagram links. */
+:root{color-scheme:dark;--bg:#0b1a3d;--ink:#fbf6ea;--soft:#c9d2e6;--gold:#e9c46a;--red:#b3192f;--pine:#1d5a3f;--cream:#fbf4e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1d3a7a 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:3}
+main{position:relative;max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 40px;text-align:center}
+.garland{display:block;width:100%;height:auto}
+.bulb{animation:tw 1.6s ease-in-out infinite}.bulb:nth-of-type(3n){animation-delay:.5s}.bulb:nth-of-type(3n+1){animation-delay:1s}
+@keyframes tw{50%{opacity:.35}}
+.sign{display:inline-block;margin:10px auto 0;padding:12px 22px 10px;background:var(--cream);border-radius:14px;box-shadow:0 0 0 3px var(--gold),0 0 0 7px var(--cream),0 0 0 8px #e9c46a88,0 12px 30px #0008;position:relative}
+.sign img{display:block;width:clamp(200px,40vw,300px);height:auto}
+.sign .holly{position:absolute;top:-14px;width:54px}.sign .l{left:-18px}.sign .r{right:-18px;transform:scaleX(-1)}
+h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
+.sub{color:var(--soft);margin:0 auto;max-width:46ch}
+.clock{display:flex;justify-content:center;gap:10px;margin:22px 0 10px}
+.unit{width:clamp(64px,17vw,88px);padding:10px 0 6px;border-radius:12px;background:#ffffff10;border:1px solid #e9c46a66}
+.unit b{display:block;font:600 clamp(30px,6vw,44px)/1 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit span{font-size:13px;color:var(--soft)}
+.scene{display:block;width:calc(100% + 8vw);margin:0 -4vw;height:clamp(200px,33vw,300px)}
+.tl{animation:tw 1.3s ease-in-out infinite}.tl:nth-of-type(2n){animation-delay:.6s}
+.wave{animation:flow 6s linear infinite}@keyframes flow{to{transform:translateX(-120px)}}
+.street{background:linear-gradient(#5b3424,#3e2318);margin:0 -4vw;padding:22px 4vw 26px;border-top:4px solid #2a160f;box-shadow:inset 0 10px 0 #0003}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.6vw,24px)}
+.door{position:relative;aspect-ratio:3/4.6;border:0;padding:0;cursor:pointer;background:#2a160f;border-radius:10px 10px 4px 4px;font:inherit;color:inherit;perspective:800px;overflow:hidden;box-shadow:0 0 0 5px #8a5a3e,0 0 0 7px #2a160f,0 10px 20px #0007}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:9px}
+.transom{position:absolute;left:0;right:0;top:0;height:18%;border-radius:10px 10px 0 0;background:radial-gradient(circle at 50% 100%,#ffd98a,#d99a3a);display:grid;place-items:center;font:600 clamp(18px,3.4vw,26px)/1 "Cormorant Garamond",serif;color:#5b3424;border-bottom:4px solid #2a160f}
+.room{position:absolute;left:0;right:0;bottom:0;top:18%;background:radial-gradient(circle at 50% 40%,#ffe3a6,#d18a35 70%,#8a4f22);display:grid;place-items:center;color:#5b2a12}
+.room svg{width:52%}
+.panel{position:absolute;left:0;right:0;bottom:0;top:18%;background:var(--c);transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1);box-shadow:inset 0 0 0 4px #0003}
+.panel::before,.panel::after{content:"";position:absolute;left:14%;right:14%;border:2px solid #0004;border-radius:3px;box-shadow:inset 0 0 0 2px #fff1}
+.panel::before{top:52%;bottom:8%}.panel::after{top:8%;height:12%}
+.wreath{position:absolute;left:50%;top:22%;width:58%;transform:translateX(-50%)}
+.knob{position:absolute;right:10%;top:56%;width:9%;aspect-ratio:1;border-radius:50%;background:var(--gold);box-shadow:0 1px 3px #0008}
+.door.open .panel{transform:rotateY(-78deg)}
+.door.ready .transom{animation:glow 2.2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 24px #ffd98a}}
+.door.locked{cursor:not-allowed}.door.locked .panel{filter:brightness(.7) saturate(.7)}.door.locked .transom{background:#6b5a48;color:#2a160f}
+.reveal{margin:28px auto 0;max-width:560px;min-height:110px}
+.reveal small{color:var(--gold)}
+.reveal h3{font-size:clamp(28px,4vw,36px);margin:4px 0 8px}
+.reveal p{color:var(--soft);margin:0}
+.tool{margin:28px auto 0;max-width:560px;border:1px dashed #e9c46a66;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--soft)}
+.tool input{flex:1 1 180px;accent-color:var(--gold);height:44px}
+.tool button{min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:500 13px Jost,sans-serif;cursor:pointer}
+.tool b{color:var(--gold);white-space:nowrap}
+@media(max-width:600px){.doors{gap:16px 12px}.transom{font-size:15px}.street{padding:18px 4vw 20px}.sign .holly{width:40px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#snow{display:none}}
+.sign img{width:clamp(220px,46vw,330px)}
+.reveal .pic{display:block;margin:0 auto 14px;max-height:130px;max-width:70%;width:auto;height:auto;border-radius:10px;background:var(--cream);padding:8px;box-shadow:0 0 0 2px var(--gold),0 10px 24px #0007}
+.reveal .pic.portrait{max-height:170px;padding:5px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;font:500 15px Jost,sans-serif;text-decoration:none;margin-top:14px}
+.btn.gold{background:var(--gold);color:#3a2410}.btn.line{border:1px solid var(--gold);color:var(--gold)}
+.btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.cta p{flex-basis:100%;margin:0;color:var(--soft);font-size:15px}
+.tool[hidden],.clock[hidden],.cta[hidden]{display:none}
+footer{color:#8c9abb;font-size:13px;padding:0 16px 30px;text-align:center}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+ <svg class="garland" viewBox="0 0 900 70" aria-hidden="true" id="garland"></svg>
+ <div class="sign">
+  <svg class="holly l" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 30C18 30 6 22 2 10c8 4 12 0 14-6 2 8 8 10 14 8-4 6-2 12 0 18z" fill="#1d5a3f"/><path d="M30 30c8-8 22-10 28-4-6 0-8 6-6 12-6-4-12-4-16 0 0-4-2-6-6-8z" fill="#2f7a55"/><circle cx="30" cy="30" r="5" fill="#b3192f"/><circle cx="38" cy="33" r="4.5" fill="#d02a40"/><circle cx="33" cy="38" r="4" fill="#b3192f"/></svg>
+  <img src="/logo-main.webp" width="960" height="274" alt="Nile Crafted Studio">
+  <svg class="holly r" viewBox="0 0 60 40" aria-hidden="true"><path d="M30 30C18 30 6 22 2 10c8 4 12 0 14-6 2 8 8 10 14 8-4 6-2 12 0 18z" fill="#1d5a3f"/><path d="M30 30c8-8 22-10 28-4-6 0-8 6-6 12-6-4-12-4-16 0 0-4-2-6-6-8z" fill="#2f7a55"/><circle cx="30" cy="30" r="5" fill="#b3192f"/><circle cx="38" cy="33" r="4.5" fill="#d02a40"/><circle cx="33" cy="38" r="4" fill="#b3192f"/></svg>
+ </div>
+ <h1 id="title">Something magical opens on New Year's Eve</h1>
+ <p class="sub" id="sub">From Staten Island to the Nile: a new door opens every few days until our doors open for good.</p>
+ <div class="clock" id="clock" role="timer">
+  <div class="unit"><b id="d">--</b><span>days</span></div>
+  <div class="unit"><b id="h">--</b><span>hours</span></div>
+  <div class="unit"><b id="m">--</b><span>min</span></div>
+  <div class="unit"><b id="s">--</b><span>sec</span></div>
+ </div>
+
+ <svg class="scene" id="scene" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+
+ <div class="street"><div class="doors" id="doors"></div></div>
+ <div class="reveal" id="reveal" aria-live="polite"></div>
+
+ <div class="cta" id="cta">
+  <p>Can't wait? Holiday custom orders are open now.</p>
+  <a class="btn gold" href="/">Shop holiday orders</a>
+  <a class="btn line" href="https://instagram.com/nilecraftedstudio" rel="noopener">Follow @nilecraftedstudio</a>
+ </div>
+
+ <div class="tool" id="tool" hidden role="group" aria-label="Draft preview">
+  <b>Draft preview</b><span>As of</span>
+  <input type="range" id="sim" min="0" max="32" aria-label="Preview date"><b id="simLabel">Today</b>
+  <button type="button" id="today">Today</button><button type="button" id="all">Open all</button>
+ </div>
+</main>
+<footer>Nile Crafted Studio · Staten Island, NY · <a href="/">nilecraftedstudio.com</a></footer>
+
+<script src="/countdown.js?v=20261201" defer></script>
+</body>
+</html>
