@@ -40,7 +40,7 @@ h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
 .sub{color:var(--soft);margin:0 auto;max-width:46ch}
 .clock{display:flex;justify-content:center;gap:10px;margin:22px 0 10px}
 .unit{width:clamp(64px,17vw,88px);padding:10px 0 6px;border-radius:12px;background:#ffffff10;border:1px solid #e9c46a66}
-.unit b{display:block;font:600 clamp(30px,6vw,44px)/1 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit b{display:block;font:600 clamp(30px,6vw,44px)/1 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
 .unit span{font-size:13px;color:var(--soft)}
 .scene{display:block;width:calc(100% + 8vw);margin:0 -4vw;height:clamp(200px,33vw,300px)}
 .tl{animation:tw 1.3s ease-in-out infinite}.tl:nth-of-type(2n){animation-delay:.6s}
@@ -49,7 +49,7 @@ h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
 .doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.6vw,24px)}
 .door{position:relative;aspect-ratio:3/4.6;border:0;padding:0;cursor:pointer;background:#2a160f;border-radius:10px 10px 4px 4px;font:inherit;color:inherit;perspective:800px;overflow:hidden;box-shadow:0 0 0 5px #8a5a3e,0 0 0 7px #2a160f,0 10px 20px #0007}
 .door:focus-visible{outline:3px solid var(--gold);outline-offset:9px}
-.transom{position:absolute;left:0;right:0;top:0;height:18%;border-radius:10px 10px 0 0;background:radial-gradient(circle at 50% 100%,#ffd98a,#d99a3a);display:grid;place-items:center;font:600 clamp(18px,3.4vw,26px)/1 "Cormorant Garamond",serif;color:#5b3424;border-bottom:4px solid #2a160f}
+.transom{position:absolute;left:0;right:0;top:0;height:18%;border-radius:10px 10px 0 0;background:radial-gradient(circle at 50% 100%,#ffd98a,#d99a3a);display:grid;place-items:center;font:600 clamp(18px,3.4vw,26px)/1 "Cormorant Garamond",serif;color:#5b3424;border-bottom:4px solid #2a160f;font-variant-numeric:lining-nums}
 .room{position:absolute;left:0;right:0;bottom:0;top:18%;background:radial-gradient(circle at 50% 40%,#ffe3a6,#d18a35 70%,#8a4f22);display:grid;place-items:center;color:#5b2a12}
 .room svg{width:52%}
 .panel{position:absolute;left:0;right:0;bottom:0;top:18%;background:var(--c);transform-origin:left center;transition:transform .9s cubic-bezier(.3,.7,.2,1);box-shadow:inset 0 0 0 4px #0003}
@@ -62,7 +62,7 @@ h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
 @keyframes glow{50%{box-shadow:0 0 24px #ffd98a}}
 .door.locked{cursor:not-allowed}.door.locked .panel{filter:brightness(.7) saturate(.7)}.door.locked .transom{background:#6b5a48;color:#2a160f}
 .reveal{margin:28px auto 0;max-width:560px;min-height:110px}
-.reveal small{color:var(--gold)}
+.reveal small{color:var(--gold);font-variant-numeric:lining-nums}
 .reveal h3{font-size:clamp(28px,4vw,36px);margin:4px 0 8px}
 .reveal p{color:var(--soft);margin:0}
 .tool{margin:28px auto 0;max-width:560px;border:1px dashed #e9c46a66;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--soft)}
