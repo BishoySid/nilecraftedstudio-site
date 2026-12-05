@@ -13,7 +13,7 @@ const ICON={
 };
 const RED='#9e1a2c',GRN='#1d5a3f',LAP='#1f3f8a',BLK='#1c2230';
 const G=[
- {day:1,c:RED,icon:'music',img:'/mark-lotus.webp',t:'The Lotus Egg music box',p:'Our Lotus Egg music box plays the soundtrack of the season. Tap it on our homepage and turn your sound on.'},
+ {day:1,c:RED,icon:'music',img:'/mark-lotus.webp',t:'The Lotus Egg music box',p:'Our Lotus Egg music box plays the soundtrack of the season. Tap the music button in the corner and turn your sound on.'},
  {day:5,c:GRN,icon:'shop',img:'/logo-shop.webp',t:'The everyday shop',p:'Custom T-shirts, mugs, gifts and more, all year round.'},
  {day:9,c:LAP,icon:'wed',img:'/mark-weddings.webp',t:'Weddings by Nile Crafted Studio',p:'Our wedding house gets its own crest.'},
  {day:13,c:BLK,icon:'carriage',t:'The golden carriage',p:'Step inside for wedding gift planning.'},
@@ -50,19 +50,22 @@ function render(){
    <span class="transom">Dec ${g.day}</span>
    <span class="room">${ICON[g.icon]}</span>
    <span class="panel">${WREATH}<span class="knob"></span></span></button>`}).join('');
- const g=cur!==null?G[cur]:G.filter(x=>(all||t>=at(x.day))&&opened.includes(x.day)).pop();
+ const fresh=G.filter(x=>(all||t>=at(x.day))&&!opened.includes(x.day)).pop();
  const nx=G.find(x=>t<at(x.day));
+ if(cur===null&&fresh&&!live){el('reveal').innerHTML=`<small>New door ready</small><h3>December ${fresh.day} is waiting</h3><p>Tap the door with the glowing window to open it.${nx?' The next one opens '+fmt(at(nx.day))+'.':''}</p>`;return}
+ const g=cur!==null?G[cur]:G.filter(x=>(all||t>=at(x.day))&&opened.includes(x.day)).pop();
  el('reveal').innerHTML=g?`${g.img?`<img class="pic ${g.cls||''}" src="${g.img}" alt="">`:''}<small>December ${g.day}</small><h3>${g.t}</h3><p>${g.p}</p>${g.enter&&(all||t>=LAUNCH)?'<a class="btn gold" href="/">Enter the site</a>':''}`
-  :`<small>Coming soon</small><h3>${nx?'The first door opens '+fmt(at(nx.day)):'Knock on a glowing door'}</h3><p>Tap a door with a glowing window when its day arrives.</p>`;
+  :`<small>Coming soon</small><h3>${nx?'The next door opens '+fmt(at(nx.day)):'Knock on a glowing door'}</h3><p>Tap a door with a glowing window when its day arrives.</p>`;
 }
 el('doors').addEventListener('click',e=>{
  const b=e.target.closest('.door');if(!b)return;const i=+b.dataset.i;
- if(b.classList.contains('locked')){b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:300});return}
+ if(b.classList.contains('locked')){cur=null;el('reveal').innerHTML=`<small>Door ${i+1} is still locked</small><h3>Opens ${fmt(at(G[i].day))}</h3><p>Come back then. Something new from the studio is waiting behind it.</p>`;b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:300});return}
  if(!opened.includes(G[i].day)){opened.push(G[i].day);save()}
  cur=i;b.classList.replace('ready','open');setTimeout(render,800);
 });
 let lastDay=-1;
 function tick(){const d=Math.max(0,LAUNCH-now()),dk=Math.floor((now()-BASE)/DAY);if(lastDay!==-1&&dk!==lastDay)render();lastDay=dk;
+ el('dl').textContent=Math.floor(d/DAY)===1?'day':'days';
  [d/DAY,d/36e5%24,d/6e4%60,d/1e3%60].forEach((n,i)=>el('dhms'[i]).textContent=String(Math.floor(n)).padStart(2,'0'))}
 setInterval(tick,1000);tick();
 
@@ -71,6 +74,10 @@ const ti=Math.max(0,Math.min(32,Math.floor((Date.now()-BASE)/DAY)));el('sim').va
 el('sim').addEventListener('input',e=>{off=+e.target.value;all=false;cur=null;el('simLabel').textContent=fmt(BASE+off*DAY+DAY/2);render();tick()});
 el('today').addEventListener('click',()=>{off=null;all=false;cur=null;el('sim').value=ti;el('simLabel').textContent='Today';render();tick()});
 el('all').addEventListener('click',()=>{all=true;off=null;opened=G.map(x=>x.day);save();cur=G.length-1;render()});
+
+// share the countdown
+el('share').addEventListener('click',async()=>{const b=el('share'),url='https://www.nilecraftedstudio.com/countdown.html',text='Something magical opens on New Year\'s Eve: Nile Crafted Studio\'s Christmas countdown.';
+ try{if(navigator.share){await navigator.share({title:'Nile Crafted Studio countdown',text,url});return}await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent='Share the countdown',2200)}catch(e){}});
 
 // garland with twinkling bulbs
 {const cols=['#ff4d5e','#ffd166','#5fd38d','#7cc4ff','#fff3d6'];const P='M0 12 Q112 62 225 22 T450 22 T675 22 T900 12';
@@ -81,7 +88,7 @@ el('all').addEventListener('click',()=>{all=true;off=null;opened=G.map(x=>x.day)
 
 // NYC skyline, big tree, small trees, and the Nile with lotus
 {let s='';
- const B=[[0,150,60],[55,120,50],[100,170,40],[136,95,46],[178,140,38],[560,130,44],[600,90,40],[636,150,50],[682,110,46],[724,160,40],[760,125,52],[808,150,44],[848,105,52]];
+ const B=[[-300,140,50],[-246,110,44],[-198,160,48],[-146,120,40],[-102,150,46],[-52,100,50],[900,120,48],[952,155,44],[1000,100,50],[1054,140,42],[1100,115,48],[1150,150,50],[0,150,60],[55,120,50],[100,170,40],[136,95,46],[178,140,38],[560,130,44],[600,90,40],[636,150,50],[682,110,46],[724,160,40],[760,125,52],[808,150,44],[848,105,52]];
  for(const[x,y,w]of B){s+=`<rect x="${x}" y="${y}" width="${w}" height="${236-y}" fill="#13265a"/>`;
   for(let wy=y+10;wy<224;wy+=14)for(let wx=x+6;wx<x+w-6;wx+=10)if((wx*7+wy*3)%5<2)s+=`<rect x="${wx}" y="${wy}" width="4" height="6" fill="#f6d27a" opacity=".8"/>`}
  // a stepped art-deco tower with spire
@@ -96,12 +103,12 @@ el('all').addEventListener('click',()=>{all=true;off=null;opened=G.map(x=>x.day)
  const small=(x,sc)=>`<g transform="translate(${x} 236) scale(${sc})"><rect x="-4" y="-12" width="8" height="12" fill="#5b3424"/><path d="M0-90l26 40h-14l20 38h-64l20-38h-14z" fill="#1d5a3f"/><circle cx="-8" cy="-40" r="3" fill="#ffd166"/><circle cx="10" cy="-26" r="3" fill="#ff4d5e"/><circle cx="0" cy="-60" r="3" fill="#7cc4ff"/><path d="M0-96l3 6h6l-5 4 2 6-6-4-6 4 2-6-5-4h6z" fill="#e9c46a"/></g>`;
  s+=small(330,.9)+small(372,.7)+small(570,.75)+small(612,.95);
  // snow on the ground, then the Nile
- s+='<rect y="232" width="900" height="8" fill="#e8eef8"/><rect y="240" width="900" height="60" fill="#163a85"/>';
- for(let r=0;r<3;r++){let d='';for(let i=-1;i<10;i++)d+=`M${i*120} ${254+r*15}q30 -8 60 0t60 0`;s+=`<path class="wave" style="animation-duration:${6+r*2}s" d="${d}" fill="none" stroke="${['#e9c46a99','#7ea6e8aa','#e9c46a55'][r]}" stroke-width="2"/>`}
+ s+='<rect x="-300" y="232" width="1500" height="8" fill="#e8eef8"/><rect x="-300" y="240" width="1500" height="60" fill="#163a85"/>';
+ for(let r=0;r<3;r++){let d='';for(let i=-4;i<12;i++)d+=`M${i*120} ${254+r*15}q30 -8 60 0t60 0`;s+=`<path class="wave" style="animation-duration:${6+r*2}s" d="${d}" fill="none" stroke="${['#e9c46a99','#7ea6e8aa','#e9c46a55'][r]}" stroke-width="2"/>`}
  const lotus=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="0" cy="6" rx="22" ry="5" fill="#2f7a55"/><path d="M0 2C-6-8-5-18 0-26 5-18 6-8 0 2z" fill="#f4c6cf"/><path d="M0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2z" fill="#e9a3b4"/><path d="M0 2C-4-6-3-14 0-19 3-14 4-6 0 2z" fill="#e9c46a"/></g>`;
- s+=lotus(120,270,.75)+lotus(300,284,.6)+lotus(640,276,.7)+lotus(800,288,.6);
+ s+=lotus(-160,278,.7)+lotus(1060,272,.7)+lotus(120,270,.75)+lotus(300,284,.6)+lotus(640,276,.7)+lotus(800,288,.6);
  const pap=x=>`<g stroke-width="2.5" fill="none"><path d="M${x} 300V246" stroke="#2f7a55"/><path d="M${x} 246l-12-10M${x} 246l-5-14M${x} 246l5-14M${x} 246l12-10" stroke="#4f9a6a"/></g>`;
- s+=pap(20)+pap(40)+pap(860)+pap(882);
+ s+=pap(-280)+pap(-258)+pap(20)+pap(40)+pap(860)+pap(882)+pap(1160)+pap(1182);
  el('scene').innerHTML=s}
 
 render();
