@@ -42,11 +42,11 @@ h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
 .unit{width:clamp(64px,17vw,88px);padding:10px 0 6px;border-radius:12px;background:#ffffff10;border:1px solid #e9c46a66}
 .unit b{display:block;font:600 clamp(30px,6vw,44px)/1 "Cormorant Garamond",serif;color:var(--gold);font-variant-numeric:lining-nums tabular-nums}
 .unit span{font-size:13px;color:var(--soft)}
-.scene{display:block;width:calc(100% + 8vw);margin:0 -4vw;height:clamp(200px,33vw,300px)}
+.scene{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(200px,33vw,300px)}
 .tl{animation:tw 1.3s ease-in-out infinite}.tl:nth-of-type(2n){animation-delay:.6s}
 .wave{animation:flow 6s linear infinite}@keyframes flow{to{transform:translateX(-120px)}}
-.street{background:linear-gradient(#5b3424,#3e2318);margin:0 -4vw;padding:22px 4vw 26px;border-top:4px solid #2a160f;box-shadow:inset 0 10px 0 #0003}
-.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.6vw,24px)}
+.street{background:linear-gradient(#5b3424,#3e2318);margin:0 calc(50% - 50vw);padding:22px max(4vw,calc(50vw - 440px)) 26px;border-top:4px solid #2a160f;box-shadow:inset 0 10px 0 #0003}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2.6vw,24px);max-width:680px;margin:0 auto}
 .door{position:relative;aspect-ratio:3/4.6;border:0;padding:0;cursor:pointer;background:#2a160f;border-radius:10px 10px 4px 4px;font:inherit;color:inherit;perspective:800px;overflow:hidden;box-shadow:0 0 0 5px #8a5a3e,0 0 0 7px #2a160f,0 10px 20px #0007}
 .door:focus-visible{outline:3px solid var(--gold);outline-offset:9px}
 .transom{position:absolute;left:0;right:0;top:0;height:18%;border-radius:10px 10px 0 0;background:radial-gradient(circle at 50% 100%,#ffd98a,#d99a3a);display:grid;place-items:center;font:600 clamp(18px,3.4vw,26px)/1 "Cormorant Garamond",serif;color:#5b3424;border-bottom:4px solid #2a160f;font-variant-numeric:lining-nums}
@@ -80,7 +80,14 @@ h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
 .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .cta p{flex-basis:100%;margin:0;color:var(--soft);font-size:15px}
 .tool[hidden],.clock[hidden],.cta[hidden]{display:none}
-footer{color:#8c9abb;font-size:13px;padding:0 16px 30px;text-align:center}
+footer{color:#8c9abb;font-size:13px;padding:0 16px 90px;text-align:center}
+.music-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:5;display:inline-flex;gap:8px;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--gold);background:#0b1a3dd9;color:var(--gold);font:500 14px Jost,sans-serif;cursor:pointer;box-shadow:0 6px 18px #0008}
+.music-btn svg{width:18px;height:18px;flex:none}
+.music-btn.on{background:var(--gold);color:#3a2410}
+.music-btn:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+@media(max-width:600px){.music-btn{padding:0;width:48px;height:48px;justify-content:center}.music-btn #musicLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+.share{margin-top:14px}
+button.btn{background:none;cursor:pointer}
 footer a{color:inherit}
 </style>
 </head>
@@ -96,13 +103,13 @@ footer a{color:inherit}
  <h1 id="title">Something magical opens on New Year's Eve</h1>
  <p class="sub" id="sub">From Staten Island to the Nile: a new door opens every few days until our doors open for good.</p>
  <div class="clock" id="clock" role="timer">
-  <div class="unit"><b id="d">--</b><span>days</span></div>
+  <div class="unit"><b id="d">--</b><span id="dl">days</span></div>
   <div class="unit"><b id="h">--</b><span>hours</span></div>
   <div class="unit"><b id="m">--</b><span>min</span></div>
   <div class="unit"><b id="s">--</b><span>sec</span></div>
  </div>
 
- <svg class="scene" id="scene" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <svg class="scene" id="scene" viewBox="-300 0 1500 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 
  <div class="street"><div class="doors" id="doors"></div></div>
  <div class="reveal" id="reveal" aria-live="polite"></div>
@@ -112,6 +119,7 @@ footer a{color:inherit}
   <a class="btn gold" href="/">Shop holiday orders</a>
   <a class="btn line" href="https://instagram.com/nilecraftedstudio" rel="noopener">Follow @nilecraftedstudio</a>
  </div>
+ <div class="share"><button type="button" class="btn line" id="share">Share the countdown</button></div>
 
  <div class="tool" id="tool" hidden role="group" aria-label="Draft preview">
   <b>Draft preview</b><span>As of</span>
@@ -119,8 +127,10 @@ footer a{color:inherit}
   <button type="button" id="today">Today</button><button type="button" id="all">Open all</button>
  </div>
 </main>
+<button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Play background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span id="musicLabel">Music off</span></button>
 <footer>Nile Crafted Studio · Staten Island, NY · <a href="/">nilecraftedstudio.com</a></footer>
 
-<script src="/countdown.js?v=20261201" defer></script>
+<script src="/countdown.js?v=20261205" defer></script>
+<script src="/nile-musicbox.js?v=20261102b" defer></script>
 </body>
 </html>
