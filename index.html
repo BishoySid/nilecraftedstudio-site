@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- Security: only this site, Google Fonts and nothing else may load here. If you add Google Analytics later, add https://www.googletagmanager.com to script-src and https://*.google-analytics.com https://*.googletagmanager.com to connect-src and img-src. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+  <!-- Security: only this site, Google Fonts and Google Analytics may load here. No inline scripts. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; media-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Nile Crafted Studio | Custom Gifts, Apparel &amp; Keepsakes</title>
   <meta name="description" content="Nile Crafted Studio: personalized apparel, gifts, keepsakes, event pieces and business orders. Made with heart, designed for your story. Bridal and bridal party gifts too. Local delivery on Staten Island, shipping across the US and internationally.">
@@ -931,5 +931,6 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   <script src="nile-lotus-egg.js?v=20261102b" defer></script>
   <script src="golden.js?v=20261106" defer></script>
   <script src="nile-polish.js?v=20261107" defer></script>
+  <script src="nile-analytics.js?v=20261206" defer></script>
 </body>
 </html>
