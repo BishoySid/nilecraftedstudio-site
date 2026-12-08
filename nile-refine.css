@@ -51,3 +51,9 @@ footer small{text-wrap:balance}
 
 /* Phones: contact cards run full width like the FAQ above them, icon on the left and text aligned to it */
 @media (max-width:699px){.gl-close .contact-cards{max-width:none}.gl-close .contact-card{text-align:left;justify-content:start;justify-items:start}}
+
+/* Founder story: the "DM to bring your vision to life" button lost its gold to the rose button colour,
+   leaving dark text on rose (2.7:1). Gold restored. */
+.btn.btn-gold{background:linear-gradient(180deg,#f1dcae,#c69a58)!important;color:#2a1d14!important}
+.btn.btn-gold:hover{background:linear-gradient(180deg,#f6e5bf,#b88a4a)!important}
+.ncs-shop-crest span{font-size:9.5px!important}
