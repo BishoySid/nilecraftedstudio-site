@@ -54,7 +54,7 @@
       f.classList.add('will-animate');
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('is-visible'); io.disconnect(); } });
-      }, { threshold: 0.6 });
+      }, { threshold: 0.25 });
       io.observe(f.querySelector('.founder-title') || f);
     }
   }

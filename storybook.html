@@ -159,16 +159,17 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .plate .ex{font-family:var(--display);font-size:8cqw;color:var(--gold-deep);margin:0}
 .toc{list-style:none;margin:0;padding:0;display:grid;gap:1.6cqh;width:100%}
 .toc button{all:unset;cursor:pointer;display:flex;gap:2cqw;align-items:baseline;width:100%;font-size:4.2cqw;color:var(--ink)}
-.toc button span:first-child{font-family:var(--caps);color:var(--gold-deep);min-width:7cqw}
+.toc button span:first-child{font-family:var(--caps);color:#7d5a22;min-width:7cqw}
 .toc button i{flex:1;border-bottom:1px dotted var(--ink-soft);transform:translateY(-1cqw)}
 .toc button:hover,.toc button:focus-visible{color:var(--leather)}
 .toc button:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.toc button{position:relative}.toc button::after{content:"";position:absolute;inset:-.8cqh -1cqw}
 .cta{display:flex;flex-direction:column;gap:2cqh;align-items:center;margin-top:1cqh}
 .cta a{font-family:var(--caps);font-size:3.6cqw;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:linear-gradient(180deg,#6b2740,var(--leather-2));padding:2.4cqw 5cqw;border-radius:999px;box-shadow:0 0 0 .5cqw var(--gold)}
 .cta a.alt{background:none;color:var(--leather);box-shadow:none;text-transform:none;letter-spacing:.04em;font-family:var(--text);font-size:4.4cqw;font-style:italic}
 .cta a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
 /* hint + controls */
-.hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);margin:0;font-family:var(--text);font-style:italic;font-size:19px;color:var(--gold-2);opacity:.9;pointer-events:none;
+.hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-family:var(--text);font-style:italic;font-size:19px;color:var(--gold-2);opacity:.9;pointer-events:none;
   text-shadow:0 0 12px rgba(246,217,160,.6);animation:breathe 2.8s ease-in-out infinite;white-space:nowrap;transition:opacity .5s}
 .is-open .hint,.opening .hint{opacity:0;animation:none}
 .tip{margin:6px 0 0;min-height:1.4em;font-style:italic;font-size:15px;color:var(--gold-2);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity 1s}
@@ -355,8 +356,8 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
         <button class="book-btn" id="openBtn" type="button" aria-label="Open the storybook"></button>
       </div>
     </div>
-    <p class="hint" id="hint">Touch the book to open it</p>
   </div>
+  <p class="hint" id="hint">Touch the book to open it</p>
   <div class="bar" id="bar">
     <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
     <span class="where" id="where" aria-live="polite">Contents</span>
@@ -382,6 +383,6 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 
 <script src="nile-firebase-config.js?v=20261107" defer></script>
 <script type="module" src="nile-auth.js?v=20261107"></script>
-<script src="storybook.js?v=20261108" defer></script>
+<script src="storybook.js?v=20261208" defer></script>
 </body>
 </html>
