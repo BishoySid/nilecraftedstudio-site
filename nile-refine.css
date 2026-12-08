@@ -42,3 +42,9 @@ footer small{text-wrap:balance}
 
 /* Calm: respect reduced-motion for the hover lifts added above */
 @media (prefers-reduced-motion:reduce){.gl-close .contact-card{transition:none}.gl-close .contact-card:hover{transform:none}}
+
+/* Phone held sideways: the header scrolls with the page, but its open menu must still sit above the content */
+@media (max-height:500px){header{position:relative!important;z-index:50}}
+
+/* Confirmation headings take focus after sending; no ring on that programmatic focus */
+.ncq-done h3:focus,.nca-done h3:focus{outline:none}

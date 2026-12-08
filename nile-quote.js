@@ -200,6 +200,8 @@
       '<p class="ncq-sub">Didn\'t open? Call or text <a href="tel:' + CONFIG.sms + '">' + CONFIG.phoneLabel + '</a> or email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-close>Close</button></div>';
     dialog.appendChild(done);
+    // the submit button just disappeared with the form: move focus into the confirmation so Esc and Tab keep working
+    var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
     var cp = done.querySelector('[data-ncq-copy]');
     cp.addEventListener('click', function () { navigator.clipboard.writeText(body).then(function () { cp.textContent = 'Copied'; }, function () { cp.textContent = 'Copy not available'; }); });
     form.reset();

@@ -146,10 +146,17 @@
         g.save(); g.translate(p.x, p.y); g.rotate(p.rot); g.drawImage(p.img, -s / 2, -s / 2, s, s); g.restore();
       }
       g.globalAlpha = 1;
-      if (!document.hidden) raf = requestAnimationFrame(frame);
+      if (document.hidden) return;
+      // nothing on screen and nothing due until the next idle shimmer: sleep instead of drawing empty frames
+      if (!on && !comet && !P.length && arrivalDone) {
+        var wait = Math.max(0, nextIdle - idleT); idleT = nextIdle;
+        sleep = setTimeout(go, wait * 1000);
+      } else raf = requestAnimationFrame(frame);
     }
-    function go() { if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
+    var sleep = 0;
+    function go() { clearTimeout(sleep); if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+    btn.addEventListener('click', function () { setTimeout(go, 0); });
 
     if (reduce) {
       // no moving dust: one soft shimmer on arrival, then a gentle glow while the music plays

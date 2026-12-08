@@ -413,6 +413,7 @@
       '<button type="button" class="nca-link" data-new>Start a new order</button>';
     // the form just collapsed: keep the confirmation in view instead of whatever slid up underneath
     scrollTo(done);
+    var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   }
 
   // ---------- events ----------
