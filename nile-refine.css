@@ -1,8 +1,8 @@
 /* nile-refine.css · December 2026 review pass. Loaded last on the home page.
    Each rule fixes one finding from the device sweep and design review; see the PR for before/after shots. */
 
-/* Text gold that passes WCAG AA on cream (the brand gold #a87a3d is kept for lines, icons and large display type) */
-.gl-crest .gl-crest-h em,.gl-crest-h em,.policy-sign{color:#8a5f26!important}
+/* Text gold that passes WCAG AA on cream (the brand gold #9d7f39 is kept for lines, icons and large display type) */
+.gl-crest .gl-crest-h em,.gl-crest-h em,.policy-sign{color:#7f6323!important}
 
 /* Tablet (700-959px): the three "how it works" steps were squeezed to a 560px box and wrapped one word per line */
 @media (min-width:700px) and (max-width:959px){
@@ -21,8 +21,8 @@
    intended rather than as empty boxes */
 @media (min-width:700px){
   .gl-close .contact-card{flex-direction:column;flex-wrap:nowrap;gap:6px;background:linear-gradient(180deg,#fff,#fdf9f4);transition:border-color .2s,box-shadow .2s,transform .2s}
-  .gl-close .contact-card svg{width:26px;height:26px;color:#a87a3d}
-  .gl-close .contact-card:hover{border-color:#c9a463;box-shadow:0 12px 28px -20px rgba(74,51,36,.45);transform:translateY(-1px)}
+  .gl-close .contact-card svg{width:26px;height:26px;color:#9d7f39}
+  .gl-close .contact-card:hover{border-color:#c6a65a;box-shadow:0 12px 28px -20px rgba(74,51,36,.45);transform:translateY(-1px)}
 }
 
 /* Touch targets: header icon button and the centre crest link were under 44px */
@@ -54,21 +54,21 @@ footer small{text-wrap:balance}
 
 /* Founder story: the "DM to bring your vision to life" button lost its gold to the rose button colour,
    leaving dark text on rose (2.7:1). Gold restored. */
-.btn.btn-gold{background:linear-gradient(180deg,#f1dcae,#c69a58)!important;color:#2a1d14!important}
-.btn.btn-gold:hover{background:linear-gradient(180deg,#f6e5bf,#b88a4a)!important}
+.btn.btn-gold{background:linear-gradient(180deg,#f1ddad,#c19c48)!important;color:#2a1d14!important}
+.btn.btn-gold:hover{background:linear-gradient(180deg,#f6e5bf,#ae8e44)!important}
 .ncs-shop-crest span{font-size:9.5px!important}
 
 /* Phones: the Weddings / Shop bar reads as two choices. A short prompt above it, each side shaped
    as its own button, the chosen side marked in gold and the other side carrying a "tap" arrow. */
 @media (max-width:699px){
 .gl-tabs{grid-template-columns:minmax(0,1fr) 8px minmax(0,1fr);padding:0 10px 8px}
-.gl-tabs::before{content:"Choose your experience";grid-column:1/-1;padding:6px 0 5px;text-align:center;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#7a5a2c}
+.gl-tabs::before{content:"Choose your experience";grid-column:1/-1;padding:6px 0 5px;text-align:center;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#725d29}
 .gl-tabs i{background:none}
-.gl-tabs button{position:relative;min-height:54px;border:1px solid #d9c39a;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(60,40,20,.08);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
-.gl-tabs button[aria-selected="true"]{background:var(--cream-2);border:2px solid #b8873f;box-shadow:0 2px 8px rgba(120,80,30,.18)}
+.gl-tabs button{position:relative;min-height:54px;border:1px solid #d7c495;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(60,40,20,.08);transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
+.gl-tabs button[aria-selected="true"]{background:var(--cream-2);border:2px solid #ae8c3c;box-shadow:0 2px 8px rgba(120,80,30,.18)}
 .gl-tabs button[aria-selected="false"]{color:#4a3726}
-.gl-tabs button[aria-selected="false"]::after{content:"\203A";position:absolute;right:8px;top:50%;transform:translateY(-55%);font-size:22px;line-height:1;color:#a87a3d}
+.gl-tabs button[aria-selected="false"]::after{content:"\203A";position:absolute;right:8px;top:50%;transform:translateY(-55%);font-size:22px;line-height:1;color:#9d7f39}
 .gl-tabs button:active{transform:scale(.98)}
-.gl-tabs button:focus-visible{outline:3px solid #a87a3d;outline-offset:2px}
+.gl-tabs button:focus-visible{outline:3px solid #9d7f39;outline-offset:2px}
 }
 @media (max-width:699px) and (prefers-reduced-motion:reduce){.gl-tabs button{transition:none}.gl-tabs button:active{transform:none}}

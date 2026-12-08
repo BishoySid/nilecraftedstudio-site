@@ -26,7 +26,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="nile-carriage.css?v=20261102">
+  <link rel="stylesheet" href="nile-carriage.css?v=20261208c">
   <style>
     :root {
       --cream: #f7f0e8;
@@ -37,7 +37,7 @@
       --brown: #4a3324;
       --rose: #d19a8e;
       --rose-dark: #b97e72;
-      --gold: #a87a3d;
+      --gold: #9d7f39;
       --line: #e3d5c6;
       --serif: "Cormorant Garamond", Georgia, serif;
       --sans: "Jost", "Helvetica Neue", Arial, sans-serif;
@@ -150,12 +150,12 @@
 
     /* Our Story */
     .about { position: relative; background:
-        radial-gradient(70% 60% at 85% 10%, rgba(232, 204, 146, .22), transparent 70%),
+        radial-gradient(70% 60% at 85% 10%, rgba(231,205,142, .22), transparent 70%),
         radial-gradient(60% 50% at 5% 95%, rgba(209, 154, 142, .14), transparent 70%),
         linear-gradient(180deg, var(--cream) 0%, #f3e9dd 100%); }
     .about-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(36px, 6vw, 96px); align-items: center; }
-    .story-art { position: relative; margin: 0; padding: 14px; border: 1px solid rgba(168, 122, 61, .45); }
-    .story-art::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(168, 122, 61, .2); pointer-events: none; }
+    .story-art { position: relative; margin: 0; padding: 14px; border: 1px solid rgba(157,127,57, .45); }
+    .story-art::before { content: ""; position: absolute; inset: -9px; border: 1px solid rgba(157,127,57, .2); pointer-events: none; }
     .story-art img { width: 100%; box-shadow: 0 30px 60px -28px rgba(74, 51, 36, .45); }
     .about-grid h2 { font-weight: 500; font-size: clamp(36px, 3.6vw, 52px); line-height: 1.08; margin: 16px 0 24px; }
     .about-grid .eyebrow { color: var(--gold); display: flex; align-items: center; gap: 14px; }
@@ -173,32 +173,32 @@
       background: radial-gradient(90% 80% at 22% 35%, #5a3f2c 0%, #3a2819 45%, #24180f 100%);
       display: flex; flex-wrap: wrap; align-items: center; gap: clamp(44px, 6vw, 84px); box-shadow: 0 40px 80px -40px rgba(36, 24, 15, .7); }
     .founder::before, .founder::after { content: ""; position: absolute; pointer-events: none; z-index: -1; }
-    .founder::before { inset: 14px; border: 1px solid rgba(232, 204, 146, .5); }
-    .founder::after { inset: 20px; border: 1px solid rgba(232, 204, 146, .18); }
+    .founder::before { inset: 14px; border: 1px solid rgba(231,205,142, .5); }
+    .founder::after { inset: 20px; border: 1px solid rgba(231,205,142, .18); }
     .founder-portrait { position: relative; flex: 1 1 320px; max-width: 420px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-    .founder-portrait::before { content: ""; position: absolute; z-index: -1; inset: -12% -18% 4%; background: radial-gradient(closest-side, rgba(246, 222, 170, .26), transparent); }
-    .founder-frame { width: 100%; padding: 12px; background: linear-gradient(135deg, #c9a063 0%, #f1dcae 22%, #a87a3d 48%, #e8cc92 72%, #8a6230 100%); box-shadow: 0 34px 60px -24px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3); }
+    .founder-portrait::before { content: ""; position: absolute; z-index: -1; inset: -12% -18% 4%; background: radial-gradient(closest-side, rgba(246,223,168, .26), transparent); }
+    .founder-frame { width: 100%; padding: 12px; background: linear-gradient(135deg, #c4a254 0%, #f1ddad 22%, #9d7f39 48%, #e7cd8e 72%, #8a6230 100%); box-shadow: 0 34px 60px -24px rgba(0, 0, 0, .7), 0 2px 6px rgba(0, 0, 0, .3); }
     .founder-frame > div { padding: 3px; background: #4a3324; }
-    .founder-frame > div > div { padding: 14px; background: #efe4d3; box-shadow: inset 0 0 0 1px #d8c4a6, inset 0 0 22px rgba(168, 122, 61, .22); }
+    .founder-frame > div > div { padding: 14px; background: #efe4d3; box-shadow: inset 0 0 0 1px #d5c5a0, inset 0 0 22px rgba(157,127,57, .22); }
     .founder-frame img { display: block; width: 100%; aspect-ratio: 764 / 1024; object-fit: cover; }
-    .founder-plaque { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 26px; background: linear-gradient(180deg, #f1dcae, #b88a4a); color: #2a1d14; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .6); }
+    .founder-plaque { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 9px 26px; background: linear-gradient(180deg, #f1ddad, #ae8e44); color: #2a1d14; box-shadow: 0 8px 18px -8px rgba(0, 0, 0, .6); }
     .founder-plaque b { font-family: var(--serif); font-weight: 500; font-size: 17px; letter-spacing: .14em; text-transform: uppercase; }
     .founder-plaque span { font-family: var(--sans); font-size: 10.5px; letter-spacing: .28em; text-transform: uppercase; }
     .founder-body { flex: 999 1 420px; min-width: 0; }
-    .founder .eyebrow { color: #e8cc92; }
+    .founder .eyebrow { color: #e7cd8e; }
     .founder-title { margin: 6px 0 4px; }
-    .founder-title h2 { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(52px, 6.4vw, 86px); line-height: 1.12; margin: 0; padding-right: .2em; color: #e8cc92;
-      background: linear-gradient(180deg, #f8e7bf 10%, #d9b06c 55%, #b58546 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-    .flourish { display: block; width: min(320px, 80%); height: 18px; margin: 2px 0 6px; color: #d9b06c; }
+    .founder-title h2 { font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: clamp(52px, 6.4vw, 86px); line-height: 1.12; margin: 0; padding-right: .2em; color: #e7cd8e;
+      background: linear-gradient(180deg, #f8e7bf 10%, #d5b25e 55%, #aa8a42 90%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .flourish { display: block; width: min(320px, 80%); height: 18px; margin: 2px 0 6px; color: #d5b25e; }
     .flourish path { stroke-dasharray: 400; stroke-dashoffset: 0; }
     .founder h3 { font-weight: 500; font-size: clamp(27px, 2.6vw, 35px); line-height: 1.15; margin: 14px 0 16px; color: #fbf3e6; }
     .founder p { color: rgba(243, 230, 211, .8); font-size: 18.5px; line-height: 1.65; margin-bottom: 16px; }
     .founder .founder-lead { font-size: 20.5px; color: #fbf3e6; }
     .creds { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0 24px; }
-    .creds li { max-width: 100%; font-family: var(--sans); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #f1dcae; padding: 9px 16px; border: 1px solid rgba(232, 204, 146, .4); border-radius: 999px; background: rgba(232, 204, 146, .06); }
-    .founder .sig { font-family: 'Pinyon Script', cursive; font-size: 52px; line-height: 1; color: #e8cc92; margin: 20px 0 28px; }
-    .btn-gold { background: linear-gradient(180deg, #f1dcae, #c69a58); color: #2a1d14; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); }
-    .btn-gold:hover { background: linear-gradient(180deg, #f6e5bf, #b88a4a); }
+    .creds li { max-width: 100%; font-family: var(--sans); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: #f1ddad; padding: 9px 16px; border: 1px solid rgba(231,205,142, .4); border-radius: 999px; background: rgba(231,205,142, .06); }
+    .founder .sig { font-family: 'Pinyon Script', cursive; font-size: 52px; line-height: 1; color: #e7cd8e; margin: 20px 0 28px; }
+    .btn-gold { background: linear-gradient(180deg, #f1ddad, #c19c48); color: #2a1d14; box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .6); }
+    .btn-gold:hover { background: linear-gradient(180deg, #f6e5bf, #ae8e44); }
     @keyframes founderInk { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -10% 0 0); } }
     @keyframes flourishDraw { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
     .founder.is-visible .founder-title h2 { animation: founderInk 2.4s cubic-bezier(.45,.1,.3,1) .2s both; }
@@ -217,7 +217,7 @@
     }
 
     .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
-    .step { background: #fff; border: 1px solid var(--line); outline: 1px solid rgba(168,122,61,.18); outline-offset: -8px; padding: 40px 32px; text-align: center; transition: transform .25s, box-shadow .25s; }
+    .step { background: #fff; border: 1px solid var(--line); outline: 1px solid rgba(157,127,57,.18); outline-offset: -8px; padding: 40px 32px; text-align: center; transition: transform .25s, box-shadow .25s; }
     .step:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -22px rgba(74,51,36,.35); }
     .step::before { counter-increment: s; content: "0" counter(s); display: block; font-family: var(--serif); font-style: italic; font-size: 42px; line-height: 1; color: var(--gold); margin-bottom: 14px; }
     .step h3 { font-weight: 500; font-size: 24px; margin-bottom: 8px; }
@@ -227,11 +227,11 @@
     .gallery { background: var(--cream); }
     .gallery-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
     .gallery-grid img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-    .gallery-more { aspect-ratio: 3 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; color: #fbf7f2; background: radial-gradient(circle at 30% 20%, #5a4130 0%, #3e2a1d 70%); border: 1px solid rgba(168, 122, 61, .55); outline: 1px solid rgba(168, 122, 61, .35); outline-offset: -8px; transition: transform .2s; }
+    .gallery-more { aspect-ratio: 3 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; color: #fbf7f2; background: radial-gradient(circle at 30% 20%, #5a4130 0%, #3e2a1d 70%); border: 1px solid rgba(157,127,57, .55); outline: 1px solid rgba(157,127,57, .35); outline-offset: -8px; transition: transform .2s; }
     .gallery-more:hover { transform: translateY(-2px); }
-    .gallery-more svg { width: 32px; height: 32px; color: #e8cc92; }
+    .gallery-more svg { width: 32px; height: 32px; color: #e7cd8e; }
     @media (min-width: 1121px) { .gallery-more { gap: 6px; padding: 14px; } .gallery-more strong { font-size: clamp(18px, 1.4vw, 22px); } .gallery-more-btn { padding: 7px 14px; } }
-    .gallery-more .eyebrow { color: #e8cc92; font-size: 11px; }
+    .gallery-more .eyebrow { color: #e7cd8e; font-size: 11px; }
     .gallery-more strong { font-family: var(--serif); font-weight: 500; font-size: clamp(20px, 1.7vw, 25px); line-height: 1.15; }
     .gallery-more-btn { margin-top: 4px; font-family: var(--sans); font-size: 12px; letter-spacing: .08em; padding: 10px 16px; border-radius: 999px; background: #e6c3b8; color: var(--ink); }
 
@@ -321,7 +321,7 @@
     .quick label { display: flex; flex-direction: column; gap: 6px; font-family: var(--sans); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--ink-soft); }
     .quick select, .quick input { min-width: 170px; min-height: 48px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 400 16px var(--sans); letter-spacing: 0; text-transform: none; }
     .quick .btn { min-height: 48px; }
-    .promise { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 18px; border: 1px solid rgba(168,122,61,.35); border-radius: 999px; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: rgba(232,204,146,.12); }
+    .promise { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 10px 18px; border: 1px solid rgba(157,127,57,.35); border-radius: 999px; font-family: var(--sans); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink); background: rgba(231,205,142,.12); }
     .promise svg { width: 16px; height: 16px; color: var(--gold); }
     @media (max-width: 720px) { .quick .q-intro { width: 100%; text-align: center; margin: 0; } .quick label, .quick select, .quick input, .quick .btn { width: 100%; min-width: 0; } }
 
@@ -349,7 +349,7 @@
       .mbar a.go { background: var(--rose); border-color: var(--rose); color: #fff; }
     }
     /* Music toggle */
-    .music-btn { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 1px solid rgba(169, 120, 47, .45); background: rgba(251, 247, 242, .94); backdrop-filter: blur(8px); color: var(--ink); font-family: var(--sans); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 24px rgba(74, 51, 36, .14); transition: background .2s, transform .2s; }
+    .music-btn { position: fixed; right: 20px; bottom: 20px; z-index: 60; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 1px solid rgba(159,125,44, .45); background: rgba(251, 247, 242, .94); backdrop-filter: blur(8px); color: var(--ink); font-family: var(--sans); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 24px rgba(74, 51, 36, .14); transition: background .2s, transform .2s; }
     .music-btn:hover { transform: translateY(-1px); background: #fff; }
     .music-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .music-icon { width: 32px; height: 32px; border-radius: 50%; background: var(--gold); color: #fff; display: grid; place-items: center; }
@@ -374,18 +374,18 @@
     .music-btn.egg-ready:hover { background: transparent; transform: translateY(-3px); }
     .music-btn.egg-ready:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 18px; }
     .music-btn.egg-ready.egg-shimmer .lotus-egg { animation: egg-shimmer 2.6s ease-in-out; }
-    @keyframes egg-shimmer { 50% { filter: drop-shadow(0 6px 10px rgba(74, 51, 36, .18)) drop-shadow(0 0 16px rgba(240, 200, 120, .8)); } }
+    @keyframes egg-shimmer { 50% { filter: drop-shadow(0 6px 10px rgba(74, 51, 36, .18)) drop-shadow(0 0 16px rgba(239,201,111, .8)); } }
     .lotus-dust { position: fixed; z-index: 61; pointer-events: none; }
     @media (max-width: 720px) { .music-btn.egg-ready { width: 96px; height: 124px; padding: 0; right: 8px; bottom: calc(74px + env(safe-area-inset-bottom)); } }
     @property --ring { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
     .music-btn::before { content: ""; position: absolute; inset: -5px; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0; transition: opacity .8s ease;
-      background: conic-gradient(from var(--ring), rgba(232, 204, 146, 0) 0deg, rgba(232, 204, 146, 0) 200deg, #e8cc92 290deg, var(--gold) 345deg, rgba(232, 204, 146, 0) 360deg);
+      background: conic-gradient(from var(--ring), rgba(231,205,142, 0) 0deg, rgba(231,205,142, 0) 200deg, #e7cd8e 290deg, var(--gold) 345deg, rgba(231,205,142, 0) 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
     .music-btn.hint::before { opacity: 1; animation: music-ring 1.6s linear infinite; }
     .music-btn.hint { animation: music-glow 2.4s ease-in-out 3; }
     @keyframes music-ring { to { --ring: 360deg; } }
-    @keyframes music-glow { 0%, 100% { box-shadow: 0 8px 24px rgba(74, 51, 36, .14), 0 0 0 0 rgba(212, 170, 92, 0); } 50% { box-shadow: 0 8px 24px rgba(74, 51, 36, .14), 0 0 22px 4px rgba(212, 170, 92, .45); } }
-    @media (prefers-reduced-motion: reduce) { .music-btn.hint::before { animation: none; background: linear-gradient(#e8cc92, var(--gold)); } .music-btn.hint { animation: none; box-shadow: 0 8px 24px rgba(74, 51, 36, .14), 0 0 18px 3px rgba(212, 170, 92, .4); } }
+    @keyframes music-glow { 0%, 100% { box-shadow: 0 8px 24px rgba(74, 51, 36, .14), 0 0 0 0 rgba(210,171,83, 0); } 50% { box-shadow: 0 8px 24px rgba(74, 51, 36, .14), 0 0 22px 4px rgba(210,171,83, .45); } }
+    @media (prefers-reduced-motion: reduce) { .music-btn.hint::before { animation: none; background: linear-gradient(#e7cd8e, var(--gold)); } .music-btn.hint { animation: none; box-shadow: 0 8px 24px rgba(74, 51, 36, .14), 0 0 18px 3px rgba(210,171,83, .4); } }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
     /* ===== Symmetry & UX pass (Oct 29, 2026): desktop / tablet / phone ===== */
@@ -453,16 +453,16 @@
       .features p { font-size: 14px; line-height: 1.4; }
     }
   </style>
-  <link rel="stylesheet" href="golden.css?v=20261106">
-  <link rel="stylesheet" href="nile-polish.css?v=20261108">
-<style id="ncs-main-logo">.gl-crest-logo img.ncs-main{width:auto;height:clamp(84px,8vw,108px);max-width:none}@media (min-width:1700px){.gl-crest-logo img.ncs-main{width:auto;height:120px}}@media (min-width:2200px){.gl-crest-logo img.ncs-main{width:auto;height:140px}}@media (max-width:699px){.gl-crest-logo img.ncs-main{width:min(250px,70vw);height:auto}}@media (max-width:560px) and (max-height:790px){.gl-crest-logo img.ncs-main{width:min(220px,64vw);height:auto}}@media (max-height:500px){.gl-crest-logo img.ncs-main{width:auto;height:56px}}.ncs-wed-crest{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 0 4px}.ncs-wed-crest img{width:70px;height:auto;display:block}.ncs-wed-crest b{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:17px;line-height:1.15;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#c9992a;background:linear-gradient(180deg,#ddb037 0%,#e9c14c 35%,#e2b740 70%,#bb8d1e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(93,63,9,.6))}.ncs-wed-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#6b4a0c}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 250px)*1.733))}@media (max-width:699px){.ncs-wed-crest img{width:60px}.ncs-wed-crest b{font-size:15px}.ncs-wed-crest span{font-size:8px}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 196px)*1.733))}}
+  <link rel="stylesheet" href="golden.css?v=20261208c">
+  <link rel="stylesheet" href="nile-polish.css?v=20261208c">
+<style id="ncs-main-logo">.gl-crest-logo img.ncs-main{width:auto;height:clamp(84px,8vw,108px);max-width:none}@media (min-width:1700px){.gl-crest-logo img.ncs-main{width:auto;height:120px}}@media (min-width:2200px){.gl-crest-logo img.ncs-main{width:auto;height:140px}}@media (max-width:699px){.gl-crest-logo img.ncs-main{width:min(250px,70vw);height:auto}}@media (max-width:560px) and (max-height:790px){.gl-crest-logo img.ncs-main{width:min(220px,64vw);height:auto}}@media (max-height:500px){.gl-crest-logo img.ncs-main{width:auto;height:56px}}.ncs-wed-crest{display:flex;flex-direction:column;align-items:center;gap:0;margin:0 0 4px}.ncs-wed-crest img{width:70px;height:auto;display:block}.ncs-wed-crest b{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:17px;line-height:1.15;letter-spacing:.2em;margin-right:-.2em;text-transform:uppercase;color:#c8992a;background:linear-gradient(180deg,#deaf40 0%,#e9c14c 35%,#e2b740 70%,#bc8c1e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 0 rgba(93,63,9,.6))}.ncs-wed-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#674b0c}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 250px)*1.733))}@media (max-width:699px){.ncs-wed-crest img{width:60px}.ncs-wed-crest b{font-size:15px}.ncs-wed-crest span{font-size:8px}.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 196px)*1.733))}}
 /* side logo in header, lotus icon in centre band */
 header .brand{display:flex;align-items:center}
 header .brand img.ncs-side{display:block!important;width:auto!important;height:46px!important;max-width:none;opacity:1!important;transition:none!important}
 header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .gl-crest{min-height:0!important;padding-top:6px!important;padding-bottom:6px!important;box-shadow:0 3px 0 -1px #1f5aa6}
 .gl-crest-logo{display:flex!important;align-items:center;gap:12px}
-.gl-crest-logo:before,.gl-crest-logo:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,rgba(200,150,42,0),#c8962a)}
+.gl-crest-logo:before,.gl-crest-logo:after{content:"";width:46px;height:1px;background:linear-gradient(90deg,rgba(197,151,41,0),#c59729)}
 .gl-crest-logo:after{transform:scaleX(-1)}
 .gl-crest-logo img.ncs-main.ncs-lotus{height:38px!important;width:38px!important}
 @media (max-width:699px){header .brand img.ncs-side{height:40px!important}.gl-crest-logo img.ncs-main.ncs-lotus{height:30px!important;width:30px!important}.gl-crest-logo:before,.gl-crest-logo:after{width:28px}}
@@ -471,15 +471,15 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 .ncs-wed-crest img{width:84px}.ncs-wed-crest b{font-size:19px}
 .gl-crest-logo img.ncs-main.ncs-lotus{height:28px!important;width:28px!important}
 .gl-quicklinks{display:none!important}
-.ncs-quiet{font-family:var(--sans);font-size:13px;color:#6e5644;margin:12px 0 0;text-align:center}.ncs-quiet a{color:#8a5f26;border-bottom:1px solid #c9a463;padding-bottom:1px}
+.ncs-quiet{font-family:var(--sans);font-size:13px;color:#6e5644;margin:12px 0 0;text-align:center}.ncs-quiet a{color:#7f6323;border-bottom:1px solid #c6a65a;padding-bottom:1px}
 .ncs-shop-card{box-sizing:border-box;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding:14px 16px 16px;border-radius:28px;border:1px solid #e3d5c6;background:radial-gradient(at 50% 46%,#fffaf2 0%,#f7f0e8 50%,#e9d6bf 100%)}
 .ncs-shop-crest{display:flex;flex-direction:column;align-items:center;margin:0 0 2px}.ncs-shop-crest img{display:block;width:auto;height:72px}
-.ncs-shop-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#6b4a0c}
+.ncs-shop-crest span{font-family:Cinzel,"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:8.5px;line-height:1.5;letter-spacing:.22em;margin-right:-.22em;text-transform:uppercase;color:#674b0c}
 .ncs-shop-lead{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.2;color:#6e5644;margin:4px 0 10px;text-align:center}
 .ncs-shop-card .cats.ncs-fun{flex:1 1 auto!important;width:100%;min-height:0;gap:10px!important;grid-auto-rows:1fr!important}
 .gl-col .cats.ncs-fun .cat-bridal{display:none!important}
-.gl-col .cats.ncs-fun .cat{aspect-ratio:auto!important;min-height:0!important;border:1.5px dashed #c9a463;border-radius:18px;color:#3b2a1e;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:12px 30px 12px 14px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
-.gl-col .cats.ncs-fun .cat::after{content:"\2192";inset:auto 12px 9px auto;background:none;color:#a87a3d;font:16px/1 var(--sans)}
+.gl-col .cats.ncs-fun .cat{aspect-ratio:auto!important;min-height:0!important;border:1.5px dashed #c6a65a;border-radius:18px;color:#3b2a1e;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;padding:12px 30px 12px 14px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.6)}
+.gl-col .cats.ncs-fun .cat::after{content:"\2192";inset:auto 12px 9px auto;background:none;color:#9d7f39;font:16px/1 var(--sans)}
 .gl-col .cats.ncs-fun .ncs-f-k{background:#f6eaf0}.gl-col .cats.ncs-fun .ncs-f-b{background:#eaf3f7}.gl-col .cats.ncs-fun .ncs-f-p{background:#f8ebe2}.gl-col .cats.ncs-fun .ncs-f-g{background:#eef4e6}
 .gl-col .cats.ncs-fun .cat img{position:static;flex:0 0 32%;width:32%;height:auto;max-height:84px;object-fit:contain;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .gl-col .cats.ncs-fun .cat:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.6),0 12px 22px -16px rgba(60,40,28,.6)}
@@ -510,10 +510,10 @@ header .brand span.ncs-hide{position:absolute;width:1px;height:1px;overflow:hidd
 body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 12px;padding:7px clamp(18px,2.6vw,36px)!important;text-align:left}
 .gl-crest .gl-crest-logo{order:-1;gap:0!important}.gl-crest .gl-crest-logo:before,.gl-crest .gl-crest-logo:after{display:none}
 .gl-crest h1.gl-crest-l,.gl-crest .gl-crest-h{font-size:22px!important;text-align:left;white-space:nowrap}
-.gl-crest h1.gl-crest-l:after{content:"\00b7";margin-left:12px;color:#c9a463}
+.gl-crest h1.gl-crest-l:after{content:"\00b7";margin-left:12px;color:#c6a65a}
 .ncs-trust{list-style:none;margin:0 0 0 auto;padding:0;display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
 .ncs-trust li{display:flex;align-items:center;gap:8px;color:#3b2a1e}
-.ncs-trust svg{width:24px;height:24px;flex:0 0 auto;color:#a87a3d}
+.ncs-trust svg{width:24px;height:24px;flex:0 0 auto;color:#9d7f39}
 .ncs-trust span{display:flex;flex-direction:column;line-height:1.15}
 .ncs-trust b{font-family:var(--sans);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
 .ncs-trust i{font-family:var(--serif);font-style:normal;font-size:13.5px;color:#6e5644;white-space:nowrap}
@@ -522,7 +522,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 @media (max-width:1099px){.ncs-trust{margin:0;flex:1 0 100%;justify-content:center;gap:22px}}
 @media (max-width:699px){.gl-crest h1.gl-crest-l,.gl-crest .gl-crest-h{font-size:19px!important}.gl-crest h1.gl-crest-l:after{margin-left:8px}body[data-layout="c"] .gl-crest{gap:5px 8px;padding:6px 10px 7px!important}.gl-crest .gl-crest-logo{display:none!important}.ncs-trust{gap:0;justify-content:space-between}.ncs-trust li{flex:1 1 0;flex-direction:column;gap:2px;text-align:center}.ncs-trust svg{width:20px;height:20px}.ncs-trust b{font-size:9px;letter-spacing:.08em}}
 </style>
-<link rel="stylesheet" href="nile-refine.css?v=20261208b">
+<link rel="stylesheet" href="nile-refine.css?v=20261208c">
 </head>
 <body data-layout="c">
   <a class="skip" href="#main">Skip to content</a>
@@ -531,12 +531,12 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   <a class="announce" href="#date-widget" data-quote data-category="Gifts &amp; Keepsakes" data-occasion="Holiday">
     <p class="eyebrow"><span class="ann-text"><span class="ann-full">&#127876; Holiday 2026 Custom Orders Open &mdash; Limited handmade production slots &middot; Order early for holiday delivery</span><span class="ann-short">&#127876; Holiday 2026 Orders Open &middot; Order Early</span></span><span class="ann-go" aria-hidden="true">&rarr;</span></p>
   </a>
-  <a class="countdown-link" href="/countdown.html" style="display:block;text-align:center;padding:9px 14px;background:#0b1a3d;color:#e9c46a;font-size:13px;letter-spacing:.03em;text-decoration:none">&#10024; <span class="cd-full">Our Christmas countdown to New Year&rsquo;s Eve &middot; Open today&rsquo;s door</span><span class="cd-short">Christmas countdown &middot; Open today&rsquo;s door</span> &rarr;</a>
+  <a class="countdown-link" href="/countdown.html" style="display:block;text-align:center;padding:9px 14px;background:#0b1a3d;color:#e9c46b;font-size:13px;letter-spacing:.03em;text-decoration:none">&#10024; <span class="cd-full">Our Christmas countdown to New Year&rsquo;s Eve &middot; Open today&rsquo;s door</span><span class="cd-short">Christmas countdown &middot; Open today&rsquo;s door</span> &rarr;</a>
 
   <header id="top">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="Nile Crafted Studio home">
-        <img class="ncs-side" src="logo-main.webp" alt="Nile Crafted Studio" width="960" height="274">
+        <img class="ncs-side" src="logo-main.webp?v=20261208" alt="Nile Crafted Studio" width="960" height="274">
         <span class="ncs-hide">Nile Crafted Studio</span>
       </a>
 
@@ -576,7 +576,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 
 <div class="gl-crest">
   <h1 class="gl-crest-l">Made with Heart</h1>
-  <a class="gl-crest-logo" href="#top" aria-label="Nile Crafted Studio home"><img class="ncs-main ncs-lotus" src="mark-lotus.webp" alt="Nile Crafted Studio" width="256" height="256"></a>
+  <a class="gl-crest-logo" href="#top" aria-label="Nile Crafted Studio home"><img class="ncs-main ncs-lotus" src="mark-lotus.webp?v=20261208" alt="Nile Crafted Studio" width="256" height="256"></a>
   <p class="gl-crest-r gl-crest-h"><em>Designed for Your Story</em></p>
   <ul class="ncs-trust" aria-label="Why shop with us"><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 12h24v20H4zM28 19h8l6 7v6H28z"/><circle cx="12" cy="35" r="3.5"/><circle cx="35" cy="35" r="3.5"/></svg><span><b>Local Delivery</b><i>Staten Island &amp; nearby</i></span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 5 41 14v20L24 43 7 34V14z"/><path d="M7 14l17 9 17-9M24 23v20M15.5 9.5l17 9"/></svg><span><b>Shipping</b><i>US &amp; international</i></span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M24 40S7 30 7 18a8.5 8.5 0 0 1 17-3 8.5 8.5 0 0 1 17 3c0 12-17 22-17 22Z"/></svg><span><b>Custom Orders</b><i>Your vision, made real</i></span></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8h22l8 10-19 23L5 18z"/><path d="M5 18h38M19 8l-4 10 9 23 9-23-4-10"/></svg><span><b>Quality &amp; Care</b><i>Details in every piece</i></span></li></ul>
 </div>
@@ -600,7 +600,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
         </li>
       </ul>
     </section></div>
-<div class="gl-medal" aria-hidden="true"><img src="mark-lotus.webp" alt="" width="72" height="72"></div>
+<div class="gl-medal" aria-hidden="true"><img src="mark-lotus.webp?v=20261208" alt="" width="72" height="72"></div>
 <nav class="gl-quicklinks" aria-label="Shop collections">
   <a href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding">Bridal</a>
   <a href="#apparel">Apparel</a>
@@ -755,9 +755,9 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
           <div class="wc-s1">
             <div class="ncs-wed-crest wc-fade" aria-hidden="true"><img src="mark-weddings.webp" alt="" width="360" height="276" loading="lazy"><b>Weddings</b><span>by Nile Crafted Studio</span></div><p class="wc-lead wc-fade">Step inside our carriage to plan your wedding gifts</p>
             <button type="button" class="wc-cbtn" data-wc-open aria-label="Open the carriage doors to plan your wedding gifts"><svg class="wc-cimg" viewBox="80 0 520 300" aria-hidden="true"><defs>
-<linearGradient id="ncg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d898"></stop><stop offset=".3" stop-color="#c3913f"></stop><stop offset=".55" stop-color="#e8c77b"></stop><stop offset=".8" stop-color="#b9873a"></stop><stop offset="1" stop-color="#8f6227"></stop></linearGradient>
+<linearGradient id="ncg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d79b"></stop><stop offset=".3" stop-color="#bb943a"></stop><stop offset=".55" stop-color="#e8c77a"></stop><stop offset=".8" stop-color="#af8b37"></stop><stop offset="1" stop-color="#836724"></stop></linearGradient>
 <radialGradient id="ncpk" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#fdeee8"></stop><stop offset=".7" stop-color="#efbfb2"></stop><stop offset="1" stop-color="#d0907f"></stop></radialGradient>
-<radialGradient id="ncglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d8" stop-opacity=".95"></stop><stop offset=".45" stop-color="#f7dcae" stop-opacity=".55"></stop><stop offset=".75" stop-color="#f3cfc4" stop-opacity=".22"></stop><stop offset="1" stop-color="#f3cfc4" stop-opacity="0"></stop></radialGradient>
+<radialGradient id="ncglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4d8" stop-opacity=".95"></stop><stop offset=".45" stop-color="#f6dda4" stop-opacity=".55"></stop><stop offset=".75" stop-color="#f3cfc4" stop-opacity=".22"></stop><stop offset="1" stop-color="#f3cfc4" stop-opacity="0"></stop></radialGradient>
 <g id="ncpeony"><g fill="url(#ncpk)" stroke="#cf8f80" stroke-width=".5"><circle cx="0" cy="-5" r="4.6"></circle><circle cx="4.8" cy="-1.5" r="4.6"></circle><circle cx="3" cy="4" r="4.6"></circle><circle cx="-3" cy="4" r="4.6"></circle><circle cx="-4.8" cy="-1.5" r="4.6"></circle><circle cx="0" cy="-2" r="3.4"></circle><circle cx="2" cy="1.4" r="3.2"></circle><circle cx="-2" cy="1.4" r="3.2"></circle></g><circle r="1.6" fill="#c98576"></circle></g>
 <g id="ncleaf"><path d="M0,0 C4,-4.5 11,-4.5 14,0 C11,4.5 4,4.5 0,0Z" fill="#8ea07d"></path><path d="M1,0 H12" stroke="#6f8360" stroke-width=".5"></path></g>
 <g id="ncbead"><circle r="2.6" fill="#fbf7f2" stroke="url(#ncg)" stroke-width="1.3"></circle></g>
@@ -787,7 +787,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 <path d="M317,80 C303,77 293,66 292,53 C304,57 313,67 317,80Z" stroke-width="2.2"></path>
 <path d="M323,80 C337,77 347,66 348,53 C336,57 327,67 323,80Z" stroke-width="2.2"></path>
 <path d="M300,190 V122 C300,108 340,108 340,122 V190" stroke-width="2.2"></path>
-<path d="M320,111 V190" stroke="#b9873a" stroke-width="1.6"></path>
+<path d="M320,111 V190" stroke="#af8b37" stroke-width="1.6"></path>
 <path d="M304,146 V126 C304,117 316,117 316,126 V146Z M324,146 V126 C324,117 336,117 336,126 V146Z" stroke-width="1.3"></path>
 <path d="M305,127 C308,132 312,132 315,127 M325,127 C328,132 332,132 335,127" stroke-width=".9"></path>
 <path d="M316.5,151 V159 M323.5,151 V159" stroke-width="1.6"></path>
@@ -805,7 +805,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 <use href="#ncpeony" transform="translate(356,158) scale(.75)"></use>
 <use href="#ncpeony" transform="translate(310,171) scale(.5)"></use>
 <use href="#ncpeony" transform="translate(330,171) scale(.5)"></use>
-</g><path class="heart h1" d="M124,96 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e3ad9f"></path><path class="heart h2" d="M150,122 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e8bcb0"></path><path class="heart h3" d="M112,82 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e3ad9f"></path><g transform="translate(272,48) scale(1)"><use class="spark k0" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(374,44) scale(0.8)"><use class="spark k1" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(436,118) scale(0.9)"><use class="spark k2" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(214,142) scale(0.7)"><use class="spark k3" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(478,196) scale(0.8)"><use class="spark k4" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(176,62) scale(0.7)"><use class="spark k0" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(150,152) scale(0.6)"><use class="spark k1" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(508,140) scale(0.9)"><use class="spark k2" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(300,22) scale(0.6)"><use class="spark k3" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(560,180) scale(0.6)"><use class="spark k4" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(110,120) scale(0.6)"><use class="spark k0" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g><g transform="translate(452,70) scale(0.7)"><use class="spark k1" href="#ncstar" fill="#f6dfa0" stroke="#d9b56a" stroke-width=".6"></use></g></svg></button>
+</g><path class="heart h1" d="M124,96 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e3ad9f"></path><path class="heart h2" d="M150,122 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e8bcb0"></path><path class="heart h3" d="M112,82 c-2.5,-3.5 -8,0 -4.5,4.5 l4.5,3.5 l4.5,-3.5 c3.5,-4.5 -2,-8 -4.5,-4.5z" fill="#e3ad9f"></path><g transform="translate(272,48) scale(1)"><use class="spark k0" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(374,44) scale(0.8)"><use class="spark k1" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(436,118) scale(0.9)"><use class="spark k2" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(214,142) scale(0.7)"><use class="spark k3" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(478,196) scale(0.8)"><use class="spark k4" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(176,62) scale(0.7)"><use class="spark k0" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(150,152) scale(0.6)"><use class="spark k1" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(508,140) scale(0.9)"><use class="spark k2" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(300,22) scale(0.6)"><use class="spark k3" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(560,180) scale(0.6)"><use class="spark k4" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(110,120) scale(0.6)"><use class="spark k0" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g><g transform="translate(452,70) scale(0.7)"><use class="spark k1" href="#ncstar" fill="#f7dfa6" stroke="#d8b565" stroke-width=".6"></use></g></svg></button>
             <div class="wc-fade"><button type="button" class="wc-hint" data-wc-open>Plan your wedding gifts</button><p class="ncs-quiet">or go straight to <a href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding">bridal party gifts</a></p></div>
           </div>
 
@@ -815,18 +815,18 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
                 <div class="wc-card" role="group" aria-labelledby="wcInsideTitle">
                   <button type="button" class="wc-close" data-wc-close aria-label="Close the carriage doors"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
                   <div class="wc-head">
-                    <svg aria-hidden="true" width="46" height="34" viewBox="286 34 68 50" fill="none" stroke="#b8893f" stroke-width="2.4" stroke-linejoin="round"><path d="M320,80 C310,68 311,52 320,40 C329,52 330,68 320,80Z"/><path d="M317,80 C303,77 293,66 292,53 C304,57 313,67 317,80Z"/><path d="M323,80 C337,77 347,66 348,53 C336,57 327,67 323,80Z"/></svg>
+                    <svg aria-hidden="true" width="46" height="34" viewBox="286 34 68 50" fill="none" stroke="#af8d3c" stroke-width="2.4" stroke-linejoin="round"><path d="M320,80 C310,68 311,52 320,40 C329,52 330,68 320,80Z"/><path d="M317,80 C303,77 293,66 292,53 C304,57 313,67 317,80Z"/><path d="M323,80 C337,77 347,66 348,53 C336,57 327,67 323,80Z"/></svg>
                     <p class="eyebrow">Step inside</p>
                     <h3 id="wcInsideTitle" tabindex="-1">Plan your wedding gifts</h3>
                     <p>Choose where you&rsquo;d like to begin.</p>
                   </div>
                   <div class="wc-opts">
-                    <a class="wc-opt" href="#wedding-timeline" data-wc-leave><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#a87a3d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="wc-ot"><b>Gift Timeline</b><span>What to order, and when</span></span></a>
-                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#a87a3d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg></span><span class="wc-ot"><b>Bridal Party</b><span>For bridesmaids &amp; groomsmen</span></span></a>
-                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Events &amp; Celebrations" data-occasion="Bridal Shower"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#a87a3d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-5 8zM12 11v8M8 21h8"/></svg></span><span class="wc-ot"><b>Shower &amp; Bachelorette</b><span>Tees, favors &amp; party touches</span></span></a>
-                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Personalized Apparel" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#a87a3d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 4-3 2v12H8V9L5 7z"/></svg></span><span class="wc-ot"><b>Getting Ready</b><span>Pajamas &amp; robes for photos</span></span></a>
-                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Gifts &amp; Keepsakes" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#a87a3d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg></span><span class="wc-ot"><b>Big Day &amp; Thank-Yous</b><span>Gifts for family &amp; helpers</span></span></a>
-                    <a class="wc-opt main" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#f3dc9e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="wc-ot"><b>Plan My Order</b><span>Tell Randa about your day</span></span></a>
+                    <a class="wc-opt" href="#wedding-timeline" data-wc-leave><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#9d7f39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="wc-ot"><b>Gift Timeline</b><span>What to order, and when</span></span></a>
+                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#9d7f39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="1"/><path d="M12 9v11M4 13h16M12 9c-2-4-6-3-5 0M12 9c2-4 6-3 5 0"/></svg></span><span class="wc-ot"><b>Bridal Party</b><span>For bridesmaids &amp; groomsmen</span></span></a>
+                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Events &amp; Celebrations" data-occasion="Bridal Shower"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#9d7f39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-5 8zM12 11v8M8 21h8"/></svg></span><span class="wc-ot"><b>Shower &amp; Bachelorette</b><span>Tees, favors &amp; party touches</span></span></a>
+                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Personalized Apparel" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#9d7f39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3h8l3 4-3 2v12H8V9L5 7z"/></svg></span><span class="wc-ot"><b>Getting Ready</b><span>Pajamas &amp; robes for photos</span></span></a>
+                    <a class="wc-opt" href="#custom-orders" data-quote data-category="Gifts &amp; Keepsakes" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#9d7f39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.5-7 10-7 10z"/></svg></span><span class="wc-ot"><b>Big Day &amp; Thank-Yous</b><span>Gifts for family &amp; helpers</span></span></a>
+                    <a class="wc-opt main" href="#custom-orders" data-quote data-category="Bridal &amp; Bridal Party Gifts" data-occasion="Wedding"><span class="wc-ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#f4dba3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></span><span class="wc-ot"><b>Plan My Order</b><span>Tell Randa about your day</span></span></a>
                   </div>
                 </div>
               </div>
@@ -836,21 +836,21 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
                 <div class="wc-doorway">
                   <div class="wc-light"></div>
                   <svg class="wc-crown" aria-hidden="true" viewBox="0 0 300 110">
-<g fill="none" stroke="#b8893f" stroke-linejoin="round" stroke-linecap="round">
+<g fill="none" stroke="#af8d3c" stroke-linejoin="round" stroke-linecap="round">
 <path d="M150,62 C138,48 139,28 150,12 C161,28 162,48 150,62Z" stroke-width="2.6"></path>
 <path d="M147,62 C131,59 119,46 118,31 C132,35 143,47 147,62Z" stroke-width="2.2"></path>
 <path d="M153,62 C169,59 181,46 182,31 C168,35 157,47 153,62Z" stroke-width="2.2"></path>
 <path d="M150,68 C120,66 92,72 70,84 M150,68 C180,66 208,72 230,84" stroke-width="1.6"></path>
 </g>
-<circle cx="150" cy="7" r="3.4" fill="#fffaf3" stroke="#b8893f" stroke-width="1.4"></circle>
+<circle cx="150" cy="7" r="3.4" fill="#fffaf3" stroke="#af8d3c" stroke-width="1.4"></circle>
 <path d="M30,96 C70,120 110,82 150,92 C190,82 230,120 270,96" fill="none" stroke="#8ea07d" stroke-width="2"></path>
 <g fill="#8ea07d"><path d="M58,104 c6,-7 15,-7 19,0 c-5,6 -13,6 -19,0z"></path><path d="M222,104 c6,-7 15,-7 19,0 c-5,6 -13,6 -19,0z"></path><path d="M120,92 c6,-7 15,-7 19,0 c-5,6 -13,6 -19,0z"></path><path d="M162,92 c6,-7 15,-7 19,0 c-5,6 -13,6 -19,0z"></path></g>
 <g fill="#efbfb2" stroke="#cf8f80" stroke-width=".7"><circle cx="90" cy="103" r="9"></circle><circle cx="150" cy="93" r="11"></circle><circle cx="210" cy="103" r="9"></circle><circle cx="40" cy="98" r="7"></circle><circle cx="260" cy="98" r="7"></circle></g>
 <g fill="#f8dcd3"><circle cx="90" cy="102" r="5"></circle><circle cx="150" cy="92" r="6.2"></circle><circle cx="210" cy="102" r="5"></circle><circle cx="40" cy="97" r="3.8"></circle><circle cx="260" cy="97" r="3.8"></circle></g>
 <g fill="#c98576"><circle cx="90" cy="102" r="1.8"></circle><circle cx="150" cy="92" r="2.2"></circle><circle cx="210" cy="102" r="1.8"></circle></g>
 </svg>
-                  <svg class="wc-lamp l" viewBox="0 0 32 70" fill="none" stroke="#b8893f" stroke-width="2" stroke-linejoin="round"><path d="M16,2 v10 M6,12 h20 l-3,32 h-14z M12,44 l4,10 l4,-10"/><ellipse cx="16" cy="28" rx="5" ry="8" fill="#fbe7b8" stroke="none" opacity=".9"/></svg>
-                  <svg class="wc-lamp r" viewBox="0 0 32 70" fill="none" stroke="#b8893f" stroke-width="2" stroke-linejoin="round"><path d="M16,2 v10 M6,12 h20 l-3,32 h-14z M12,44 l4,10 l4,-10"/><ellipse cx="16" cy="28" rx="5" ry="8" fill="#fbe7b8" stroke="none" opacity=".9"/></svg>
+                  <svg class="wc-lamp l" viewBox="0 0 32 70" fill="none" stroke="#af8d3c" stroke-width="2" stroke-linejoin="round"><path d="M16,2 v10 M6,12 h20 l-3,32 h-14z M12,44 l4,10 l4,-10"/><ellipse cx="16" cy="28" rx="5" ry="8" fill="#fbe7b7" stroke="none" opacity=".9"/></svg>
+                  <svg class="wc-lamp r" viewBox="0 0 32 70" fill="none" stroke="#af8d3c" stroke-width="2" stroke-linejoin="round"><path d="M16,2 v10 M6,12 h20 l-3,32 h-14z M12,44 l4,10 l4,-10"/><ellipse cx="16" cy="28" rx="5" ry="8" fill="#fbe7b7" stroke="none" opacity=".9"/></svg>
                   <div class="wc-door l"><div class="wc-pane"></div><div class="wc-panel"><svg aria-hidden="true" width="34" height="34" viewBox="-12 -12 24 24"><g fill="#efbfb2" stroke="#cf8f80" stroke-width=".5"><circle cx="0" cy="-5" r="4.6"></circle><circle cx="4.8" cy="-1.5" r="4.6"></circle><circle cx="3" cy="4" r="4.6"></circle><circle cx="-3" cy="4" r="4.6"></circle><circle cx="-4.8" cy="-1.5" r="4.6"></circle><circle cx="0" cy="0" r="3.2" fill="#f6d6cc"></circle></g><circle r="1.6" fill="#c98576"></circle></svg></div><div class="wc-handle"></div></div>
                   <div class="wc-door r"><div class="wc-pane"></div><div class="wc-panel"><svg aria-hidden="true" width="34" height="34" viewBox="-12 -12 24 24"><g fill="#efbfb2" stroke="#cf8f80" stroke-width=".5"><circle cx="0" cy="-5" r="4.6"></circle><circle cx="4.8" cy="-1.5" r="4.6"></circle><circle cx="3" cy="4" r="4.6"></circle><circle cx="-3" cy="4" r="4.6"></circle><circle cx="-4.8" cy="-1.5" r="4.6"></circle><circle cx="0" cy="0" r="3.2" fill="#f6d6cc"></circle></g><circle r="1.6" fill="#c98576"></circle></svg></div><div class="wc-handle"></div></div>
                   <div class="wc-step"></div>
@@ -877,7 +877,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
     <div class="gl-head gl-head-s"><p class="eyebrow">Gallery</p><h3>Crafted <em>with care</em></h3></div>
     <div class="gallery-grid">
           <a class="tale-link" href="storybook.html" aria-label="Open Crafted Tales, Randa's storybook of her work">
-            <span class="tale-book" aria-hidden="true"><img src="mark-lotus.webp" alt="" width="40" height="40" loading="lazy"></span>
+            <span class="tale-book" aria-hidden="true"><img src="mark-lotus.webp?v=20261208" alt="" width="40" height="40" loading="lazy"></span>
             <span class="tale-text"><span class="eyebrow">New &middot; The storybook</span><strong>Crafted Tales</strong><span class="tale-sub">Turn the pages of Randa&rsquo;s work</span></span>
             <span class="tale-go">Open the book &rarr;</span>
           </a>
@@ -898,7 +898,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 
   <footer>
     <div class="wrap foot">
-      <a class="brand" href="#top"><img src="mark-lotus.webp" alt="" width="46" height="46"><span>Nile Crafted Studio</span></a>
+      <a class="brand" href="#top"><img src="mark-lotus.webp?v=20261208" alt="" width="46" height="46"><span>Nile Crafted Studio</span></a>
       <nav aria-label="Footer">
         <a href="#shop">Shop</a><a href="#custom-orders">Custom Orders</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#policy">Refund Policy</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a>
       </nav>
