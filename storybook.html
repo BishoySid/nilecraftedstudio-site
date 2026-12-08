@@ -189,15 +189,6 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.tilt,.book,.leaf{transition-duration:.01s}.hint,.tilt,.cover h1,.medal::after{animation:none!important}.pg>*,.plate>*{transition:none!important}}
 
-/* candle (nile-candle.js): the canvas stands behind the book; the light layers sit over it */
-.candle{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
-.tilt{z-index:1}
-.cl-dark,.cl-warm{position:fixed;inset:0;pointer-events:none;z-index:2;will-change:opacity,transform}
-.top,.bar{position:relative;z-index:4}
-.cl-warm{mix-blend-mode:screen}
-.hint{z-index:4}
-.shadow{transform:translate3d(var(--shx,0px),var(--shy,0px),-30px)!important;opacity:var(--sho,1)}
-
 /* sign-in gate */
 .gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:rgba(12,8,16,.62);opacity:0;transition:opacity .3s}
 .gate[hidden]{display:none}
@@ -393,6 +384,5 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 <script src="nile-firebase-config.js?v=20261107" defer></script>
 <script type="module" src="nile-auth.js?v=20261107"></script>
 <script src="storybook.js?v=20261208" defer></script>
-<script src="nile-candle.js?v=20261208" defer></script>
 </body>
 </html>
