@@ -1,0 +1,44 @@
+/* nile-refine.css · December 2026 review pass. Loaded last on the home page.
+   Each rule fixes one finding from the device sweep and design review; see the PR for before/after shots. */
+
+/* Text gold that passes WCAG AA on cream (the brand gold #a87a3d is kept for lines, icons and large display type) */
+.gl-crest .gl-crest-h em,.gl-crest-h em,.policy-sign{color:#8a5f26!important}
+
+/* Tablet (700-959px): the three "how it works" steps were squeezed to a 560px box and wrapped one word per line */
+@media (min-width:700px) and (max-width:959px){
+  .gl-mid .steps{grid-template-columns:1fr;max-width:none;margin:0}
+  .gl-mid .step{padding:12px 18px}
+}
+
+/* Gallery storybook banner: on narrow columns the title and tagline wrapped onto four lines beside the button */
+@media (min-width:700px) and (max-width:1099px){
+  .tale-link{flex-wrap:wrap}
+  .tale-text{flex:1 1 calc(100% - 70px)}
+  .tale-go{flex-basis:100%;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center}
+}
+
+/* Contact cards are stretched to line up with the FAQ column; stack icon, label and value so the height reads as
+   intended rather than as empty boxes */
+@media (min-width:700px){
+  .gl-close .contact-card{flex-direction:column;flex-wrap:nowrap;gap:6px;background:linear-gradient(180deg,#fff,#fdf9f4);transition:border-color .2s,box-shadow .2s,transform .2s}
+  .gl-close .contact-card svg{width:26px;height:26px;color:#a87a3d}
+  .gl-close .contact-card:hover{border-color:#c9a463;box-shadow:0 12px 28px -20px rgba(74,51,36,.45);transform:translateY(-1px)}
+}
+
+/* Touch targets: header icon button and the centre crest link were under 44px */
+.icon-btn{width:44px;height:44px}
+.gl-crest-logo{min-width:44px;min-height:44px;display:grid;place-items:center}
+
+/* Smallest labels: lift to a readable minimum */
+@media (max-width:699px){.ncs-trust b{font-size:10px!important;letter-spacing:.06em!important}}
+.ncs-wed-crest span{font-size:9.5px!important}
+
+/* Footer tagline wrapped a single word ("Yours") onto its own line on phones */
+footer small{text-wrap:balance}
+
+/* Christmas bar: one line on phones */
+.countdown-link .cd-short{display:none}
+@media (max-width:560px){.countdown-link .cd-full{display:none}.countdown-link .cd-short{display:inline}}
+
+/* Calm: respect reduced-motion for the hover lifts added above */
+@media (prefers-reduced-motion:reduce){.gl-close .contact-card{transition:none}.gl-close .contact-card:hover{transform:none}}
