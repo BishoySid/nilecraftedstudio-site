@@ -168,7 +168,7 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .cta a.alt{background:none;color:var(--leather);box-shadow:none;text-transform:none;letter-spacing:.04em;font-family:var(--text);font-size:4.4cqw;font-style:italic}
 .cta a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
 /* hint + controls */
-.hint{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);margin:0;font-family:var(--text);font-style:italic;font-size:19px;color:var(--gold-2);opacity:.9;pointer-events:none;
+.hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-family:var(--text);font-style:italic;font-size:19px;color:var(--gold-2);opacity:.9;pointer-events:none;
   text-shadow:0 0 12px rgba(246,217,160,.6);animation:breathe 2.8s ease-in-out infinite;white-space:nowrap;transition:opacity .5s}
 .is-open .hint,.opening .hint{opacity:0;animation:none}
 .tip{margin:6px 0 0;min-height:1.4em;font-style:italic;font-size:15px;color:var(--gold-2);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity 1s}
@@ -187,6 +187,15 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .is-open .book-btn{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.tilt,.book,.leaf{transition-duration:.01s}.hint,.tilt,.cover h1,.medal::after{animation:none!important}.pg>*,.plate>*{transition:none!important}}
+
+/* candle (nile-candle.js): the canvas stands behind the book; the light layers sit over it */
+.candle{position:absolute;left:0;top:0;z-index:0;pointer-events:none}
+.tilt{z-index:1}
+.cl-dark,.cl-warm{position:fixed;inset:0;pointer-events:none;z-index:2;will-change:opacity,transform}
+.top,.bar{position:relative;z-index:4}
+.cl-warm{mix-blend-mode:screen}
+.hint{z-index:4}
+.shadow{transform:translate3d(var(--shx,0px),var(--shy,0px),-30px)!important;opacity:var(--sho,1)}
 
 /* sign-in gate */
 .gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:rgba(12,8,16,.62);opacity:0;transition:opacity .3s}
@@ -355,8 +364,8 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
         <button class="book-btn" id="openBtn" type="button" aria-label="Open the storybook"></button>
       </div>
     </div>
-    <p class="hint" id="hint">Touch the book to open it</p>
   </div>
+  <p class="hint" id="hint">Touch the book to open it</p>
   <div class="bar" id="bar">
     <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
     <span class="where" id="where" aria-live="polite">Contents</span>
@@ -383,5 +392,6 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 <script src="nile-firebase-config.js?v=20261107" defer></script>
 <script type="module" src="nile-auth.js?v=20261107"></script>
 <script src="storybook.js?v=20261108" defer></script>
+<script src="nile-candle.js?v=20261208" defer></script>
 </body>
 </html>

@@ -68,15 +68,19 @@
 
   function turnTo(n){
     n=Math.max(1,Math.min(MAX,n)); if(n===s) return;
-    var dir=n>s?1:-1;
+    var dir=n>s?1:-1, jump=Math.abs(n-s);
     s=n; focusL = dir>0; layout();
     if(!RM) edgeDust(dir);
+    draft(.3+.08*Math.min(4,jump), -dir);
   }
   function next(){ if(!open) return; if(narrow&&focusL){focusL=false;layout();return;} if(s<MAX){turnTo(s+1)} }
   function prev(){ if(!open) return; if(narrow&&!focusL){focusL=true;layout();return;} if(s>1){turnTo(s-1); if(narrow){focusL=false;layout();}} }
 
+  // a turning page or a swinging cover pushes air: the candle flame leans away from it (nile-candle.js)
+  function draft(strength,dir){ try{ window.dispatchEvent(new CustomEvent('nile-draft',{detail:{strength:strength,dir:dir}})); }catch(e){} }
   function openBook(x,y){
     if(open||busy) return; busy=true; scene.classList.add('opening');
+    setTimeout(function(){ draft(.55,-1); }, RM?0:1000);
     burst(x,y,90); swirl();
     pose(12,0,0,-18);                       // the book lifts and turns toward you
     setTimeout(function(){
@@ -87,6 +91,7 @@
   }
   function closeBook(){
     if(!open||busy) return; busy=true; open=false; scene.classList.remove('is-open');
+    draft(.5,1);
     var steps=s; s=0; focusL=true; leaves[0].classList.add('slow'); layout();
     var wait = RM?0:(steps-1)*STEP+1500;
     if(!RM) swirl();
