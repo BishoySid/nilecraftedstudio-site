@@ -102,7 +102,14 @@
     lean += (targetLean - lean) * Math.min(1, dt * 9);
     hs = 1 + .035 * slow + hz * .085 * (.12 + flick) - .16 * gust;
     I = Math.max(.55, Math.pow(hs, 1.5) * (1 - .18 * gust));
+    // a disturbed flame burns incompletely for a moment: a thin wisp of soot rises off the tip, spreads and fades
+    if (gust > .3 && Math.random() < dt * 70 * gust) smoke.push({ x: lean * FLAME * 1.1, y: 0, vx: -gdir * (2 + Math.random() * 3), age: 0, life: 1.6 + Math.random() });
+    for (var i = smoke.length - 1; i >= 0; i--) {
+      var m = smoke[i]; m.age += dt; if (m.age > m.life) { smoke.splice(i, 1); continue; }
+      m.y -= dt * 26; m.x += (m.vx + Math.sin(m.age * 5 + i) * 4) * dt;
+    }
   }
+  var smoke = [];
 
   // ---- drawing ----
   function flamePath(c, x, y, h, w, ln) {
@@ -203,6 +210,14 @@
     cx.strokeStyle = '#1a120c'; cx.lineWidth = 1.5; cx.lineCap = 'round';
     cx.beginPath(); cx.moveTo(X, pool); cx.quadraticCurveTo(X + .4, wickTop + 4, wx + 2.2, wickTop); cx.stroke();
 
+    // soot wisps (drawn behind the flame); positions are relative to the flame tip
+    smoke.forEach(function (m) {
+      var f = m.age / m.life, r = 2 + f * 8, a = .07 * (1 - f) * Math.min(1, m.age * 6);
+      var sx = X + m.x, sy = fBase - fh + m.y;
+      var gs = cx.createRadialGradient(sx, sy, 0, sx, sy, r);
+      gs.addColorStop(0, 'rgba(120,110,110,' + a.toFixed(3) + ')'); gs.addColorStop(1, 'rgba(120,110,110,0)');
+      cx.fillStyle = gs; cx.beginPath(); cx.arc(sx, sy, r, 0, 7); cx.fill();
+    });
     // flame, built off screen then added as light
     fx.setTransform(1, 0, 0, 1, 0, 0); fx.clearRect(0, 0, fl.width, fl.height); fx.setTransform(s, 0, 0, s, 0, 0);
     // outer envelope: faint orange mantle with a soft edge
