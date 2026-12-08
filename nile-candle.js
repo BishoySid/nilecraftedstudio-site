@@ -155,6 +155,10 @@
     g.addColorStop(0, 'rgba(255,160,70,' + (.55 * I).toFixed(3) + ')'); g.addColorStop(.4, 'rgba(255,140,60,' + (.2 * I).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,130,50,0)');
     cx.fillStyle = g; cx.fillRect(X - rx, top - ry, D, 60);
     cx.globalCompositeOperation = 'source-over';
+    // lower down the pillar sees the flame at a grazing angle and only the room's dim light: it falls into shade
+    g = cx.createLinearGradient(0, top + 24, 0, by + ry);
+    g.addColorStop(0, 'rgba(28,14,26,0)'); g.addColorStop(.55, 'rgba(28,14,26,.22)'); g.addColorStop(1, 'rgba(28,14,26,.5)');
+    cx.fillStyle = g; cx.fillRect(X - rx, top + 24, D, BODY + ry * 3);
     // wax runs: melted wax that spilled over the rim and set on the way down; glossy, slightly lighter, round at the end
     drips.forEach(function (d) {
       var sn = Math.sin(d.a), x = X + sn * rx * .9, w = d.w * (1 - Math.abs(sn) * .45), y0 = top + ry * Math.cos(d.a) * .85, y1 = y0 + d.len;

@@ -30,7 +30,7 @@
 .gl-crest-logo{min-width:44px;min-height:44px;display:grid;place-items:center}
 
 /* Smallest labels: lift to a readable minimum */
-@media (max-width:699px){.ncs-trust b{font-size:10px!important;letter-spacing:.06em!important}}
+@media (max-width:699px){.ncs-trust{gap:4px!important}.ncs-trust b{font-size:10px!important;letter-spacing:.04em!important;white-space:normal!important;line-height:1.15!important;display:block}}
 .ncs-wed-crest span{font-size:9.5px!important}
 
 /* Footer tagline wrapped a single word ("Yours") onto its own line on phones */
