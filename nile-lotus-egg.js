@@ -156,7 +156,7 @@
     var sleep = 0;
     function go() { clearTimeout(sleep); if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
-    btn.addEventListener('click', function () { setTimeout(go, 0); });
+    btn.addEventListener('click', function () { if (!reduce) setTimeout(go, 0); });
 
     if (reduce) {
       // no moving dust: one soft shimmer on arrival, then a gentle glow while the music plays
