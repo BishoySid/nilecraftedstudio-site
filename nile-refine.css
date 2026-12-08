@@ -48,3 +48,6 @@ footer small{text-wrap:balance}
 
 /* Confirmation headings take focus after sending; no ring on that programmatic focus */
 .ncq-done h3:focus,.nca-done h3:focus{outline:none}
+
+/* Phones: contact cards run full width like the FAQ above them, icon on the left and text aligned to it */
+@media (max-width:699px){.gl-close .contact-cards{max-width:none}.gl-close .contact-card{text-align:left;justify-content:start;justify-items:start}}

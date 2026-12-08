@@ -39,8 +39,11 @@
     if (!narrow) {
       k = Math.max(0.7, Math.min(1.35, sh / 640, sw / 1050));
       var pageW = Math.min(sw * 0.46, 590, (sh - 40) * 0.72), margin = (sw - pageW * 2) / 2;
-      if (margin > 110) { k = Math.min(k, margin * .8 / 104); cxp = margin / 2; } else cxp = Math.max(D * 1.2 * k, margin * .7);
-      base = sh * 0.74;
+      if (margin > 110) { k = Math.min(k, margin * .8 / 104); cxp = margin / 2; base = sh * 0.74; }
+      else {                                   // no margin beside the spread (tablets held upright): stand behind the book's top edge
+        k = Math.min(k, .9); cxp = sw * 0.2;
+        base = Math.max((sh - pageW / 0.72) / 2 + BODY * k * .55, (8 + BODY + FLAME * 1.5) * k);
+      }
     } else {
       k = Math.max(0.42, Math.min(0.62, sh / 1100));
       var pw = Math.min(sw * 0.86, (sh - 30) * 0.72), bookTop = (sh - pw / 0.72) / 2;
