@@ -120,3 +120,13 @@ footer small{text-wrap:balance}
 
 /* Body copy: avoid a lone last word ("it.", "celebrate.") on its own line where the browser supports it */
 .story,.gl-rush,.founder-lead,#faq details p,.contact-sub,.ncs-shop-lead{text-wrap:pretty}
+
+/* Keyboard visitors on phones: a control reached with Tab could land under the Text / Email / Start order bar.
+   The browser now keeps focused controls above it (WCAG 2.4.11, focus not obscured). */
+@media (max-width:720px){html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}}
+
+/* The music egg steps aside (slides mostly off the edge) while a keyboard-focused control sits underneath it,
+   and comes straight back as soon as focus moves on. See nile-polish.js. */
+.music-btn{transition:background .2s,transform .2s,translate .35s ease,opacity .35s ease}
+.music-btn.egg-tuck{translate:calc(100% - 24px) 0;opacity:.6}
+@media (prefers-reduced-motion:reduce){.music-btn{transition:none}}
