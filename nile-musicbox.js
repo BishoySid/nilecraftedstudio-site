@@ -142,7 +142,7 @@
   function setUI(on) {
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Turn background music off' : 'Turn background music on');
+    btn.setAttribute('aria-label', on ? 'Music on · stop background music' : 'Music off · play background music');
     if (label) label.textContent = on ? 'Music on' : 'Music off';
   }
   function play() {

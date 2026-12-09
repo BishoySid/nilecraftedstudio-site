@@ -527,16 +527,18 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 <body data-layout="c">
   <a class="skip" href="#main">Skip to content</a>
 
+  <aside class="promo-bars" aria-label="Holiday news">
   <!-- Holiday 2026 notice: opens the custom order form with "Holiday" picked (falls back to the date widget without JS) -->
   <a class="announce" href="#date-widget" data-quote data-category="Gifts &amp; Keepsakes" data-occasion="Holiday">
     <p class="eyebrow"><span class="ann-text"><span class="ann-full">&#127876; Holiday 2026 Custom Orders Open &mdash; Limited handmade production slots &middot; Order early for holiday delivery</span><span class="ann-short">&#127876; Holiday 2026 Orders Open &middot; Order Early</span></span><span class="ann-go" aria-hidden="true">&rarr;</span></p>
   </a>
-  <a class="countdown-link" href="/countdown.html" style="display:block;text-align:center;padding:9px 14px;background:#0b1a3d;color:#e9c46b;font-size:13px;letter-spacing:.03em;text-decoration:none">&#10024; <span class="cd-full">Our Christmas countdown to New Year&rsquo;s Eve &middot; Open today&rsquo;s door</span><span class="cd-short">Christmas countdown &middot; Open today&rsquo;s door</span> &rarr;</a>
+  <a class="countdown-link" href="/countdown.html">&#10024; <span class="cd-full">Our Christmas countdown to New Year&rsquo;s Eve &middot; Open today&rsquo;s door</span><span class="cd-short">Christmas countdown &middot; Open today&rsquo;s door</span> &rarr;</a>
+  </aside>
 
   <header id="top">
     <div class="wrap nav">
       <a class="brand" href="#top" aria-label="Nile Crafted Studio home">
-        <img class="ncs-side" src="logo-main.webp?v=20261208" alt="Nile Crafted Studio" width="960" height="274">
+        <img class="ncs-side" src="logo-main.webp?v=20261208" alt="" width="960" height="274">
         <span class="ncs-hide">Nile Crafted Studio</span>
       </a>
 
@@ -876,7 +878,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   <div class="gl-block" data-b="gallery" id="gallery">
     <div class="gl-head gl-head-s"><p class="eyebrow">Gallery</p><h3>Crafted <em>with care</em></h3></div>
     <div class="gallery-grid">
-          <a class="tale-link" href="storybook.html" aria-label="Open Crafted Tales, Randa's storybook of her work">
+          <a class="tale-link" href="storybook.html">
             <span class="tale-book" aria-hidden="true"><img src="mark-lotus.webp?v=20261208" alt="" width="40" height="40" loading="lazy"></span>
             <span class="tale-text"><span class="eyebrow">New &middot; The storybook</span><strong>Crafted Tales</strong><span class="tale-sub">Turn the pages of Randa&rsquo;s work</span></span>
             <span class="tale-go">Open the book &rarr;</span>
@@ -903,7 +905,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
         <a href="#shop">Shop</a><a href="#custom-orders">Custom Orders</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a><a href="#policy">Refund Policy</a><a href="privacy.html">Privacy</a><a href="#contact">Contact</a>
       </nav>
       <div class="foot-contact"><a href="tel:+18624140499">(862) 414-0499</a><a href="mailto:nilecraftedstudio@gmail.com">nilecraftedstudio@gmail.com</a><a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram @nilecraftedstudio</a></div>
-      <small>&copy; <span id="yr">2026</span> Nile Crafted Studio &nbsp;&middot;&nbsp; Custom &bull; Creative &bull; Always Yours</small>
+      <small>&copy; <span id="yr">2026</span> Nile Crafted Studio<span class="ft-sep" aria-hidden="true"> &nbsp;&middot;&nbsp; </span> <span class="ft-tag">Custom &bull; Creative &bull; Always Yours</span></small>
     </div>
   </footer>
 
@@ -915,7 +917,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 
   <!-- Background music: Pachelbel Canon in D (public domain) as a music box, played live by nile-musicbox.js; visitor can turn it on/off.
        Once loaded, the button becomes the Lotus Egg (nile-lotus-egg.js): it opens while the music plays and closes when it stops. -->
-  <button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Play background music">
+  <button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Music off · play background music">
     <span class="music-icon" aria-hidden="true">
       <svg class="ic-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
       <span class="bars"><i></i><i></i><i></i></span>

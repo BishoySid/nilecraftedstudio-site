@@ -46,20 +46,20 @@ function render(){
  el('sub').textContent=live?'From Staten Island to the Nile: thank you for counting down with us.':'From Staten Island to the Nile: a new door opens every few days until our doors open for good.';
  el('doors').innerHTML=G.map((g,i)=>{
   const ready=all||t>=at(g.day),open=ready&&opened.includes(g.day);
-  return `<button class="door ${ready?(open?'open':'ready'):'locked'}" data-i="${i}" style="--c:${g.c}" aria-label="December ${g.day}: ${open?g.t:ready?'ready to open':'opens '+fmt(at(g.day))}">
+  return `<button class="door ${ready?(open?'open':'ready'):'locked'}" data-i="${i}" style="--c:${g.c}" aria-label="Dec ${g.day}: ${open?g.t:ready?'ready to open':'opens '+fmt(at(g.day))}">
    <span class="transom">Dec ${g.day}</span>
    <span class="room">${ICON[g.icon]}</span>
    <span class="panel">${WREATH}<span class="knob"></span></span></button>`}).join('');
  const fresh=G.filter(x=>(all||t>=at(x.day))&&!opened.includes(x.day)).pop();
  const nx=G.find(x=>t<at(x.day));
- if(cur===null&&fresh&&!live){el('reveal').innerHTML=`<small>New door ready</small><h3>December ${fresh.day} is waiting</h3><p>Tap the door with the glowing window to open it.${nx?' The next one opens '+fmt(at(nx.day))+'.':''}</p>`;return}
+ if(cur===null&&fresh&&!live){el('reveal').innerHTML=`<small>New door ready</small><h2>December ${fresh.day} is waiting</h2><p>Tap the door with the glowing window to open it.${nx?' The next one opens '+fmt(at(nx.day))+'.':''}</p>`;return}
  const g=cur!==null?G[cur]:G.filter(x=>(all||t>=at(x.day))&&opened.includes(x.day)).pop();
- el('reveal').innerHTML=g?`${g.img?`<img class="pic ${g.cls||''}" src="${g.img}" alt="">`:''}<small>December ${g.day}</small><h3>${g.t}</h3><p>${g.p}</p>${g.enter&&(all||t>=LAUNCH)?'<a class="btn gold" href="/">Enter the site</a>':''}`
-  :`<small>Coming soon</small><h3>${nx?'The next door opens '+fmt(at(nx.day)):'Knock on a glowing door'}</h3><p>Tap a door with a glowing window when its day arrives.</p>`;
+ el('reveal').innerHTML=g?`${g.img?`<img class="pic ${g.cls||''}" src="${g.img}" alt="">`:''}<small>December ${g.day}</small><h2>${g.t}</h2><p>${g.p}</p>${g.enter&&(all||t>=LAUNCH)?'<a class="btn gold" href="/">Enter the site</a>':''}`
+  :`<small>Coming soon</small><h2>${nx?'The next door opens '+fmt(at(nx.day)):'Knock on a glowing door'}</h2><p>Tap a door with a glowing window when its day arrives.</p>`;
 }
 el('doors').addEventListener('click',e=>{
  const b=e.target.closest('.door');if(!b)return;const i=+b.dataset.i;
- if(b.classList.contains('locked')){cur=null;el('reveal').innerHTML=`<small>Door ${i+1} is still locked</small><h3>Opens ${fmt(at(G[i].day))}</h3><p>Come back then. Something new from the studio is waiting behind it.</p>`;b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:300});return}
+ if(b.classList.contains('locked')){cur=null;el('reveal').innerHTML=`<small>Door ${i+1} is still locked</small><h2>Opens ${fmt(at(G[i].day))}</h2><p>Come back then. Something new from the studio is waiting behind it.</p>`;b.animate([{transform:'translateX(0)'},{transform:'translateX(-4px)'},{transform:'translateX(4px)'},{transform:'translateX(0)'}],{duration:300});return}
  if(!opened.includes(G[i].day)){opened.push(G[i].day);save()}
  cur=i;b.classList.replace('ready','open');setTimeout(render,800);
 });

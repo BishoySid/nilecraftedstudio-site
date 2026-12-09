@@ -27,7 +27,7 @@
 :root{color-scheme:dark;--bg:#0b1a3d;--ink:#fbf6ea;--soft:#c9d2e6;--gold:#e9c46a;--red:#b3192f;--pine:#1d5a3f;--cream:#fbf4e6}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:radial-gradient(120% 60% at 50% 0%,#1d3a7a 0%,var(--bg) 60%);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:3}
 main{position:relative;max-width:920px;margin:0 auto;padding:0 max(4vw,16px) 40px;text-align:center}
 .garland{display:block;width:100%;height:auto}
@@ -63,7 +63,7 @@ h1{font-size:clamp(32px,5.6vw,50px);margin:26px auto 6px;max-width:15ch}
 .door.locked{cursor:not-allowed}.door.locked .panel{filter:brightness(.7) saturate(.7)}.door.locked .transom{background:#6b5a48;color:#f1e2c6}
 .reveal{margin:28px auto 0;max-width:560px;min-height:110px}
 .reveal small{color:var(--gold);font-variant-numeric:lining-nums}
-.reveal h3{font-size:clamp(28px,4vw,36px);margin:4px 0 8px}
+.reveal h2,.reveal h3{font-size:clamp(28px,4vw,36px);margin:4px 0 8px}
 .reveal p{color:var(--soft);margin:0}
 .tool{margin:28px auto 0;max-width:560px;border:1px dashed #e9c46a66;border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;font-size:13px;color:var(--soft)}
 .tool input{flex:1 1 180px;accent-color:var(--gold);height:44px}
@@ -89,7 +89,7 @@ footer{color:#8c9abb;font-size:13px;padding:0 16px 90px;text-align:center}
 .share{margin-top:14px}
 button.btn{background:none;cursor:pointer}
 @media(max-width:600px){.btn{min-width:min(280px,100%)}}
-footer a{color:inherit}
+footer a{color:inherit;display:inline-block;padding:12px 4px}
 </style>
 </head>
 <body>
@@ -128,7 +128,7 @@ footer a{color:inherit}
   <button type="button" id="today">Today</button><button type="button" id="all">Open all</button>
  </div>
 </main>
-<button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Play background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span id="musicLabel">Music off</span></button>
+<button type="button" class="music-btn" id="musicBtn" aria-pressed="false" aria-label="Music off · play background music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span id="musicLabel">Music off</span></button>
 <footer>Nile Crafted Studio · Staten Island, NY · <a href="/">nilecraftedstudio.com</a></footer>
 
 <script src="/countdown.js?v=20261205" defer></script>

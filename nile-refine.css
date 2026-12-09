@@ -72,3 +72,51 @@ footer small{text-wrap:balance}
 .gl-tabs button:focus-visible{outline:3px solid #9d7f39;outline-offset:2px}
 }
 @media (max-width:699px) and (prefers-reduced-motion:reduce){.gl-tabs button{transition:none}.gl-tabs button:active{transform:none}}
+
+/* ===== December 9 review pass ===== */
+
+/* Christmas countdown bar: styles moved out of the inline style attribute; hover/focus feedback like the bar above it */
+.countdown-link{display:block;text-align:center;padding:9px 14px;background:#0b1a3d;color:#e9c46b;font-size:13px;letter-spacing:.03em;text-decoration:none;transition:background-color .2s}
+.countdown-link:hover,.countdown-link:focus-visible{background:#132654;text-decoration:underline;text-decoration-color:rgba(233,196,107,.6);text-underline-offset:4px}
+.countdown-link:focus-visible{outline:2px solid #e9c46b;outline-offset:-4px}
+.promo-bars{display:block}
+
+/* Phones and tablets: "Text us your date" kept a 44px tap area by stretching the line, which split the sentence
+   with a wide gap. The tap area now comes from padding that does not push the lines apart. */
+.gl-rush a,.wc-note a,#faq details p a{display:inline;min-height:0;padding:12px 0;margin:0}
+.gl-rush{line-height:1.6}
+
+/* Phones: contact cards shrank to their text (304px of 354px) inside a centred column; they now run the full
+   width, lining up with the FAQ above and the Text us / Email us buttons below */
+@media (max-width:699px){.gl-close .contact-cards{width:100%;margin:0;align-self:stretch}}
+
+/* Gallery on phones and tablets: the photo beside the Instagram tile was shorter than the tile, leaving a gap
+   under it. It now fills the row (cropped, never stretched). */
+.gl-block .gallery-grid .gallery-more{align-self:stretch}
+.gl-block .gallery-grid>.gallery-more{width:100%;min-width:0;aspect-ratio:3/1}
+.gl-block .gallery-grid>img:nth-last-of-type(1){contain:size;height:100%!important;aspect-ratio:auto!important;object-fit:cover}
+
+/* Tablets: the three "what makes each piece special" columns were about 110px wide and broke one or two words
+   per line. They become three tidy rows: name on the left, line on the right. */
+@media (min-width:601px) and (max-width:1023px){
+  body[data-layout="c"] #glPillars .pillars{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+  body[data-layout="c"] #glPillars .pillars li,body[data-layout="c"] #glPillars .pillars li+li{display:grid;grid-template-columns:minmax(96px,30%) 1fr;align-items:baseline;gap:0 14px;padding:12px 4px;margin:0;border-left:0;text-align:left}
+  body[data-layout="c"] #glPillars .pillars li+li{border-top:1px solid var(--line)}
+}
+
+/* Footer: on phones the "·" before the tagline was left hanging at the end of the first line. Below 600px the
+   tagline gets its own line and the separator is dropped. */
+.foot small .ft-tag{white-space:nowrap}
+@media (max-width:600px){.foot small .ft-sep{display:none}.foot small .ft-tag{display:block;margin-top:4px}}
+
+/* Footer links: short words like "FAQ" were 29px wide tap areas; widen the hit area without moving the text */
+.foot nav a{padding:12px 8px;margin:0 -8px}
+.foot-contact a{padding:12px 0}
+
+@media (prefers-reduced-motion:reduce){.countdown-link{transition:none}}
+
+/* Touch screens: the two holiday bars are stacked full-width links (30px and 38px tall), easy to tap the wrong one */
+@media (pointer:coarse){a.announce{height:auto!important;min-height:40px}.countdown-link{padding-top:12px;padding-bottom:12px}}
+
+/* Body copy: avoid a lone last word ("it.", "celebrate.") on its own line where the browser supports it */
+.story,.gl-rush,.founder-lead,#faq details p,.contact-sub,.ncs-shop-lead{text-wrap:pretty}
