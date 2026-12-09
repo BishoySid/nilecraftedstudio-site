@@ -97,11 +97,20 @@
   // soft violin: a real solo violin (VSCO 2 Community Edition, CC0), bowed softly with vibrato
   var VLN = { A3: [57, 7.526, 3.0], C4: [60, 1.173, 20.8], E4: [64, 1.909, 4.1], G4: [67, 3.473, -4.6], A4: [69, 2.347, -14.3], C5: [72, 0.816, -2.4], E5: [76, 3.246, 5.8] };
   var VIOLIN_LEVEL = 3.0, vlnBufs = {};
+  // The same recordings are kept as FLAC (lossless: sample-for-sample identical, about half the download).
+  // A browser that can't decode FLAC falls back to the original WAV.
   function loadViolin() {
     Object.keys(VLN).forEach(function (k) {
-      fetch('violin-' + k + '.wav').then(function (r) { return r.arrayBuffer(); }).then(function (data) {
-        ctx.decodeAudioData(data, function (buf) { vlnBufs[k] = buf; }, function () {});
-      }).catch(function () {});
+      function get(ext, next) {
+        fetch('violin-' + k + '.' + ext).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.arrayBuffer();
+        }).then(function (data) {
+          var pr = ctx.decodeAudioData(data, function (buf) { vlnBufs[k] = buf; }, function () { if (next) next(); });
+          if (pr && pr.catch) pr.catch(function () {});
+        }).catch(function () { if (next) next(); });
+      }
+      get('flac', function () { get('wav'); });
     });
   }
   function bow(t, midi, vel, len) {
@@ -142,7 +151,7 @@
   function setUI(on) {
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', on ? 'Turn background music off' : 'Turn background music on');
+    btn.setAttribute('aria-label', on ? 'Music on · stop background music' : 'Music off · play background music');
     if (label) label.textContent = on ? 'Music on' : 'Music off';
   }
   function play() {
