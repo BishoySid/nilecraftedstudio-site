@@ -77,7 +77,8 @@ footer small{text-wrap:balance}
 
 /* Christmas countdown bar: styles moved out of the inline style attribute; hover/focus feedback like the bar above it */
 .countdown-link{display:block;text-align:center;padding:9px 14px;background:#0b1a3d;color:#e9c46b;font-size:13px;letter-spacing:.03em;text-decoration:none;transition:background-color .2s}
-.countdown-link:hover,.countdown-link:focus-visible{background:#132654;text-decoration:underline;text-decoration-color:rgba(233,196,107,.6);text-underline-offset:4px}
+.countdown-link:focus-visible{background:#132654;text-decoration:underline;text-decoration-color:rgba(233,196,107,.6);text-underline-offset:4px}
+@media (hover:hover){.countdown-link:hover{background:#132654;text-decoration:underline;text-decoration-color:rgba(233,196,107,.6);text-underline-offset:4px}}
 .countdown-link:focus-visible{outline:2px solid #e9c46b;outline-offset:-4px}
 .promo-bars{display:block}
 
@@ -130,3 +131,9 @@ footer small{text-wrap:balance}
 .music-btn{transition:background .2s,transform .2s,translate .35s ease,opacity .35s ease}
 .music-btn.egg-tuck{translate:calc(100% - 24px) 0;opacity:.6}
 @media (prefers-reduced-motion:reduce){.music-btn{transition:none}}
+
+/* Music egg: the "tap for music" ring and glow were made for the old round pill button. On the egg they drew a
+   pale rectangle around it for the first seconds of a visit (most visibly with reduced motion on). The egg keeps
+   its own pixie-dust hint, so the pill's ring and glow are switched off for it. */
+.music-btn.egg-ready::before,.music-btn.egg-ready.hint::before{display:none}
+.music-btn.egg-ready.hint{box-shadow:none!important;animation:none}
