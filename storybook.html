@@ -214,6 +214,10 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .who button{background:none;border:0;color:var(--gold-2);text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
 .home{position:absolute;left:max(14px,env(safe-area-inset-left,0px));top:12px;font-family:var(--caps);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-decoration:none;padding:8px 4px;min-height:44px;display:flex;align-items:center}
 .top{position:relative}
+/* Dec 9: "Home" sits on the same line as the studio name, and on small phones the name moves clear of it */
+.home{top:4px}
+@media (max-width:400px){.top>div>p:first-child{letter-spacing:.26em}}
+@media (max-width:370px){.top{padding-left:92px;padding-right:12px}}
 </style>
 </head>
 <body>
