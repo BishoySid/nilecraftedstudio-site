@@ -14,6 +14,8 @@
   function side(s) {
     first.setAttribute('data-side', s);
     tabL.setAttribute('aria-selected', s === 'L'); tabR.setAttribute('aria-selected', s === 'R');
+    // one tab stop for the pair (standard tab pattern): arrow keys move between them
+    tabL.tabIndex = s === 'L' ? 0 : -1; tabR.tabIndex = s === 'R' ? 0 : -1;
   }
   function layout(k, keepScroll) {
     var L = LAYOUTS[k];
@@ -71,8 +73,8 @@
   function toTabs() { var t = tabsEl.getBoundingClientRect().top + scrollY - 76; if (scrollY > t) window.scrollTo(0, t); }
   tabL.addEventListener('click', toTabs); tabR.addEventListener('click', toTabs);
   tabsEl.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowRight') { side('R'); tabR.focus(); }
-    if (e.key === 'ArrowLeft') { side('L'); tabL.focus(); }
+    if (e.key === 'ArrowRight' || e.key === 'End') { e.preventDefault(); side('R'); tabR.focus(); }
+    if (e.key === 'ArrowLeft' || e.key === 'Home') { e.preventDefault(); side('L'); tabL.focus(); }
   });
   var lastApparel = null;
   document.addEventListener('click', function (e) { var a = e.target.closest('a[href="#apparel"]'); if (a) lastApparel = a; }, true);

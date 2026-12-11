@@ -57,8 +57,7 @@
 
     /* Announcement bar */
     .announce { background: var(--cream-2); color: var(--ink); height: 34px; display: flex; align-items: center; justify-content: center; gap: 24px; }
-    .announce button { background: none; border: 0; color: var(--ink-soft); cursor: pointer; font-size: 18px; line-height: 1; padding: 4px 10px; }
-    .announce p { min-width: 0; text-align: center; transition: opacity .35s; }
+    .announce p { min-width: 0; text-align: center; }
     a.announce { text-decoration: none; cursor: pointer; transition: background-color .2s, box-shadow .2s; }
     a.announce:hover, a.announce:focus-visible { box-shadow: inset 0 -1px 0 var(--gold); }
     a.announce:focus-visible { outline: 2px solid var(--gold); outline-offset: -3px; }
@@ -284,7 +283,6 @@
       .hero::before { display: none; }
       .hero .wrap { padding-top: 48px; padding-bottom: 40px; }
       .hero-img { display: block; width: 100%; aspect-ratio: 4 / 3; background: url("hero.jpg") 56% center / cover no-repeat; }
-      .announce button { display: none; }
       .announce p { font-size: 10px; letter-spacing: .1em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; }
       .announce .ann-full { display: none; }
       .announce .ann-short { display: inline; }
@@ -522,7 +520,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 @media (max-width:1099px){.ncs-trust{margin:0;flex:1 0 100%;justify-content:center;gap:22px}}
 @media (max-width:699px){.gl-crest h1.gl-crest-l,.gl-crest .gl-crest-h{font-size:19px!important}.gl-crest h1.gl-crest-l:after{margin-left:8px}body[data-layout="c"] .gl-crest{gap:5px 8px;padding:6px 10px 7px!important}.gl-crest .gl-crest-logo{display:none!important}.ncs-trust{gap:0;justify-content:space-between}.ncs-trust li{flex:1 1 0;flex-direction:column;gap:2px;text-align:center}.ncs-trust svg{width:20px;height:20px}.ncs-trust b{font-size:9px;letter-spacing:.08em}}
 </style>
-<link rel="stylesheet" href="nile-refine.css?v=20261209">
+<link rel="stylesheet" href="nile-refine.css?v=20261211">
 </head>
 <body data-layout="c">
   <a class="skip" href="#main">Skip to content</a>
@@ -611,8 +609,8 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   <a href="#custom-orders" data-quote data-category="Business &amp; Group Orders">Business</a>
 </nav>
 <div class="gl-tabs" role="tablist" aria-label="Choose your experience">
-  <button type="button" role="tab" id="glTabL" aria-selected="true"></button><i></i>
-  <button type="button" role="tab" id="glTabR" aria-selected="false"></button>
+  <button type="button" role="tab" id="glTabL" aria-selected="true" aria-controls="L"></button><i></i>
+  <button type="button" role="tab" id="glTabR" aria-selected="false" aria-controls="R" tabindex="-1"></button>
 </div>
 <div class="gl-split gl-first" id="glFirst">
   <div class="gl-col" id="L"></div><div class="gl-line"></div><div class="gl-col" id="R"></div>
@@ -926,13 +924,13 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
     <span class="lotus-egg" id="lotusEggStage" aria-hidden="true"></span>
   </button>
 
-  <script src="site.js?v=20261208" defer></script>
-  <script src="nile-quote.js?v=20261208" defer></script>
-  <script src="nile-apparel.js?v=20261208" defer></script>
+  <script src="site.js?v=20261211" defer></script>
+  <script src="nile-quote.js?v=20261211" defer></script>
+  <script src="nile-apparel.js?v=20261211" defer></script>
   <script src="nile-musicbox.js?v=20261209" defer></script>
   <script src="nile-carriage.js?v=20261031" defer></script>
   <script src="nile-lotus-egg.js?v=20261208" defer></script>
-  <script src="golden.js?v=20261106" defer></script>
+  <script src="golden.js?v=20261211" defer></script>
   <script src="nile-polish.js?v=20261209" defer></script>
 </body>
 </html>
