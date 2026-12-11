@@ -62,7 +62,30 @@
 
   var S = blank(), root, errs = {};
 
-  function load() { try { var d = JSON.parse(localStorage.getItem(CONFIG.draftKey) || 'null'); if (d && typeof d === 'object') { S = Object.assign(blank(), d); S.agree = false; } } catch (e) {} }
+  // A saved draft is only trusted field by field: anything of the wrong type or outside the known choices is
+  // dropped, so an old or damaged draft can never blank the form or put markup on the page.
+  function clean(d) {
+    var s = blank(), ALL = [].concat.apply([], SIZES.map(function (g) { return g[1]; }));
+    var occ = [].concat.apply(['Other'], OCCASIONS.map(function (g) { return g[1]; }));
+    var str = function (v, max) { return typeof v === 'string' ? v.slice(0, max) : ''; };
+    var one = function (v, list) { return list.indexOf(v) > -1 ? v : ''; };
+    var many = function (v, list) { return Array.isArray(v) ? list.filter(function (x) { return v.indexOf(x) > -1; }) : []; };
+    var date = function (v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''; };
+    s.step = Math.max(0, Math.min(STEPS.length - 1, Math.floor(+d.step) || 0));
+    s.occasion = one(d.occasion, occ); s.occasionOther = str(d.occasionOther, 80);
+    s.items = many(d.items, ITEMS); s.eventDate = date(d.eventDate); s.needBy = date(d.needBy);
+    s.theme = str(d.theme, 600); s.colors = str(d.colors, 120); s.style = one(d.style, STYLES); s.sizeNotes = str(d.sizeNotes, 200);
+    s.placement = many(d.placement, PLACEMENTS); s.wording = str(d.wording, 2000); s.inspiration = str(d.inspiration, 800);
+    s.provider = one(d.provider, PROVIDERS); s.budget = one(d.budget, BUDGETS); s.delivery = one(d.delivery, DELIVERY);
+    s.location = str(d.location, 120); s.name = str(d.name, 80); s.email = str(d.email, 120); s.phone = str(d.phone, 30);
+    s.updates = d.updates === true;
+    if (d.qty && typeof d.qty === 'object') Object.keys(d.qty).forEach(function (sz) {
+      var q = d.qty[sz]; if (ALL.indexOf(sz) < 0 || !q || typeof q !== 'object') return;
+      s.qty[sz] = {}; ITEMS.forEach(function (i) { var n = Math.floor(+q[i]); if (n > 0) s.qty[sz][i] = Math.min(500, n); else if (i in q) s.qty[sz][i] = 0; });
+    });
+    return s;
+  }
+  function load() { try { var d = JSON.parse(localStorage.getItem(CONFIG.draftKey) || 'null'); if (d && typeof d === 'object' && !Array.isArray(d)) S = clean(d); } catch (e) { S = blank(); } }
   function save() { try { localStorage.setItem(CONFIG.draftKey, JSON.stringify(S)); } catch (e) {} }
   function clearDraft() { try { localStorage.removeItem(CONFIG.draftKey); } catch (e) {} }
 
@@ -101,7 +124,7 @@
         '<button type="button" class="nca-orb-nav" data-orb="-1" aria-label="Previous occasion type">' + arrow(-1) + '</button>' +
         '<div class="nca-stage" tabindex="-1"><span class="nca-orbit-line" aria-hidden="true"></span><div class="nca-ring" role="group" aria-label="Occasion types">' +
         OCCASIONS.map(function (g, i) {
-          return '<button type="button" class="nca-planet" data-grp="' + i + '" aria-label="' + esc(g[0]) + ', ' + g[1].length + ' occasions">' +
+          return '<button type="button" class="nca-planet" data-grp="' + i + '">' +
             '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[i] + '</svg><span class="nca-pname">' + esc(g[0]) + '</span><span class="nca-pcount">' + g[1].length + ' occasions</span></button>';
         }).join('') + '</div></div>' +
         '<button type="button" class="nca-orb-nav" data-orb="1" aria-label="Next occasion type">' + arrow(1) + '</button>' +
@@ -185,7 +208,7 @@
         ['Budget', S.budget, 4], ['Delivery', S.delivery + (S.location ? ' · ' + S.location : ''), 4],
         ['You', [S.name, S.phone, S.email].join(' · '), 5]
       ].filter(function (r) { return r[1]; });
-      return '<dl class="nca-review">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]).replace(/\n/g, '<br>') + '</dd><button type="button" class="nca-edit" data-go="' + r[2] + '">Edit</button></div>'; }).join('') + '</dl>' +
+      return '<dl class="nca-review">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]).replace(/\n/g, '<br>') + '</dd><dd class="nca-ed"><button type="button" class="nca-edit" data-go="' + r[2] + '" aria-label="Edit ' + esc(r[0]) + '">Edit</button></dd></div>'; }).join('') + '</dl>' +
         '<div class="nca-policy"><p class="nca-glabel">Custom Order &amp; Refund Policy</p>' +
         '<p>All Nile Crafted Studio personalized T-shirts and pajamas are custom-made specifically for you. All personalized sales are final and non-refundable, subject to applicable consumer protection laws.</p>' +
         '<p>Your satisfaction is extremely important to us! If you are not 100% satisfied with your order, please reach out. We genuinely care about your experience and will do our best to address your concerns.</p>' +
@@ -259,7 +282,7 @@
   function validate(step) {
     errs = {};
     if (step === 0) { if (!S.occasion) errs.occasion = 'Pick the occasion so we can suggest designs.'; else if (S.occasion === 'Other' && !S.occasionOther.trim()) errs.occasionOther = 'Tell us the occasion in a few words.'; }
-    if (step === 1) { if (!S.items.length) errs.items = 'Choose T-shirts, pajamas, or both.'; if (!S.needBy) errs.needBy = 'Add the date you need the order.'; }
+    if (step === 1) { if (!S.items.length) errs.items = 'Choose T-shirts, pajamas, or both.'; if (!S.needBy) errs.needBy = 'Add the date you need the order.'; else if (S.needBy < today()) errs.needBy = 'That date has passed. Choose today or a later date.'; if (S.eventDate && S.eventDate < today()) errs.eventDate = 'That date has passed. Choose today or a later date, or leave it blank.'; }
     if (step === 2) { if (!totals().all) errs.sizes = 'Tap at least one size and set how many.'; if (!S.colors.trim()) errs.colors = 'Add your preferred colors, or write “Need ideas”.'; }
     if (step === 3) { if (!S.wording.trim()) errs.wording = 'Type the names or wording to print, or write “Need ideas”.'; }
     if (step === 4) { if (!S.delivery) errs.delivery = 'Choose pickup, delivery or shipping.'; else if (!/pickup/i.test(S.delivery) && !S.location.trim()) errs.location = 'Add where it\'s going so we can price delivery.'; }
@@ -475,10 +498,10 @@
   }
 
   var CSS = [
-    '.nca{--nca-ink:var(--ink,#2b2420);--nca-soft:var(--ink-soft,#6b5d54);--nca-gold:var(--gold,#a87a3d);--nca-blush:var(--blush,#d49a8c);--nca-line:var(--line,#e8ddd0);--nca-paper:var(--paper,#fff);--nca-tint:var(--tint,#f6ece0);--nca-serif:var(--serif,"Cormorant Garamond",Garamond,serif);--nca-sans:var(--sans,"Jost","Helvetica Neue",Arial,sans-serif);',
+    '.nca{--nca-ink:var(--ink,#2b2420);--nca-soft:var(--ink-soft,#6b5d54);--nca-gold:var(--gold,#a87a3d);--nca-gold-text:var(--gl-label,#7f6323);--nca-blush:var(--blush,#d49a8c);--nca-line:var(--line,#e8ddd0);--nca-paper:var(--paper,#fff);--nca-tint:var(--tint,#f6ece0);--nca-serif:var(--serif,"Cormorant Garamond",Garamond,serif);--nca-sans:var(--sans,"Jost","Helvetica Neue",Arial,sans-serif);',
     'max-width:760px;margin:0 auto;font-family:var(--nca-sans);color:var(--nca-ink);display:grid;gap:22px}',
     '.nca *{box-sizing:border-box}.nca [hidden]{display:none!important}',
-    '.nca-eyebrow{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--nca-gold)}',
+    '.nca-eyebrow{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--nca-gold-text)}',
     '.nca-title{margin:4px 0 18px;font-family:var(--nca-serif);font-weight:500;font-size:clamp(28px,5vw,38px);line-height:1.1;text-wrap:balance}',
     '.nca-progress{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}',
     '.nca-progress button{all:unset;cursor:pointer;display:grid;gap:6px;width:100%}',
@@ -528,8 +551,9 @@
     '.nca-review div{display:grid;grid-template-columns:110px 1fr auto;gap:10px;padding:10px 0;border-bottom:1px solid var(--nca-line);align-items:start}',
     '.nca-review dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--nca-soft);padding-top:3px}',
     '.nca-review dd{margin:0;min-width:0;overflow-wrap:anywhere}',
-    '@media(max-width:480px){.nca-review div{grid-template-columns:1fr auto}.nca-review dt{grid-column:1}.nca-review dd{grid-column:1/-1;grid-row:2}}',
-    '.nca-edit,.nca-link{all:unset;cursor:pointer;color:var(--nca-gold);font-size:14px;border-bottom:1px solid currentColor}',
+    '.nca-review dd.nca-ed{min-width:auto}',
+    '@media(max-width:480px){.nca-review div{grid-template-columns:1fr auto}.nca-review dt{grid-column:1}.nca-review dd{grid-column:1/-1;grid-row:2}.nca-review dd.nca-ed{grid-column:2;grid-row:1}}',
+    '.nca-edit,.nca-link{all:unset;cursor:pointer;color:var(--nca-gold-text);font-size:14px;border-bottom:1px solid currentColor}',
     '.nca-link{justify-self:start}',
     '.nca-policy{padding:16px;border:1px solid var(--nca-line);border-radius:14px;display:grid;gap:8px;font-size:14.5px;line-height:1.55}.nca-policy p{margin:0}',
     '.nca-check{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}',

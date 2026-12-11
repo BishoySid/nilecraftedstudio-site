@@ -22,7 +22,7 @@
     '.ncq-overlay[hidden]{display:none}',
     '.ncq-overlay.is-in{opacity:1}',
     '@media(min-width:640px){.ncq-overlay{align-items:center;padding:24px}}',
-    '.ncq-dialog{--ink:#3b2a1e;--muted:#6e5644;--gold:#a87a3d;--cream:#fbf7f2;--line:#e3d5c6;background:var(--cream);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(24px);transition:transform .25s ease;font-family:"Jost",system-ui,sans-serif}',
+    '.ncq-dialog{--ink:#3b2a1e;--muted:#6e5644;--gold:#7f6323;--cream:#fbf7f2;--line:#e3d5c6;background:var(--cream);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(24px);transition:transform .25s ease;font-family:"Jost",system-ui,sans-serif}',
     '.ncq-overlay.is-in .ncq-dialog{transform:none}',
     '@media(min-width:640px){.ncq-dialog{border-radius:20px;padding:32px}}',
     '.ncq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}',
@@ -53,6 +53,8 @@
     '.ncq-btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}',
     '.ncq-fine{font-size:13px;color:var(--muted);margin:12px 0 0;text-align:center}',
     '.ncq-done{text-align:center;padding:16px 0 4px}',
+    '.ncq-done .ncq-title{font-size:26px}',
+    '.ncq-dialog [aria-invalid=true]{border-color:#a12d2d}',
     '.ncq-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important}',
     '@media(max-width:380px){.ncq-grid{grid-template-columns:1fr}}',
     '@media(prefers-reduced-motion:reduce){.ncq-overlay,.ncq-dialog{transition:none}}'
@@ -60,7 +62,7 @@
 
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
-  var overlay, dialog, form, done, lastFocus;
+  var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false;
 
   function build() {
     var style = document.createElement('style');
@@ -138,23 +140,30 @@
   function open(category, date, occasion) {
     if (!overlay) build();
     if (done) { done.remove(); done = null; form.hidden = false; }
+    form.querySelector('.ncq-err').textContent = '';
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
     if (category) {
       var sel = form.querySelector('#ncq-cat');
       Array.prototype.forEach.call(sel.options, function (o) { if (o.text === category) sel.value = o.text; });
     }
     if (date) form.querySelector('#ncq-date').value = date;
     if (occasion != null) setOccasion(occasion);
-    lastFocus = document.activeElement;
+    if (overlay.hidden) lastFocus = document.activeElement;
+    clearTimeout(hideTimer);
     overlay.hidden = false;
     document.documentElement.classList.add('ncq-open');
     requestAnimationFrame(function () { overlay.classList.add('is-in'); });
     setTimeout(function () { form.querySelector(date ? '#ncq-notes' : '#ncq-cat').focus(); }, 60);
   }
 
+  function isOpen() { return overlay && !overlay.hidden && overlay.classList.contains('is-in'); }
+
   function close() {
+    fromHash = false;
     overlay.classList.remove('is-in');
     document.documentElement.classList.remove('ncq-open');
-    setTimeout(function () { overlay.hidden = true; }, 200);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { overlay.hidden = true; }, 200);
     if (location.hash === '#quote') history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -166,9 +175,20 @@
     var err = form.querySelector('.ncq-err');
     if ((d.get('website') || '').length) return; // bots fill hidden fields
     var name = (d.get('name') || '').trim(), contact = (d.get('contact') || '').trim();
-    if (!name || !contact) {
-      err.textContent = 'Please add your name and a phone number or email so we can reply.';
-      form.querySelector(!name ? '#ncq-name' : '#ncq-contact').focus();
+    // one clear message at a time, on the first field that needs attention
+    var qty = (d.get('qty') || '').trim(), date = d.get('date') || '', min = form.querySelector('#ncq-date').min;
+    var isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact), digits = contact.replace(/\D/g, '').length;
+    var problem =
+      date && date < min ? ['#ncq-date', 'That date has passed. Choose today or a later date, or leave it blank.'] :
+      qty && !(/^\d+$/.test(qty) && +qty >= 1 && +qty <= 5000) ? ['#ncq-qty', 'Quantity should be a whole number from 1 to 5,000, or leave it blank.'] :
+      !name ? ['#ncq-name', 'Please add your name so we know who the order is for.'] :
+      !contact ? ['#ncq-contact', 'Please add a phone number or email so we can reply.'] :
+      !isEmail && (contact.indexOf('@') > -1 || digits < 7) ? ['#ncq-contact', 'That doesn\'t look like a phone number or email. Check it so we can reply.'] : null;
+    Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
+    if (problem) {
+      var f = form.querySelector(problem[0]);
+      err.id = 'ncq-err'; err.textContent = problem[1];
+      f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', 'ncq-err'); f.focus();
       return;
     }
     err.textContent = '';
@@ -180,7 +200,7 @@
       'Occasion: ' + (d.get('occasion') || 'Not set'),
       'Looking for: ' + d.get('category'),
       'Date: ' + dateTxt,
-      'Quantity / guests: ' + (d.get('qty') || 'N/A'),
+      'Quantity / guests: ' + (qty || 'N/A'),
       'My idea: ' + ((d.get('notes') || '').trim() || '-'),
       '',
       'Name: ' + name,
@@ -195,7 +215,7 @@
     form.hidden = true;
     done = document.createElement('div');
     done.className = 'ncq-done';
-    done.innerHTML = '<h3 class="ncq-title" style="font-size:26px">Almost there</h3>' +
+    done.innerHTML = '<h3 class="ncq-title">Almost there</h3>' +
       '<p class="ncq-sub">Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your request. Tap send and we\'ll be in touch.</p>' +
       '<p class="ncq-sub">Didn\'t open? Call or text <a href="tel:' + CONFIG.sms + '">' + CONFIG.phoneLabel + '</a> or email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-close>Close</button></div>';
@@ -203,7 +223,10 @@
     // the submit button just disappeared with the form: move focus into the confirmation so Esc and Tab keep working
     var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
     var cp = done.querySelector('[data-ncq-copy]');
-    cp.addEventListener('click', function () { navigator.clipboard.writeText(body).then(function () { cp.textContent = 'Copied'; }, function () { cp.textContent = 'Copy not available'; }); });
+    cp.addEventListener('click', function () {
+      var fail = function () { cp.textContent = 'Copy not available'; };
+      try { navigator.clipboard.writeText(body).then(function () { cp.textContent = 'Copied'; }, fail); } catch (x) { fail(); }
+    });
     form.reset();
   }
 
@@ -225,7 +248,11 @@
     open(c && c.value, d && d.value, o && o.value);
   });
 
-  function checkHash() { if (location.hash === '#quote') open(); }
+  // #quote opens the form; going Back past #quote closes it again instead of leaving it open over the page
+  function checkHash() {
+    if (location.hash === '#quote') { if (!isOpen()) { open(); fromHash = true; } }
+    else if (fromHash && isOpen()) close();
+  }
   window.addEventListener('hashchange', checkHash);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkHash); else checkHash();
 

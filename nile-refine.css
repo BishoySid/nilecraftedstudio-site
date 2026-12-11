@@ -137,3 +137,10 @@ footer small{text-wrap:balance}
    its own pixie-dust hint, so the pill's ring and glow are switched off for it. */
 .music-btn.egg-ready::before,.music-btn.egg-ready.hint::before{display:none}
 .music-btn.egg-ready.hint{box-shadow:none!important;animation:none}
+
+/* Dec 11, 2026: on phones (and short sideways screens) the "Wedding gift planning" / "Everyday gift shop" titles are
+   hidden to save room, because the Weddings / Shop switch already says it. They were removed for screen readers too,
+   so the page jumped from the main heading straight to sub-headings. They now stay readable to assistive technology. */
+@media (max-width:699px),(max-height:500px){
+body[data-layout="c"] .gl-first .gl-head{display:block;position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+}

@@ -33,7 +33,7 @@ const LAUNCH=Date.parse('2026-12-31T00:00:00-05:00'),BASE=Date.parse('2026-11-30
 const at=d=>Date.parse(`2026-12-${String(d).padStart(2,'0')}T00:00:00-05:00`);
 const fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'});
 let off=null,all=false,cur=null,opened=[];
-try{opened=JSON.parse(localStorage.getItem('ncs-doors2')||'[]')}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('ncs-doors2')||'[]');if(Array.isArray(o))opened=o.filter(d=>G.some(g=>g.day===d))}catch(e){}
 const save=()=>{try{localStorage.setItem('ncs-doors2',JSON.stringify(opened))}catch(e){}};
 const now=()=>off===null?Date.now():BASE+off*DAY+DAY/2;
 const el=id=>document.getElementById(id);
