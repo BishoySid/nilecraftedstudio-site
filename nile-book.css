@@ -1,0 +1,115 @@
+/* nile-book.css · the storybook lying at the foot of the gold divider on the home page.
+   Closed, on its side, a little gold dust drifts out of its pages. Click (or Enter) and it
+   stands up, opens, and carries the visitor into storybook.html. Pairs with nile-book.js.
+   The book is drawn at 2.5x and shown at .4 while it rests, so it stays sharp when it
+   grows during the opening. */
+.gl-first{position:relative}
+.nb{--W:190px;--H:250px;--T:40px;--rest:.4;
+  position:absolute;left:calc(50% - 60px);bottom:-6px;width:120px;height:92px;z-index:6;
+  display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;
+  border-radius:14px;outline:none}
+.nb:focus-visible{outline:2px solid #7f6323;outline-offset:2px}
+/* stage: where the 3D book lives (drawn big, scaled down) */
+.nb-stage{position:absolute;left:50%;top:50%;width:300px;height:230px;margin:-115px 0 0 -150px;
+  perspective:1300px;perspective-origin:50% 0%;pointer-events:none;transform:scale(var(--rest));transform-origin:50% 50%}
+.nb-book{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);margin:calc(var(--H) / -2) 0 0 calc(var(--W) / -2);
+  transform-style:preserve-3d;
+  transform:translateY(35px) rotateY(-16deg) rotateX(63deg) rotateZ(90deg);
+  transition:transform .6s cubic-bezier(.3,.1,.2,1)}
+.nb:hover .nb-book,.nb:focus-visible .nb-book{transform:translateY(22px) rotateY(-20deg) rotateX(59deg) rotateZ(90deg)}
+.nb-f{position:absolute;display:block;backface-visibility:hidden}
+/* back board */
+.nb-back{inset:0;transform:translateZ(calc(var(--T) / -2)) rotateY(180deg);border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,#3e1424,#4a1829)}
+/* page block: fore-edge, head and tail, striped like paper, gilt-edged */
+.nb-edge{top:6px;bottom:6px;right:calc(var(--T) / -2 + 4px);width:calc(var(--T) - 7px);transform:rotateY(90deg);
+  background:linear-gradient(90deg,rgba(214,170,80,.35),transparent 18%,transparent 82%,rgba(214,170,80,.35)),
+    repeating-linear-gradient(90deg,#f8efdd 0 3px,#dcc59c 3px 4.6px);box-shadow:inset 0 0 14px rgba(120,80,30,.25)}
+.nb-head,.nb-tail{left:10px;right:7px;height:calc(var(--T) - 7px);
+  background:repeating-linear-gradient(180deg,#f8efdd 0 3px,#dcc59c 3px 4.6px);box-shadow:inset 0 0 14px rgba(120,80,30,.25)}
+.nb-head{top:calc(var(--T) / -2 + 4px);transform:rotateX(90deg)}
+.nb-tail{bottom:calc(var(--T) / -2 + 4px);transform:rotateX(-90deg)}
+/* spine with gold bands */
+.nb-spine{top:0;bottom:0;left:calc(var(--T) / -2);width:var(--T);transform:rotateY(-90deg);border-radius:14px;
+  background:linear-gradient(90deg,#2e0f1b,#5a1f33 40%,#6d2a40 55%,#3e1424);
+  box-shadow:inset 0 22px 0 -17px #d8b26a,inset 0 -22px 0 -17px #d8b26a,inset 0 50px 0 -47px rgba(216,178,106,.7),inset 0 -50px 0 -47px rgba(216,178,106,.7)}
+/* the first page, waiting under the cover */
+.nb-page{inset:7px 7px 7px 4px;transform:translateZ(calc(var(--T) / 2 - 4px));border-radius:2px 7px 7px 2px;
+  background:radial-gradient(90% 70% at 50% 42%,#fffaf0,#f3e5c8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  box-shadow:inset 14px 0 18px -14px rgba(90,50,20,.4)}
+.nb-page img{width:120px;height:80px;object-fit:contain;mix-blend-mode:multiply}
+.nb-page b{font:600 15px/1.15 "Cinzel",Georgia,serif;letter-spacing:.12em;text-transform:uppercase;color:#7f6323;text-align:center}
+.nb-page small{font:italic 500 15px/1.2 "Cormorant Garamond",Georgia,serif;color:#6e5440}
+.nb-page i{display:block;width:70px;height:1px;background:linear-gradient(90deg,transparent,#c6a65a,transparent)}
+.nb-glow{position:absolute;inset:-10%;transform:translateZ(calc(var(--T) / 2 - 3px));background:radial-gradient(closest-side,rgba(255,226,150,.85),rgba(255,210,120,0));opacity:.55;pointer-events:none}
+/* the cover hinges on the spine; it rests just ajar so the light slips out */
+.nb-cover{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:0 50%;
+  transform:translateZ(calc(var(--T) / 2)) rotateY(-3.5deg);transition:transform .5s ease}
+.nb:hover .nb-cover,.nb:focus-visible .nb-cover{transform:translateZ(calc(var(--T) / 2)) rotateY(-7deg)}
+.nb-out,.nb-in{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px 12px 12px 4px;overflow:hidden}
+.nb-out{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(90% 70% at 40% 30%,rgba(255,220,200,.13),transparent 60%),
+    radial-gradient(70% 50% at 70% 85%,rgba(0,0,0,.22),transparent),
+    linear-gradient(90deg,#3e1424,#5a1f33 9%,#5a1f33 92%,#4a1829);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.4),inset 10px 0 14px rgba(0,0,0,.3)}
+.nb-rule{position:absolute;inset:11px;border:2px solid #d8b26a;border-radius:3px 9px 9px 3px;outline:1.5px solid #9a7233;outline-offset:-8px}
+.nb-out::before,.nb-out::after{content:"";position:absolute;right:0;width:22px;height:22px;background:linear-gradient(135deg,#fbe7b0,#c99a4b 45%,#8a6227 70%,#e9c886)}
+.nb-out::before{top:0;clip-path:polygon(0 0,100% 0,100% 100%)}
+.nb-out::after{bottom:0;clip-path:polygon(100% 0,100% 100%,0 100%)}
+.nb-medal{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 35%,#fff6e3,#efdcb5 60%,#c9a466);box-shadow:0 0 0 3px #9a7233,0 0 0 4.5px #d8b26a,0 4px 12px rgba(0,0,0,.45)}
+.nb-medal img{width:56px;height:56px}
+.nb-title{font:700 21px/1.05 "Cinzel",Georgia,serif;letter-spacing:.04em;text-align:center;color:#e9c886;text-shadow:0 1px 0 rgba(0,0,0,.4)}
+.nb-in{transform:rotateY(180deg);background:#efe0c2;box-shadow:inset 0 0 0 9px #5a1f33,inset 0 0 0 10px rgba(216,178,106,.6)}
+/* soft shadow on the cream */
+.nb-shadow{position:absolute;left:14%;right:12%;bottom:12px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(74,51,36,.38),transparent);filter:blur(2px);transition:opacity .4s}
+/* the hover/focus label */
+.nb-tip{position:absolute;left:50%;bottom:calc(100% - 6px);transform:translate(-50%,4px);white-space:nowrap;
+  font:500 10.5px/1 "Jost",system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7f6323;
+  background:#fffaf0;border:1px solid #e3cfa0;border-radius:999px;padding:7px 12px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none}
+.nb:hover .nb-tip,.nb:focus-visible .nb-tip{opacity:1;transform:translate(-50%,0)}
+/* warm light under the book, breathing slowly */
+.nb-aura{position:absolute;left:18%;right:16%;bottom:20px;height:22px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,214,120,.75),rgba(240,190,90,.25) 55%,rgba(240,190,90,0));mix-blend-mode:multiply;opacity:.55;
+  animation:nb-breathe 3.2s ease-in-out infinite;animation-play-state:paused}
+.nb.nb-live .nb-aura{animation-play-state:running}
+@keyframes nb-breathe{50%{opacity:.9;transform:scale(1.08)}}
+/* pixie dust drifting out of the pages */
+.nb-dust{position:absolute;left:24%;right:22%;bottom:30px;height:0;pointer-events:none}
+.nb-dust i{position:absolute;left:var(--x);bottom:0;width:var(--s,4px);height:var(--s,4px);border-radius:50%;opacity:0;
+  background:radial-gradient(circle,#fffdf2 0 18%,#f1c862 38%,rgba(214,160,60,.55) 58%,rgba(214,160,60,0) 74%);
+  box-shadow:0 0 6px 1px rgba(226,176,72,.55);
+  animation:nb-rise var(--d,3.6s) var(--w,0s) ease-out infinite;animation-play-state:paused;will-change:transform,opacity}
+.nb-dust i.st::before,.nb-dust i.st::after{content:"";position:absolute;left:50%;top:50%;width:260%;height:1px;margin:-.5px 0 0 -130%;background:linear-gradient(90deg,transparent,#d9a940 30%,#fff3c8 50%,#d9a940 70%,transparent)}
+.nb-dust i.st::after{transform:rotate(90deg)}
+.nb.nb-live .nb-dust i{animation-play-state:running}
+.nb:hover .nb-dust i,.nb:focus-visible .nb-dust i{animation-duration:calc(var(--d,3.6s) * .7)}
+@keyframes nb-rise{
+  0%{transform:translate(0,0) scale(.4);opacity:0}
+  15%{opacity:1}
+  60%{opacity:.85}
+  100%{transform:translate(var(--dx,0px),var(--h,-92px)) scale(1);opacity:0}}
+/* opening: the book stands up, comes forward and opens */
+.nb.nb-go{z-index:1001;outline:none;transition:transform .9s cubic-bezier(.45,.05,.2,1)}
+.nb.nb-go .nb-stage{transition:transform .9s cubic-bezier(.45,.05,.2,1);transform:scale(1)}
+.nb.nb-go .nb-tip,.nb.nb-go .nb-shadow,.nb.nb-go .nb-aura{opacity:0}
+.nb.nb-go .nb-book{transition:transform .9s cubic-bezier(.45,.05,.2,1);transform:translateY(0) rotateY(0deg) rotateX(6deg) rotateZ(0deg)}
+.nb.nb-open .nb-book{transition:transform 1s cubic-bezier(.35,.05,.2,1);transform:translateX(calc(var(--W) / 2)) rotateY(0deg) rotateX(4deg) rotateZ(0deg)}
+.nb.nb-open .nb-cover{transition:transform 1s cubic-bezier(.35,.05,.2,1);transform:translateZ(calc(var(--T) / 2)) rotateY(-168deg)}
+.nb.nb-open .nb-glow{opacity:1;transition:opacity .6s}
+.nb-veil{position:fixed;inset:0;z-index:1000;pointer-events:none;opacity:0;transition:opacity .9s ease;
+  background:radial-gradient(60% 50% at 50% 50%,rgba(246,217,160,.5),rgba(22,16,31,0) 70%),rgba(250,244,234,.72)}
+.nb-veil.in{opacity:1}
+.nb-veil.night{transition:opacity .7s ease;background:radial-gradient(60% 45% at 50% 58%,rgba(246,217,160,.16),transparent 70%),#16101f}
+.nb-burst{position:fixed;z-index:1002;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fffbe9 0 22%,#f3d58e 40%,rgba(230,190,100,0) 72%);box-shadow:0 0 6px 1px rgba(226,176,72,.5)}
+/* phones: the divider is hidden, so the book rests centered under the open panel */
+@media (max-width:699px){
+  .gl-first{padding-bottom:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  .nb-book,.nb-cover,.nb-tip{transition:none}
+  .nb:hover .nb-book,.nb:focus-visible .nb-book{transform:translateY(35px) rotateY(-16deg) rotateX(63deg) rotateZ(90deg)}
+  .nb-aura{animation:none}
+  .nb-dust i{animation:none;opacity:.7;transform:translate(calc(var(--dx,0px) * .4),calc(var(--y,20px) * -1))}
+}
+@media print{.nb{display:none}}
