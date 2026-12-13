@@ -1,0 +1,82 @@
+/* nile-night.css · Dec 13 2026 refresh (home page, loaded last).
+   1. "Made with Heart" becomes a slim gold-ruled ribbon; the lotus badge is gone, so the header logo always shows.
+   2. The four promises sit in one slim row above Our Story.
+   3. The wedding column is an evening reception: espresso dusk with warm string lights hanging from the top (nile-night.js draws them).
+   4. The storybook lies open in the wedding column with the logo rising out of it (nile-night.js adds the gold dust).
+   5. The shop's logo carries its name, so its text heading is kept for screen readers only. */
+
+/* 1 ─ ribbon */
+body[data-layout="c"] .gl-crest{display:flex!important;align-items:center;justify-content:center;gap:12px;max-width:none!important;margin:0!important;padding:7px 16px!important;border-top:1px solid #d9c497;border-bottom:1px solid #d9c497;background:#fbf7f1;flex-wrap:nowrap!important}
+body[data-layout="c"] .gl-crest::before,body[data-layout="c"] .gl-crest::after{content:"";flex:1 1 0;max-width:180px;height:1px;background:linear-gradient(90deg,transparent,#c6a65a)}
+body[data-layout="c"] .gl-crest::after{transform:scaleX(-1)}
+body[data-layout="c"] .gl-crest h1,body[data-layout="c"] .gl-crest .gl-crest-h{font:italic 500 clamp(16px,1.5vw,20px)/1.2 var(--serif)!important;color:#7f6323!important;margin:0!important;white-space:nowrap;text-align:center!important}
+body[data-layout="c"] .gl-crest h1::after{content:"\25C6"!important;font-style:normal;font-size:9px;color:#c6a65a;margin:0 0 0 12px;vertical-align:3px}
+body[data-layout="c"] .gl-crest .gl-crest-h em{color:#7f6323!important}
+body.gl-crest-seen header .brand img{opacity:1!important;width:auto!important;margin-right:0!important}
+@media (max-width:420px){body[data-layout="c"] .gl-crest{gap:8px;padding:6px 10px!important}body[data-layout="c"] .gl-crest h1,body[data-layout="c"] .gl-crest .gl-crest-h{font-size:15px!important}body[data-layout="c"] .gl-crest h1::after{margin-left:8px}body[data-layout="c"] .gl-crest::before,body[data-layout="c"] .gl-crest::after{min-width:12px}}
+
+/* 2 ─ promises row */
+.ncs-promise{border-top:1px solid #e3d4be;background:#fbf7f1}
+.ncs-promise .ncs-trust{display:flex!important;flex-wrap:wrap;justify-content:center;gap:10px clamp(18px,3vw,44px)!important;list-style:none;margin:0 auto;padding:14px 16px;max-width:1240px}
+.ncs-promise .ncs-trust li{display:flex;align-items:center;gap:10px;color:#3b2a1e}
+.ncs-promise .ncs-trust svg{width:24px;height:24px;flex:none;color:#9d7f39}
+.ncs-promise .ncs-trust span{display:flex;flex-direction:column;line-height:1.2}
+.ncs-promise .ncs-trust b{font:500 11.5px/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.ncs-promise .ncs-trust i{font:400 13px/1.3 var(--sans);font-style:normal;color:#6e5644}
+@media (max-width:699px){.ncs-promise .ncs-trust{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px!important;justify-content:stretch}.ncs-promise .ncs-trust b{font-size:10.5px!important;white-space:normal!important}}
+
+/* 3 ─ wedding column at night */
+#L.gl-col{position:relative;isolation:isolate;background:radial-gradient(120% 60% at 50% 0%,#5a3a2a 0%,#2e1e16 55%,#1d130e 100%)!important;color:#f3e6d2}
+#L .wn-lights{position:absolute;left:0;right:0;top:0;height:clamp(90px,8vw,120px);width:100%;z-index:0;pointer-events:none}
+#L .wn-lights .b{animation:wn-tw 3.4s ease-in-out infinite}
+@keyframes wn-tw{0%,100%{opacity:1}50%{opacity:.5}}
+#L>.gl-block{position:relative;z-index:1}
+#L .gl-head{padding-top:clamp(70px,7vw,110px)}
+#L .gl-head .eyebrow{color:#e9cf8f!important}
+#L .gl-head h2,#L .gl-head h3{color:#fbefdc!important}
+#L .gl-head h2 em{color:#f0c9bd!important}
+#L .gl-head .gl-sub{color:#e6d3bb!important}
+#L .wc-stage{background:radial-gradient(ellipse at 50% 55%,rgba(255,226,170,.16),rgba(255,226,170,0) 65%)!important;border-color:rgba(233,207,143,.28)!important;box-shadow:none!important}
+#L .wc-s1 .ncs-wed-crest b,#L .wc-s1 .ncs-wed-crest span{color:#e9cf8f!important}
+#L .wc-s1 .ncs-wed-crest img{filter:drop-shadow(0 0 14px rgba(255,214,150,.35))}
+#L .wc-s1 .wc-lead{color:#f1e2cf!important}
+#L .wc-s1 .wc-hint{color:#fbefdc!important;border-color:#e9cf8f!important;background:rgba(255,240,215,.06)!important}
+#L .wc-s1 .wc-hint:hover,#L .wc-s1 .wc-hint:focus-visible{background:rgba(255,240,215,.16)!important}
+#L .wc-s1 .ncs-quiet{color:#e6d3bb!important}
+#L .wc-s1 .ncs-quiet a{color:#f2d99a!important;border-bottom-color:#c6a65a!important}
+#L :focus-visible{outline-color:#f2d99a}
+@media (prefers-reduced-motion:reduce){#L .wn-lights .b{animation:none}}
+
+/* 4 ─ storybook, lying open, logo rising out of it */
+.wn-book{display:block;position:relative;width:100%;align-self:center;margin:clamp(14px,2vw,26px) auto 4px;max-width:560px;text-decoration:none;color:inherit;border-radius:18px}
+.wn-stage{position:relative;display:block;height:clamp(360px,34vw,440px);overflow:hidden}
+.wn-dust{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.wn-svg{position:absolute;left:50%;bottom:0;width:100%;transform:translateX(-50%);z-index:2}
+.wn-beam{position:absolute;left:50%;bottom:22%;width:70%;height:78%;transform:translateX(-50%);z-index:1;background:linear-gradient(to top,rgba(255,226,160,.55),rgba(255,226,160,.12) 60%,rgba(255,226,160,0));clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);opacity:.85;-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.wn-halo{position:absolute;left:50%;top:24%;width:78%;aspect-ratio:2/1;transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.55),rgba(255,200,120,.22) 45%,rgba(255,190,110,0));animation:wn-pulse 4.6s ease-in-out infinite}
+.wn-rays{position:absolute;left:50%;top:24%;width:120%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(255,226,160,.07) 0 3deg,rgba(255,226,160,0) 3deg 13deg);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 70%);mask:radial-gradient(closest-side,#000 10%,transparent 70%);animation:wn-spin 60s linear infinite}
+.wn-float{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);z-index:4;display:flex;flex-direction:column;align-items:center;gap:4px;width:min(58%,300px);animation:wn-bob 4.6s ease-in-out infinite}
+.wn-float img{width:100%;height:auto;filter:drop-shadow(0 0 10px rgba(255,226,170,.85)) drop-shadow(0 0 30px rgba(255,190,110,.5))}
+@keyframes wn-bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-57%)}}
+@keyframes wn-pulse{0%,100%{opacity:.8}50%{opacity:1}}
+@keyframes wn-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.wn-cap{display:block;text-align:center;margin-top:2px;font:500 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#f2d99a;padding:8px 0 10px}
+.wn-cap em{display:block;font:italic 500 clamp(24px,2.2vw,30px)/1.1 var(--serif);letter-spacing:.01em;text-transform:none;color:#fbe8c0;margin-bottom:8px}
+.wn-book:hover .wn-cap,.wn-book:focus-visible .wn-cap{text-decoration:underline;text-underline-offset:4px}
+.wn-book:hover .wn-halo{opacity:1}
+.wn-float,.wn-halo{transition:scale .7s cubic-bezier(.2,.8,.2,1),filter .7s}
+.wn-book.wn-go .wn-float{scale:1.12}.wn-book.wn-go .wn-halo{scale:1.5}
+.wn-book:focus-visible{outline:2px solid #f2d99a;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.wn-float,.wn-halo,.wn-rays{animation:none}}
+
+/* the book has its own evening band right under the wedding and shop columns */
+.wn-band{position:relative;background:radial-gradient(70% 90% at 50% 40%,#4a3022 0%,#2b1c14 60%,#1d130e 100%);border-top:1px solid #c6a65a;border-bottom:1px solid #c6a65a;padding:clamp(18px,3vw,40px) 16px clamp(14px,2vw,26px);overflow:hidden}
+.wn-band .wn-book{max-width:640px;margin:0 auto}
+
+/* 5 ─ shop: the logo now says "Nile Crafted Studio Shop" */
+#shop .gl-head h2{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#shop .gl-head{padding-top:clamp(70px,7vw,110px)}
+#shop .ncs-shop-crest img{height:clamp(96px,9vw,124px)!important}
+@media (max-width:699px){#L .gl-head,#shop .gl-head{padding-top:clamp(64px,18vw,90px)}#shop .gl-head{padding-top:8px}#shop .ncs-shop-crest img{height:88px!important}}
+#L .wn-lights.wn-off .b{animation-play-state:paused}
+@media (max-width:699px){#L.gl-col{padding-top:78px!important}}
