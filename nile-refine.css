@@ -176,3 +176,15 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 .quick{background-image:
   radial-gradient(ellipse 30% 90% at 0 50%,rgba(120,72,56,.08),rgba(120,72,56,0) 100%),
   radial-gradient(ellipse 30% 90% at 100% 50%,rgba(120,72,56,.08),rgba(120,72,56,0) 100%)}
+
+/* Nightly optimizer, Dec 13 2026: a clear "Start an order" button in the header.
+   It replaces the shopping-bag icon (which read as a cart) and takes the lead over Instagram,
+   which becomes an icon at every width. Same rose + white as the site's other order buttons (5.0:1). */
+.actions .btn-ig span{display:none}
+.actions .btn-ig{padding:12px}
+.hdr-order{gap:0;background:var(--gl-btn,#9c5f53);color:#fff;font-size:12px;letter-spacing:.16em;padding:0 22px;min-height:44px;box-shadow:0 8px 20px -12px rgba(92,52,36,.55)}
+.hdr-order .ho-long{margin-right:.5em}
+.hdr-order:hover{background:var(--gl-btn-h,#864e43)}
+.hdr-order:focus-visible{outline:2px solid var(--gl-label,#7f6323);outline-offset:3px}
+@media (max-width:720px){.hdr-order{padding:0 16px;font-size:11.5px;letter-spacing:.14em}.hdr-order .ho-long{display:none}}
+@media (max-width:359px){.hdr-order{padding:0 12px;letter-spacing:.1em}}
