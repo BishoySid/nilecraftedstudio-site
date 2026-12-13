@@ -17,20 +17,44 @@
     col.insertBefore(svg, col.firstChild);
     var lastW = 0;
     var hang = function () {
-      var w = Math.round(col.clientWidth), h = Math.round(svg.getBoundingClientRect().height) || 180;
+      var w = Math.round(col.clientWidth), h = Math.round(svg.getBoundingClientRect().height) || 150;
       if (!w || w === lastW) return;
       lastW = w;
-      var r = rng(7), n = Math.max(7, Math.round(w / 46)), out = [];
-      out.push('<defs><radialGradient id="wnG"><stop offset="0" stop-color="#ffe2a6" stop-opacity=".95"/><stop offset=".28" stop-color="#ffc977" stop-opacity=".45"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient></defs>');
-      for (var i = 0; i < n; i++) {
-        var x = 12 + i * (w - 24) / (n - 1) + (r() - 0.5) * 10;
-        var len = h * (0.35 + 0.65 * r());
-        out.push('<path d="M' + x.toFixed(1) + ' 0V' + len.toFixed(1) + '" stroke="#6a5038" stroke-width=".8" opacity=".75"/>');
-        for (var y = 14 + r() * 14; y < len; y += 24 + r() * 10) {
-          var d = (r() * 3.4).toFixed(2);
-          out.push('<g class="b" style="animation-delay:-' + d + 's"><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="13" fill="url(#wnG)"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="2.3" fill="#fff3d6"/></g>');
-        }
-      }
+      var r = rng(11), out = [];
+      out.push('<defs>' +
+        '<radialGradient id="wnG"><stop offset="0" stop-color="#fff0c8" stop-opacity=".9"/><stop offset=".3" stop-color="#ffd38a" stop-opacity=".42"/><stop offset="1" stop-color="#ffb860" stop-opacity="0"/></radialGradient>' +
+        '<radialGradient id="wnB" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#fffdf4"/><stop offset=".45" stop-color="#ffe7b0"/><stop offset="1" stop-color="#f2b860"/></radialGradient>' +
+        '</defs>');
+      // a bulb: glow, little brass cap, teardrop glass
+      var bulb = function (x, y, s, d, o) {
+        return '<g opacity="' + o + '"><g class="b" style="animation-delay:-' + d + 's">' +
+          '<circle cx="' + x.toFixed(1) + '" cy="' + (y + 3 * s).toFixed(1) + '" r="' + (14 * s).toFixed(1) + '" fill="url(#wnG)"/>' +
+          '<rect x="' + (x - 1.4 * s).toFixed(1) + '" y="' + (y - 1.2 * s).toFixed(1) + '" width="' + (2.8 * s).toFixed(1) + '" height="' + (2.4 * s).toFixed(1) + '" rx=".6" fill="#b8924a"/>' +
+          '<path d="M' + x.toFixed(1) + ' ' + (y + 1 * s).toFixed(1) + 'c' + (2.6 * s).toFixed(2) + ' ' + (1.2 * s).toFixed(2) + ' ' + (3.1 * s).toFixed(2) + ' ' + (4.6 * s).toFixed(2) + ' 0 ' + (6.2 * s).toFixed(2) + 'c' + (-3.1 * s).toFixed(2) + ' ' + (-1.6 * s).toFixed(2) + ' ' + (-2.6 * s).toFixed(2) + ' ' + (-5 * s).toFixed(2) + ' 0 ' + (-6.2 * s).toFixed(2) + 'z" fill="url(#wnB)"/></g></g>';
+      };
+      // two layers: a fainter, smaller one behind for depth, then the main curtain
+      [[0.55, 0.5, 0.75, 1.6], [1, 1, 1, 1]].forEach(function (L, li) {
+        var depth = L[0], op = L[1], sc = L[2], gap = 44 * L[3];
+        var n = Math.max(6, Math.round(w / gap)), top = li ? 10 : 4;
+        // the ceiling wire: shallow swags between hanging points
+        var xs = [];
+        for (var i = 0; i < n; i++) xs.push(8 + (i + (li ? 0.5 : 0)) * (w - 16) / n);
+        var wire = 'M0 ' + top;
+        xs.forEach(function (x, i) { var px = i ? xs[i - 1] : 0; wire += ' Q' + ((px + x) / 2).toFixed(1) + ' ' + (top + 9 * depth).toFixed(1) + ' ' + x.toFixed(1) + ' ' + top; });
+        wire += ' Q' + ((xs[n - 1] + w) / 2).toFixed(1) + ' ' + (top + 9 * depth) + ' ' + w + ' ' + top;
+        out.push('<path d="' + wire + '" stroke="#5a4130" stroke-width="' + (0.9 * depth + 0.3) + '" fill="none" opacity="' + (0.85 * op) + '"/>');
+        // swag bulbs along the ceiling wire
+        if (li) xs.forEach(function (x, i) { var px = i ? xs[i - 1] : 0; out.push(bulb((px + x) / 2, top + 4.5, 0.8, (r() * 3.4).toFixed(2), 0.9)); });
+        // strands: lengths follow a soft wave so the bottom edge reads as a curtain, longest at the sides
+        xs.forEach(function (x, i) {
+          var t = x / w, wave = 0.55 + 0.45 * Math.pow(Math.abs(Math.cos(Math.PI * t)), 1.4);
+          var len = (h - 14) * depth * (0.62 + 0.38 * wave) * (0.9 + 0.2 * r());
+          var g = '<g class="s" style="transform-origin:' + x.toFixed(1) + 'px ' + top + 'px;animation-delay:-' + (r() * 6).toFixed(2) + 's">';
+          g += '<path d="M' + x.toFixed(1) + ' ' + top + 'V' + (top + len).toFixed(1) + '" stroke="#5a4130" stroke-width="' + (0.7 * depth + 0.2) + '" opacity="' + (0.8 * op) + '"/>';
+          for (var y = top + 16 + r() * 8; y < top + len - 2; y += (21 + r() * 7) * (li ? 1 : 0.8)) g += bulb(x, y, sc * (0.85 + 0.3 * r()), (r() * 3.4).toFixed(2), op);
+          out.push(g + '</g>');
+        });
+      });
       svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
       svg.innerHTML = out.join('');
     };
