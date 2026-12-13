@@ -1,5 +1,5 @@
 /*!
- * Nile Crafted Studio - page behaviour (menu, announcement bar, founder reveal, reveal-on-scroll).
+ * Nile Crafted Studio - page behaviour (menu, founder reveal, reveal-on-scroll, FAQ).
  * Kept in its own file so the security policy can block all inline scripts.
  */
 (function () {
@@ -23,29 +23,6 @@
     });
   }
 
-  // Announcement rotator (pauses on hover/focus and when the tab is hidden)
-  var msgs = [
-    'Custom Designs &nbsp;&#10022;&nbsp; Meaningful Gifts &nbsp;&#10022;&nbsp; Everyday Luxury',
-    'Local Delivery on Staten Island &nbsp;&#10022;&nbsp; Shipping Across the US &amp; Internationally',
-    'Now Taking Bridal &amp; Bridal Party Orders',
-    'Now Taking Custom &amp; Group Orders'
-  ], i = 0, el = document.getElementById('annText'), bar = document.querySelector('.announce'), paused = false;
-  function show(n) {
-    if (!el) return;
-    i = (n + msgs.length) % msgs.length; el.style.opacity = 0;
-    setTimeout(function () { el.innerHTML = msgs[i]; el.style.opacity = 1; }, 250);
-  }
-  var prev = document.getElementById('annPrev'), next = document.getElementById('annNext');
-  if (prev) prev.addEventListener('click', function () { show(i - 1); });
-  if (next) next.addEventListener('click', function () { show(i + 1); });
-  if (bar) {
-    bar.addEventListener('mouseenter', function () { paused = true; });
-    bar.addEventListener('mouseleave', function () { paused = false; });
-    bar.addEventListener('focusin', function () { paused = true; });
-    bar.addEventListener('focusout', function () { paused = false; });
-  }
-  setInterval(function () { if (!paused && !document.hidden) show(i + 1); }, 6000);
-
   // Founder heading "ink" reveal
   var f = document.getElementById('founder');
   if (f) {
@@ -54,7 +31,7 @@
       f.classList.add('will-animate');
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { f.classList.add('is-visible'); io.disconnect(); } });
-      }, { threshold: 0.6 });
+      }, { threshold: 0.25 });
       io.observe(f.querySelector('.founder-title') || f);
     }
   }

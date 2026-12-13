@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Privacy Note | Nile Crafted Studio</title>
 <link rel="canonical" href="https://www.nilecraftedstudio.com/privacy.html">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -14,7 +15,7 @@
 body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.6 "Cormorant Garamond",Georgia,serif;padding:48px max(20px,env(safe-area-inset-left,0px)) 64px}
 main{max-width:640px;margin:0 auto;display:grid;gap:18px}
 .eyebrow{margin:0;font:500 12px "Cinzel",Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
-h1{margin:0;font-weight:600;font-size:40px;line-height:1.1}
+h1{margin:0;font-weight:600;font-size:40px;line-height:1.1;text-wrap:balance}
 h2{margin:18px 0 0;font-weight:600;font-size:24px}
 p,li{margin:0}
 ul{margin:0;padding-left:22px;display:grid;gap:6px}
