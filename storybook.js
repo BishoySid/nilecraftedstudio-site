@@ -159,6 +159,19 @@
     // Until the Firebase settings are pasted in, the book opens without sign-in.
     if(user || !configured) openBook(x,y); else openGate(x,y);
   });
+  // arriving from the book on the home page (storybook.html#open): carry on opening it
+  if(location.hash==='#open'){
+    try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    var autoOpen=function(){
+      var r=book.getBoundingClientRect(), x=r.left+r.width*.75, y=r.top+r.height/2;
+      if(!configured){ openBook(x,y); return; }
+      var done=false, decide=function(u){ if(done) return; done=true; if(u){ user=u; showWho(); openBook(x,y); } else openGate(x,y); };
+      var ask=function(){ if(authOk) NileAuth.ready().then(decide,function(){ decide(null); }); };
+      if(authOk) ask(); else window.addEventListener('nile-auth-ready',function(){ setTimeout(ask,0); },{once:true});
+      setTimeout(function(){ decide(user); },4000);
+    };
+    setTimeout(autoOpen, RM?0:450);
+  }
   nextB.addEventListener('click',next); prevB.addEventListener('click',prev);
   document.getElementById('closeBtn').addEventListener('click',closeBook);
   var drag=null, suppress=false;
