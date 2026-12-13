@@ -62,7 +62,7 @@
 
     var r = nb.getBoundingClientRect();
     var dx = innerWidth / 2 - (r.left + r.width / 2), dy = innerHeight / 2 - (r.top + r.height / 2);
-    var s = Math.max(1.6, Math.min(2.8, innerHeight * .42 / 100, innerWidth * .6 / 76));
+    var s = Math.max(.7, Math.min(1.6, innerHeight * .5 / 250, innerWidth * .88 / 380)); // the open spread is 380px wide at scale 1
     nb.classList.add('nb-go');
     nb.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(' + s + ')';
     burst(r.left + r.width / 2, r.top + r.height * .45, 14);
