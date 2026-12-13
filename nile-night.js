@@ -62,7 +62,7 @@
   var orb = function () { // spirals up around the beam toward the logo
     P.push({ k: 1, a: R() * 6.28, w: (R() < 0.5 ? -1 : 1) * (0.025 + R() * 0.02), l: 0, m: 200 + R() * 90, r: (0.8 + R() * 1.4) * dpr, c: R() < 0.25 ? ROSE : GOLD });
   };
-  for (var i = 0; i < 9; i++) B.push({ x: R(), y: 0.15 + R() * 0.55, r: 6 + R() * 16, v: 0.00012 + R() * 0.0002, p: R() * 6.28, c: R() < 0.3 ? ROSE : GOLD });
+  for (var i = 0; i < 0; i++) B.push({ x: R(), y: 0.15 + R() * 0.55, r: 6 + R() * 16, v: 0.00012 + R() * 0.0002, p: R() * 6.28, c: R() < 0.3 ? ROSE : GOLD });
   for (var j = 0; j < 14; j++) S.push({ a: R() * 6.28, d: 0.16 + R() * 0.3, p: R() * 6.28, s: 0.02 + R() * 0.03, r: 1.6 + R() * 2.4 });
   var star = function (x, y, r, a) {
     cx.fillStyle = 'rgba(' + PALE + ',' + a.toFixed(3) + ')';
