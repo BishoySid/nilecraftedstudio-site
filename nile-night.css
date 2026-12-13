@@ -73,7 +73,7 @@ body[data-layout="c"] .gl-first>.gl-col{padding-bottom:calc(var(--bw)*.653)!impo
 .wn-book:hover .wn-float{scale:1.04}
 .wn-book.wn-go .wn-float{scale:1.12}.wn-book.wn-go .wn-halo{scale:1.5}
 .wn-book:focus-visible{outline:2px solid #c6a65a;outline-offset:6px}
-@media (max-width:699px){:root{--bw:min(78vw,300px)}body[data-layout="c"] .gl-first>.gl-col{padding-bottom:calc(var(--bw)*.653 + 44px)!important}.wn-cap{opacity:1}}
+@media (max-width:699px){:root{--bw:min(78vw,300px)}body[data-layout="c"] .gl-first>.gl-col{padding-bottom:calc(var(--bw)*.806 + 56px)!important}.wn-cap{opacity:1}}
 @media (prefers-reduced-motion:reduce){.wn-float,.wn-halo{animation:none}}
 
 /* 5 ─ shop: the logo now says "Nile Crafted Studio Shop" */
