@@ -14,7 +14,7 @@ const ICON={
 const RED='#9e1a2c',GRN='#1d5a3f',LAP='#1f3f8a',BLK='#1c2230';
 const G=[
  {day:1,c:RED,icon:'music',img:'/mark-lotus.webp',t:'The Lotus Egg music box',p:'Our Lotus Egg music box plays the soundtrack of the season. Tap the music button in the corner and turn your sound on.'},
- {day:5,c:GRN,icon:'shop',img:'/logo-shop.webp',t:'The everyday shop',p:'Custom T-shirts, mugs, gifts and more, all year round.'},
+ {day:5,c:GRN,icon:'shop',img:'/logo-shop-name.webp',t:'The Nile Crafted Studio Shop',p:'Custom T-shirts, mugs, gifts and more, all year round.'},
  {day:9,c:LAP,icon:'wed',img:'/mark-weddings.webp',t:'Weddings by Nile Crafted Studio',p:'Our wedding house gets its own crest.'},
  {day:13,c:BLK,icon:'carriage',t:'The golden carriage',p:'Step inside for wedding gift planning.'},
  {day:17,c:GRN,icon:'portrait',img:'/randa-portrait.jpg',cls:'portrait',t:'Meet Randa',p:'The founder and the hands behind every piece.'},
