@@ -140,3 +140,46 @@
     ioB.observe(book);
   } else { live = true; draw(); }
 })();
+
+/* Shop gift box: confetti pop, then a small lookbook dialog */
+(function () {
+  var gift = document.getElementById('wnGift'), dlg = document.getElementById('wnLook');
+  if (!gift || !dlg) return;
+  var conf = gift.querySelector('.wg-conf');
+  var cols = ['#f6b9b0', '#bfe3f0', '#f9d4a8', '#c8e6b4', '#e7b6d8', '#c6a65a'];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var i, el;
+  for (i = 0; i < 28; i++) {
+    el = document.createElement('i');
+    var a = -Math.PI / 2 + (Math.random() - .5) * 2.4, d = 60 + Math.random() * 90;
+    el.style.background = cols[i % cols.length];
+    el.style.setProperty('--x', Math.cos(a) * d + 'px');
+    el.style.setProperty('--y', Math.sin(a) * d + 'px');
+    el.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+    if (i % 3 === 0) el.style.borderRadius = '50%';
+    conf.appendChild(el);
+  }
+  for (i = 0; i < 5; i++) {
+    el = document.createElement('b');
+    el.style.background = cols[i];
+    el.style.left = (i * 14 - 28) + 'px';
+    el.style.animationDelay = (i * .8) + 's';
+    el.style.setProperty('--x', (i % 2 ? 14 : -14) + 'px');
+    conf.appendChild(el);
+  }
+  function open() {
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  gift.addEventListener('click', function () {
+    if (reduce) { open(); return; }
+    gift.classList.remove('pop'); void gift.offsetWidth; gift.classList.add('pop');
+    setTimeout(open, 620);
+  });
+  var went = false;
+  dlg.addEventListener('close', function () { gift.classList.remove('pop'); if (!went) gift.focus({ preventScroll: true }); went = false; });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg) { dlg.close(); return; }
+    var a = e.target.closest && e.target.closest('[data-look]');
+    if (a) { went = true; } if (a) setTimeout(function () { if (dlg.open) dlg.close(); }, 0);
+  });
+})();
