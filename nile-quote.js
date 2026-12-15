@@ -60,6 +60,14 @@
     '@media(prefers-reduced-motion:reduce){.ncq-overlay,.ncq-dialog{transition:none}}'
   ].join('\n');
 
+  // Order reference (nightly optimizer, Dec 15 2026): a short code like NCS-1215-K7QM in the subject, the message
+  // and the confirmation, so Randa can find, label and match every request (email or text) and the client can quote it.
+  function orderRef() {
+    var abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', n = [], r = '', d = new Date(), i;
+    try { n = Array.prototype.slice.call(crypto.getRandomValues(new Uint32Array(4))); } catch (e) { for (i = 0; i < 4; i++) n.push(Math.floor(Math.random() * 1e9)); }
+    for (i = 0; i < 4; i++) r += abc.charAt(n[i] % abc.length);
+    return 'NCS-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + r;
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
   var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false;
@@ -194,8 +202,10 @@
     err.textContent = '';
 
     var dateTxt = d.get('date') ? new Date(d.get('date') + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }) : 'Not set';
+    var ref = orderRef();
     var body = [
       'Hi Randa! I\'d like to start a custom order.',
+      'Order reference: ' + ref,
       '',
       'Occasion: ' + (d.get('occasion') || 'Not set'),
       'Looking for: ' + d.get('category'),
@@ -208,7 +218,7 @@
     ].join('\n');
     var href = via === 'sms'
       ? 'sms:' + CONFIG.sms + (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body)
-      : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Custom order: ' + (d.get('occasion') ? d.get('occasion') + ' – ' : '') + d.get('category') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
+      : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Custom order ' + ref + ': ' + (d.get('occasion') ? d.get('occasion') + ' – ' : '') + d.get('category') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
 
     window.location.href = href;
 
@@ -217,6 +227,7 @@
     done.className = 'ncq-done';
     done.innerHTML = '<h3 class="ncq-title">Almost there</h3>' +
       '<p class="ncq-sub">Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your request. Tap send and we\'ll be in touch.</p>' +
+      '<p class="ncq-sub ncq-ref">Your reference: <b>' + ref + '</b></p>' +
       '<p class="ncq-sub">Didn\'t open? Call or text <a href="tel:' + CONFIG.sms + '">' + CONFIG.phoneLabel + '</a> or email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-close>Close</button></div>';
     dialog.appendChild(done);

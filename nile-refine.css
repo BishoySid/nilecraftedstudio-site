@@ -188,3 +188,7 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 .hdr-order:focus-visible{outline:2px solid var(--gl-label,#7f6323);outline-offset:3px}
 @media (max-width:720px){.hdr-order{padding:0 16px;font-size:11.5px;letter-spacing:.14em}.hdr-order .ho-long{display:none}}
 @media (max-width:359px){.hdr-order{padding:0 12px;letter-spacing:.1em}}
+
+/* Nightly optimizer, Dec 15 2026: order reference shown on both "Almost there" confirmations */
+.ncq-ref b,.nca-ref b{font-family:var(--sans);font-weight:500;letter-spacing:.08em;color:var(--ink,#3b2a1e);user-select:all;-webkit-user-select:all;white-space:nowrap}
+.nca-ref{margin:6px 0 10px}
