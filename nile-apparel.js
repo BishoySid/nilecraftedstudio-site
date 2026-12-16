@@ -97,6 +97,15 @@
     for (i = 0; i < 4; i++) r += abc.charAt(n[i] % abc.length);
     return 'NCS-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + r;
   }
+  // Share loop (nightly optimizer, Dec 16 2026): after a request, offer to send the site to the people planning with them.
+  // Uses the phone's share sheet where there is one, otherwise copies the link.
+  function shareSite(btn) {
+    var url = 'https://www.nilecraftedstudio.com/';
+    var data = { title: 'Nile Crafted Studio', text: 'Custom gifts, apparel and wedding keepsakes from Nile Crafted Studio', url: url };
+    var shown = function (t) { btn.textContent = t; };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(url).then(function () { shown('Link copied'); }, function () { shown('nilecraftedstudio.com'); }); } catch (e) { shown('nilecraftedstudio.com'); }
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function today() { var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); }
   function fmtDate(v) { if (!v) return ''; var p = v.split('-'); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
@@ -442,6 +451,7 @@
       '<p>If nothing opened, copy your order and send it to <b class="nca-sel">' + CONFIG.email + '</b> or text <b class="nca-sel">' + CONFIG.phoneLabel + '</b>.</p>' +
       '<textarea class="nca-copybox" readonly rows="8" aria-label="Your order, ready to copy">' + esc(body) + '</textarea>' +
       '<div class="nca-nav"><button type="button" class="nca-btn ghost" data-reopen>Back to my order</button><button type="button" class="nca-btn" data-copy>Copy my order</button></div>' +
+      '<p class="nca-next">Planning with family or friends? <button type="button" class="nca-link" data-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
       '<button type="button" class="nca-link" data-new>Start a new order</button>';
     // the form just collapsed: keep the confirmation in view instead of whatever slid up underneath
     scrollTo(done);
@@ -503,6 +513,7 @@
       try { navigator.clipboard.writeText(box.value).then(done, function () { box.select(); }); } catch (x) { box.select(); }
       return;
     }
+    if (b.hasAttribute('data-share')) { shareSite(b); return; }
     if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
   }
 

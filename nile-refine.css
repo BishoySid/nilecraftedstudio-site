@@ -192,3 +192,8 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 /* Nightly optimizer, Dec 15 2026: order reference shown on both "Almost there" confirmations */
 .ncq-ref b,.nca-ref b{font-family:var(--sans);font-weight:500;letter-spacing:.08em;color:var(--ink,#3b2a1e);user-select:all;-webkit-user-select:all;white-space:nowrap}
 .nca-ref{margin:6px 0 10px}
+
+/* Nightly optimizer, Dec 16 2026: "Send them our site" + Instagram line on both confirmations */
+.nca-next{margin:0;font-size:15px;line-height:1.7;color:var(--ink-soft,#6e5644)}
+.nca-next a,.ncq-next a{color:var(--ink,#3b2a1e);border-bottom:1px solid currentColor}
+.nca-next .nca-link{font-size:15px;min-height:24px;line-height:24px;display:inline-block}
