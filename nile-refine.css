@@ -197,3 +197,6 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 .nca-next{margin:0;font-size:15px;line-height:1.7;color:var(--ink-soft,#6e5644)}
 .nca-next a,.ncq-next a{color:var(--ink,#3b2a1e);border-bottom:1px solid currentColor}
 .nca-next .nca-link{font-size:15px;min-height:24px;line-height:24px;display:inline-block}
+
+/* Nightly optimizer, Dec 17 2026: nile-season.js hides dated bars with [hidden]; .announce is display:flex, so force it */
+.promo-bars[hidden],.promo-bars [hidden]{display:none!important}
