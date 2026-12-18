@@ -200,3 +200,16 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 
 /* Nightly optimizer, Dec 17 2026: nile-season.js hides dated bars with [hidden]; .announce is display:flex, so force it */
 .promo-bars[hidden],.promo-bars [hidden]{display:none!important}
+
+/* Nightly optimizer, Dec 18 2026: each gallery photo starts an order in its category ("Start one like this") */
+.gallery-grid .gal-tile{position:relative;display:block;overflow:hidden;min-width:0;border-radius:inherit}
+.gallery-grid .gal-tile img{display:block;width:100%;height:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .45s ease}
+.gl-block .gallery-grid>.gal-last{contain:size;height:100%!important}
+.gl-block .gallery-grid>.gal-last img{height:100%!important;aspect-ratio:auto!important}
+.gal-cta{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;justify-content:center;gap:0;height:26px;min-width:26px;padding:0 7px;border-radius:999px;background:rgba(251,247,242,.94);color:#3b2a1e;box-shadow:0 2px 8px rgba(59,42,30,.28);font-family:var(--sans);font-size:12px;letter-spacing:.06em;pointer-events:none}
+.gal-cta b{font-weight:500;font-size:17px;line-height:1}
+.gal-cta i{font-style:normal;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s ease,margin .3s ease}
+.gal-tile:focus-visible{outline:2px solid var(--gl-label,#7f6323);outline-offset:2px}
+@media (hover:hover){.gal-tile:hover img{transform:scale(1.04)}.gal-tile:hover .gal-cta i,.gal-tile:focus-visible .gal-cta i{max-width:150px;margin-left:6px}}
+@media (max-width:560px){.gal-cta{right:5px;bottom:5px;height:22px;min-width:22px;padding:0 5px}.gal-cta b{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.gallery-grid .gal-tile img,.gal-cta i{transition:none}}
