@@ -172,6 +172,9 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .cta a{font-family:var(--caps);font-size:3.6cqw;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--paper);background:linear-gradient(180deg,#6b2740,var(--leather-2));padding:2.4cqw 5cqw;border-radius:999px;box-shadow:0 0 0 .5cqw var(--gold)}
 .cta a.alt{background:none;color:var(--leather);box-shadow:none;text-transform:none;letter-spacing:.04em;font-family:var(--text);font-size:4.4cqw;font-style:italic}
 .cta a:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.cta button.alt{all:unset;cursor:pointer;color:var(--leather);font-family:var(--text);font-size:4.4cqw;font-style:italic;letter-spacing:.04em;border-bottom:1px solid var(--gold);line-height:1.3;min-height:24px}
+.cta button.alt:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* hint + controls */
 .hint{position:absolute;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);margin:0;font-family:var(--text);font-style:italic;font-size:19px;color:var(--gold-2);opacity:.9;pointer-events:none;
   text-shadow:0 0 12px rgba(246,217,160,.6);animation:breathe 2.8s ease-in-out infinite;white-space:nowrap;transition:opacity .5s}
@@ -356,6 +359,8 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
             <div class="cta">
               <a href="https://www.nilecraftedstudio.com/#quote" target="_blank" rel="noopener noreferrer">Begin your story</a>
               <a class="alt" href="https://instagram.com/nilecraftedstudio" target="_blank" rel="noopener noreferrer">More on Instagram, @nilecraftedstudio</a>
+              <button type="button" class="alt" id="shareBook">Share this storybook with someone you love</button>
+              <span class="sr-only" id="shareMsg" role="status" aria-live="polite"></span>
             </div>
           </div><span class="folio">11</span></div>
           <div class="face back endpaper"></div>
@@ -391,6 +396,6 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 
 <script src="nile-firebase-config.js?v=20261107" defer></script>
 <script type="module" src="nile-auth.js?v=20261107"></script>
-<script src="storybook.js?v=20261213" defer></script>
+<script src="storybook.js?v=20261221" defer></script>
 </body>
 </html>

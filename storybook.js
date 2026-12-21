@@ -173,6 +173,17 @@
     setTimeout(autoOpen, RM?0:450);
   }
   nextB.addEventListener('click',next); prevB.addEventListener('click',prev);
+  // last page: share the storybook (share sheet on phones, else copy the link)
+  var shareB=document.getElementById('shareBook'), shareMsg=document.getElementById('shareMsg');
+  if(shareB){
+    var shareLabel=shareB.textContent, shareUrl='https://www.nilecraftedstudio.com/storybook.html', shareT;
+    var said=function(t){ shareB.textContent=t; shareMsg.textContent=t; clearTimeout(shareT); shareT=setTimeout(function(){ shareB.textContent=shareLabel; shareMsg.textContent=''; },4000); };
+    var copy=function(){ try{ navigator.clipboard.writeText(shareUrl).then(function(){ said('Link copied. Paste it in a message'); },function(){ said('nilecraftedstudio.com/storybook.html'); }); }catch(e){ said('nilecraftedstudio.com/storybook.html'); } };
+    shareB.addEventListener('click',function(){
+      if(navigator.share){ navigator.share({title:"Crafted Tales, Randa's storybook",text:"A little storybook of Randa's handmade pieces from Nile Crafted Studio",url:shareUrl}).catch(function(e){ if(!e||e.name!=='AbortError') copy(); }); }
+      else copy();
+    });
+  }
   document.getElementById('closeBtn').addEventListener('click',closeBook);
   var drag=null, suppress=false;
   book.addEventListener('click',function(e){
