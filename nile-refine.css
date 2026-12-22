@@ -221,3 +221,7 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 .foot-pay sup,#payment sup{font-size:.6em;line-height:0}
 #payment{scroll-margin-top:96px}
 @media (max-width:699px){#payment{scroll-margin-top:120px}}
+/* Dec 22: keyboard focus clears the music egg (it sits ~144px above the bottom on phones), not just the action bar (WCAG 2.4.11) */
+@media (max-width:720px){html{scroll-padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:721px){html{scroll-padding-bottom:132px}}
+@media (min-width:721px){footer{padding-bottom:56px}}
