@@ -52,6 +52,10 @@
       var vf = open && i===s, vb = open && i===s-1;
       [].forEach.call(l.querySelector('.front').querySelectorAll('a,button'),function(b){b.tabIndex=vf?0:-1});
       [].forEach.call(l.querySelector('.back').querySelectorAll('a,button'),function(b){b.tabIndex=vb?0:-1});
+      // and out of reach of taps: Chrome's hit test can pick a page lying underneath in the stack
+      l.querySelector('.front').style.pointerEvents = (!open || vf) ? '' : 'none';
+      l.querySelector('.back').style.pointerEvents = (!open || vb) ? '' : 'none';
+      l.style.pointerEvents = (!open || vf || vb) ? '' : 'none';
     });
     where.textContent = NAMES[s];
     prevB.disabled = !open || (s<=1 && (!narrow || focusL));
