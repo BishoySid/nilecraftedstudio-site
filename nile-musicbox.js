@@ -2,6 +2,8 @@
  * Nile Crafted Studio - music box background tune.
  * Pachelbel's Canon in D (public domain), arranged for a music box with a soft solo violin,
  * played live in the browser with Web Audio. Violin notes: VSCO 2 Community Edition (CC0).
+ * Dec 24 - 31, 2026 (New York time) it plays a holiday tune instead: Mykola Leontovych's Shchedryk (public domain),
+ * the melody known as Carol of the Bells, in our own arrangement. The Canon comes back by itself on January 1.
  * Starts as soon as the browser allows: right away where permitted, otherwise on the visitor's
  * first tap, click or key press. Turning it off with #musicBtn keeps it off for the rest of the visit.
  */
@@ -53,6 +55,50 @@
     if (!line) return;
     line.forEach(function (n, i) { score.push([vi * cycleBeats + i * 2, N[n], 0.6, 2]); });
   });
+
+  var CANON = { score: score, loop: LOOP, tempo: TEMPO, transpose: TRANSPOSE };
+
+  // ---- holiday tune: Shchedryk (Mykola Leontovych, first performed 1916), G minor, three beats to a bar ----
+  var HOLIDAY_FROM = Date.UTC(2026, 11, 24, 5), HOLIDAY_TO = Date.UTC(2027, 0, 1, 5);   // midnight to midnight, New York time
+  function holidayTune() {
+    var out = [], bar = 0;
+    var BELL = [70, 69, 70, 67], HIGH = [74, 72, 74, 70], FOUR = [0, 1, 1.5, 2], FIVE = [0, 1, 1.5, 2, 2.5];
+    var DOWN = [55, 53, 51, 50];          // bass walking down: G F Eb D
+    function tune(notes, vel, up) {
+      (notes.length === 5 ? FIVE : FOUR).forEach(function (at, i) { out.push([bar * 3 + at, notes[i] + (up || 0), i ? vel - 0.15 : vel]); });
+    }
+    function low(n, vel) { out.push([bar * 3, n, vel || 0.5]); }
+    function violin(n, vel) { out.push([bar * 3, n, vel || 0.5, 3]); }
+    function times(n, fn) { for (var i = 0; i < n; i++, bar++) fn(i); }
+    function pass(second) {
+      times(4, function (i) { tune(BELL, 0.6 + i * 0.05, second ? 12 : 0); });                   // the four-note bell call, alone
+      times(8, function (i) {                                                                 // over the walking bass
+        tune(BELL, 0.8); low(DOWN[i % 4]);
+        if (second) low(i % 2 ? 86 : 91, 0.3);
+        if (second || i > 3) violin(DOWN[i % 4] + 12, 0.45);
+      });
+      times(4, function (i) { tune(HIGH, 0.85); low([55, 58, 55, 50][i]); violin([62, 65, 67, 65][i], 0.5); });
+      [[79, 79, 79, 77, 75], [74, 74, 74, 72, 70], [72, 72, 72, 74, 72], [67, 67, 67, 67]].forEach(function (m, i) {
+        times(1, function () { tune(m, 0.9); low([60, 58, 57, 55][i], 0.55); violin([75, 70, 69, 67][i], 0.5); });
+      });
+      times(4, function (i) {                                                                 // the climbing run
+        tune(i % 2 ? [70, 72, 74, 72, 70] : [62, 64, 66, 67, 69], 0.85); low(50, 0.55); violin(62, 0.4);
+      });
+      times(8, function (i) {                                                                 // the call again, fading away
+        tune(BELL, 0.8 - i * 0.05); if (i < 7) low(i < 4 ? DOWN[i] : 55, 0.45);
+        if (i < 4) violin(DOWN[i] + 12, 0.4);
+      });
+    }
+    pass(false); pass(true);
+    return { score: out, loop: bar * 3, tempo: 144, transpose: 0 };
+  }
+  // chosen each time the music starts
+  function chooseTune() {
+    var now = Date.now();
+    var tune = now >= HOLIDAY_FROM && now < HOLIDAY_TO ? holidayTune() : CANON;
+    score = tune.score.slice().sort(function (a, b) { return a[0] - b[0]; });
+    LOOP = tune.loop; BEAT = 60 / tune.tempo; TRANSPOSE = tune.transpose;
+  }
 
   // ---- audio graph ----
   var ctx = null, master, comp, wet, timer = null, startAt = 0, nextIdx = 0, loopN = 0, playing = false;
@@ -146,7 +192,6 @@
     master.gain.setValueAtTime(master.gain.value, now);
     master.gain.linearRampToValueAtTime(to, now + secs);
   }
-  score.sort(function (a, b) { return a[0] - b[0]; });
 
   function setUI(on) {
     btn.classList.toggle('on', on);
@@ -159,7 +204,7 @@
     return ctx.resume().then(function () {
       if (ctx.state !== 'running') { setUI(false); return false; }
       if (!playing) {
-        playing = true; startAt = ctx.currentTime + 0.15; nextIdx = 0; loopN = 0;
+        playing = true; chooseTune(); startAt = ctx.currentTime + 0.15; nextIdx = 0; loopN = 0;
         clearInterval(timer); timer = setInterval(schedule, 120); schedule();
       }
       fade(VOLUME, 3); setUI(true); hint(); return true;
