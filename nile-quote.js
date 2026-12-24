@@ -30,6 +30,8 @@
     '.ncq-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.15;font-weight:500}',
     '.ncq-sub{margin:6px 0 18px;color:var(--muted);font-size:15px;line-height:1.5}',
     '.ncq-sub a{color:var(--ink)}',
+    '.ncq-share{all:unset;cursor:pointer;color:var(--ink);border-bottom:1px solid currentColor;display:inline-block;min-height:24px;line-height:24px}',
+    '.ncq-share:focus-visible{outline:2px solid var(--gl-label,#7f6323);outline-offset:2px}',
     '.ncq-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}',
     '.ncq-dialog :focus-visible{outline:2px solid var(--gold);outline-offset:2px}',
     '.ncq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}',
@@ -60,6 +62,23 @@
     '@media(prefers-reduced-motion:reduce){.ncq-overlay,.ncq-dialog{transition:none}}'
   ].join('\n');
 
+  // Order reference (nightly optimizer, Dec 15 2026): a short code like NCS-1215-K7QM in the subject, the message
+  // and the confirmation, so Randa can find, label and match every request (email or text) and the client can quote it.
+  function orderRef() {
+    var abc = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789', n = [], r = '', d = new Date(), i;
+    try { n = Array.prototype.slice.call(crypto.getRandomValues(new Uint32Array(4))); } catch (e) { for (i = 0; i < 4; i++) n.push(Math.floor(Math.random() * 1e9)); }
+    for (i = 0; i < 4; i++) r += abc.charAt(n[i] % abc.length);
+    return 'NCS-' + ('0' + (d.getMonth() + 1)).slice(-2) + ('0' + d.getDate()).slice(-2) + '-' + r;
+  }
+  // Share loop (nightly optimizer, Dec 16 2026): after a request, offer to send the site to the people planning with them.
+  // Uses the phone's share sheet where there is one, otherwise copies the link.
+  function shareSite(btn) {
+    var url = 'https://www.nilecraftedstudio.com/';
+    var data = { title: 'Nile Crafted Studio', text: 'Custom gifts, apparel and wedding keepsakes from Nile Crafted Studio', url: url };
+    var shown = function (t) { btn.textContent = t; };
+    if (navigator.share) { navigator.share(data).catch(function () {}); return; }
+    try { navigator.clipboard.writeText(url).then(function () { shown('Link copied'); }, function () { shown('nilecraftedstudio.com'); }); } catch (e) { shown('nilecraftedstudio.com'); }
+  }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
 
   var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false;
@@ -194,8 +213,10 @@
     err.textContent = '';
 
     var dateTxt = d.get('date') ? new Date(d.get('date') + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short', month: 'long', day: 'numeric', year: 'numeric' }) : 'Not set';
+    var ref = orderRef();
     var body = [
       'Hi Randa! I\'d like to start a custom order.',
+      'Order reference: ' + ref,
       '',
       'Occasion: ' + (d.get('occasion') || 'Not set'),
       'Looking for: ' + d.get('category'),
@@ -208,7 +229,7 @@
     ].join('\n');
     var href = via === 'sms'
       ? 'sms:' + CONFIG.sms + (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body)
-      : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Custom order: ' + (d.get('occasion') ? d.get('occasion') + ' – ' : '') + d.get('category') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
+      : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Custom order ' + ref + ': ' + (d.get('occasion') ? d.get('occasion') + ' – ' : '') + d.get('category') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
 
     window.location.href = href;
 
@@ -217,11 +238,15 @@
     done.className = 'ncq-done';
     done.innerHTML = '<h3 class="ncq-title">Almost there</h3>' +
       '<p class="ncq-sub">Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your request. Tap send and we\'ll be in touch.</p>' +
+      '<p class="ncq-sub ncq-ref">Your reference: <b>' + ref + '</b></p>' +
       '<p class="ncq-sub">Didn\'t open? Call or text <a href="tel:' + CONFIG.sms + '">' + CONFIG.phoneLabel + '</a> or email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.</p>' +
+      '<p class="ncq-sub ncq-next">Planning with family or friends? <button type="button" class="ncq-share" data-ncq-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-close>Close</button></div>';
     dialog.appendChild(done);
     // the submit button just disappeared with the form: move focus into the confirmation so Esc and Tab keep working
     var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+    var sh = done.querySelector('[data-ncq-share]');
+    sh.addEventListener('click', function () { shareSite(sh); });
     var cp = done.querySelector('[data-ncq-copy]');
     cp.addEventListener('click', function () {
       var fail = function () { cp.textContent = 'Copy not available'; };
