@@ -284,7 +284,7 @@
       '  <div class="ncq-grid">' +
       '   <fieldset class="ncq-chips ncq-full"><legend>What\'s the occasion?</legend>' +
             CONFIG.occasions.map(function (o) { return '<label class="ncq-chip"><input type="radio" name="occasion" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</fieldset>' +
-      '   <div class="ncq-f ncq-full"><label for="ncq-cat">What are you looking for?</label><select id="ncq-cat" name="category">' +
+      '   <div class="ncq-f ncq-full"><label for="ncq-cat">What are you looking for?</label><select id="ncq-cat" name="category" required><option value="">Choose one</option>' +
             CONFIG.categories.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></div>' +
       '   <div class="ncq-f"><label for="ncq-date"><span data-ncq-datelabel>Event date</span> <small>(or need-by)</small></label><input id="ncq-date" name="date" type="date" min="' + min + '"></div>' +
       '   <div class="ncq-f"><label for="ncq-qty">Quantity or guests <small>(optional)</small></label><input id="ncq-qty" name="qty" type="number" inputmode="numeric" min="1" max="5000" placeholder="e.g. 1, 25, 120"></div>' +
@@ -324,7 +324,7 @@
       if (ok.checked) ok.checked = false; // wording changed: confirm the new spelling again
       preview(); say();
     });
-    form.addEventListener('reset', function () { setTimeout(function () { dateLabel(); preview(); }, 0); });
+    form.addEventListener('reset', function () { setTimeout(function () { dateLabel(); productPicked = false; setProduct(productFor(form.querySelector('#ncq-cat').value)); }, 0); });
     form.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ncq-prod]');
       if (b) { productPicked = true; setProduct(b.getAttribute('data-ncq-prod')); }
@@ -373,12 +373,13 @@
     if (done) { done.remove(); done = null; form.hidden = false; }
     form.querySelector('.ncq-err').textContent = '';
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
+    var sel = form.querySelector('#ncq-cat'), was = sel.value;
     if (category) {
-      var sel = form.querySelector('#ncq-cat');
       Array.prototype.forEach.call(sel.options, function (o) { if (o.text === category) sel.value = o.text; });
     }
-    productPicked = false;
-    setProduct(productFor(form.querySelector('#ncq-cat').value));
+    // keep a mockup the buyer picked by hand when a draft is reopened; a different category starts from its own default
+    if (sel.value !== was) productPicked = false;
+    setProduct(productPicked ? product : productFor(sel.value));
     if (date) form.querySelector('#ncq-date').value = date;
     if (occasion != null) setOccasion(occasion);
     if (overlay.hidden) lastFocus = document.activeElement;
@@ -416,6 +417,7 @@
     var problem =
       date && date < min ? ['#ncq-date', 'That date has passed. Choose today or a later date, or leave it blank.'] :
       qty && !(/^\d+$/.test(qty) && +qty >= 1 && +qty <= 5000) ? ['#ncq-qty', 'Quantity should be a whole number from 1 to 5,000, or leave it blank.'] :
+      !d.get('category') ? ['#ncq-cat', 'Please choose what you\'re looking for, or pick \u201cSomething else\u201d.'] :
       !name ? ['#ncq-name', 'Please add your name so we know who the order is for.'] :
       !contact ? ['#ncq-contact', 'Please add a phone number or email so we can reply.'] :
       !isEmail && (contact.indexOf('@') > -1 || digits < 7) ? ['#ncq-contact', 'That doesn\'t look like a phone number or email. Check it so we can reply.'] :
@@ -457,7 +459,7 @@
       'Contact: ' + contact
     ]).join('\n');
     var href = via === 'sms'
-      ? 'sms:' + CONFIG.sms + (/iPhone|iPad|iPod/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body)
+      ? 'sms:' + CONFIG.sms + (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body)
       : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Custom order ' + ref + ': ' + (d.get('occasion') ? d.get('occasion') + ' – ' : '') + d.get('category') + ' (' + name + ')') + '&body=' + encodeURIComponent(body);
 
     window.location.href = href;

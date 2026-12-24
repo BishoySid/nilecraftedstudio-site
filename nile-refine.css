@@ -213,14 +213,6 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 @media (hover:hover){.gal-tile:hover img{transform:scale(1.04)}.gal-tile:hover .gal-cta i,.gal-tile:focus-visible .gal-cta i{max-width:150px;margin-left:6px}}
 @media (max-width:560px){.gal-cta{right:5px;bottom:5px;height:22px;min-width:22px;padding:0 5px}.gal-cta b{font-size:15px}}
 @media (prefers-reduced-motion:reduce){.gallery-grid .gal-tile img,.gal-cta i{transition:none}}
-/* Dec 19: accepted payments (footer line + FAQ) */
-.foot-pay{margin:0;font:400 13px/1.4 var(--sans);letter-spacing:.04em}
-.foot-pay a{display:inline-flex;align-items:center;gap:.45em;min-height:44px;color:#eadccd}
-.foot-pay a:hover{color:#fff}
-.foot-pay b{font-weight:600;letter-spacing:.06em;color:#e2c98a}
-.foot-pay sup,#payment sup{font-size:.6em;line-height:0}
-#payment{scroll-margin-top:96px}
-@media (max-width:699px){#payment{scroll-margin-top:120px}}
 /* Dec 22: keyboard focus clears the music egg (it sits ~144px above the bottom on phones), not just the action bar (WCAG 2.4.11) */
 @media (max-width:720px){html{scroll-padding-bottom:calc(156px + env(safe-area-inset-bottom,0px))}}
 @media (min-width:721px){html{scroll-padding-bottom:132px}}
