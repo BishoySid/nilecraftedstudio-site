@@ -289,7 +289,7 @@
   var FIELDS = ['occasion', 'category', 'sizes', 'date', 'qty', 'line1', 'line2', 'font', 'colour', 'accent', 'notes', 'budget', 'delivery', 'where', 'name', 'contact', 'found'];
   var TYPED = /^(occasion|category|sizes|date|qty|line1|line2|accent|notes|budget|delivery|where|name|contact)$/;
   function saveDraft() {
-    var d = { t: Date.now(), product: productPicked ? product : '' }, any = false;
+    var d = { t: Date.now(), product: productPicked ? product : '', ref: ref, sent: sent }, any = false;
     FIELDS.forEach(function (k) { d[k] = val(k); if (d[k] && TYPED.test(k)) any = true; });
     try { if (any) localStorage.setItem(CONFIG.draftKey, JSON.stringify(d)); else localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
   }
@@ -313,6 +313,11 @@
       if (hit && TYPED.test(k)) any = true;
     });
     if (CONFIG.products.some(function (p) { return p.id === d.product; })) { product = d.product; productPicked = true; }
+    // already handed to their email or messages app once: say so, and keep its reference if they send it again
+    if (any && /^NCS-\d{4}-[A-Z2-9]{4}$/.test(d.ref)) {
+      ref = d.ref;
+      if (d.sent === true) overlay.querySelector('[data-ncq-keptsay]').textContent = 'This is your last request, ' + ref + '. Change it and send again, or start a new one.';
+    }
     return any;
   }
   // everything on the form that follows from another answer
@@ -355,7 +360,7 @@
       ' <div class="ncq-head"><div><p class="ncq-eyebrow">Custom order</p><h2 class="ncq-title" id="ncq-title">Start a custom order</h2></div>' +
       '  <button type="button" class="ncq-x" data-ncq-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       ' <p class="ncq-sub">Tell us a little about your piece and we\'ll reply with a design preview and price.</p>' +
-      ' <p class="ncq-note" data-ncq-kept style="margin:-6px 0 16px" hidden>We kept what you filled in last time. <button type="button" class="ncq-link" data-ncq-fresh>Start fresh</button></p>' +
+      ' <p class="ncq-note" data-ncq-kept style="margin:-6px 0 16px" hidden><span data-ncq-keptsay>We kept what you filled in last time.</span> <button type="button" class="ncq-link" data-ncq-fresh>Start fresh</button></p>' +
       ' <form novalidate>' +
       '  <div class="ncq-grid">' +
       '   <fieldset class="ncq-chips ncq-full"><legend>What\'s the occasion?</legend>' +
@@ -569,6 +574,7 @@
     }
     window.location.href = link(via);
     sent = true;
+    saveDraft(); // in case the phone closes this tab while they are in the other app
     track('order_request', { form: 'custom', method: via, category: d.get('category'), occasion: d.get('occasion') || 'none', budget: d.get('budget') || 'none', delivery: delivery || 'none', found_us: d.get('found') || 'none' });
 
     // "Didn't open?": webmail on a computer, where mailto: often does nothing, and the other app everywhere
@@ -606,7 +612,7 @@
     });
     // back to the filled-in form, same reference
     done.querySelector('[data-ncq-edit]').addEventListener('click', function () {
-      done.remove(); done = null; sent = false; form.hidden = false; preview();
+      done.remove(); done = null; sent = false; form.hidden = false; saveDraft(); preview();
       form.querySelector('#ncq-cat').focus();
     });
   }
