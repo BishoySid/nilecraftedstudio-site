@@ -275,7 +275,7 @@
     }, 900);
   }
 
-  var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false, ref = '', sent = false;
+  var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false, ref = '', sent = false, wasSent = false;
 
   function pick(id, name, list) {
     return '<select id="' + id + '" name="' + name + '"><option value="">Choose one</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('') + '</select>';
@@ -316,7 +316,8 @@
     // already handed to their email or messages app once: say so, and keep its reference if they send it again
     if (any && /^NCS-\d{4}-[A-Z2-9]{4}$/.test(d.ref)) {
       ref = d.ref;
-      if (d.sent === true) overlay.querySelector('[data-ncq-keptsay]').textContent = 'This is your last request, ' + ref + '. Change it and send again, or start a new one.';
+      wasSent = d.sent === true;
+      if (wasSent) overlay.querySelector('[data-ncq-keptsay]').textContent = 'This is your last request, ' + ref + '. Change it and send again, or start a new one.';
     }
     return any;
   }
@@ -340,7 +341,7 @@
     form.querySelector('[data-ncq-wherelabel]').textContent = /Shipping/.test(v) ? 'ZIP code, or city and country' : 'Neighborhood or ZIP code';
   }
   function freshForm() {
-    form.reset(); clearDraft(); ref = ''; productPicked = false;
+    form.reset(); clearDraft(); ref = ''; productPicked = false; wasSent = false;
     overlay.querySelector('[data-ncq-kept]').hidden = true;
     sync();
   }
@@ -432,7 +433,7 @@
       freshForm(); setProduct(productFor('')); form.querySelector('#ncq-cat').focus();
     });
     overlay.querySelector('[data-ncq-toapp]').addEventListener('click', function () {
-      var from = { occasion: val('occasion'), date: val('date') };
+      var from = { occasion: val('occasion'), date: val('date'), place: 'order form' };
       lastFocus = null; close();
       window.NileApparel.start(from);
     });
@@ -472,6 +473,8 @@
     if (!overlay) build();
     if (done) { done.remove(); done = null; form.hidden = false; }
     if (sent) { sent = false; freshForm(); } // the last request was handed to their email or messages app: start clean
+    // back after sending one request, and now tapping something in particular: that's a new order, not a change to the old one
+    if (wasSent && category) freshForm();
     form.querySelector('#ncq-date').min = today(); // the page may have been left open overnight
     form.querySelector('.ncq-err').textContent = '';
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
@@ -633,7 +636,7 @@
     var ap = document.getElementById('apparel');
     if (ap && c && c.value === 'Personalized Apparel') {
       ap.scrollIntoView({ behavior: 'smooth' });
-      if (window.NileApparel) window.NileApparel.start({ occasion: o && o.value, date: d && d.value });
+      if (window.NileApparel) window.NileApparel.start({ occasion: o && o.value, date: d && d.value, place: 'quick start' });
       return;
     }
     open(c && c.value, d && d.value, o && o.value);

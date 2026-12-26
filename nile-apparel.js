@@ -56,7 +56,7 @@
     return {
       step: 0, occasion: '', occasionOther: '', items: [], eventDate: '', needBy: '', theme: '',
       qty: {}, colors: '', style: '', sizeNotes: '', placement: [], wording: '', inspiration: '', provider: '',
-      budget: '', delivery: '', location: '', name: '', email: '', phone: '', agree: false, updates: false
+      budget: '', delivery: '', location: '', name: '', email: '', phone: '', agree: false, updates: false, ref: ''   // ref: set once the order was handed to their email or messages app
     };
   }
 
@@ -78,7 +78,7 @@
     s.placement = many(d.placement, PLACEMENTS); s.wording = str(d.wording, 2000); s.inspiration = str(d.inspiration, 800);
     s.provider = one(d.provider, PROVIDERS); s.budget = one(d.budget, BUDGETS); s.delivery = one(d.delivery, DELIVERY);
     s.location = str(d.location, 120); s.name = str(d.name, 80); s.email = str(d.email, 120); s.phone = str(d.phone, 30);
-    s.updates = d.updates === true;
+    s.updates = d.updates === true; s.ref = /^NCS-\d{4}-[A-Z0-9]{4}$/.test(d.ref) ? d.ref : '';
     if (d.qty && typeof d.qty === 'object') Object.keys(d.qty).forEach(function (sz) {
       var q = d.qty[sz]; if (ALL.indexOf(sz) < 0 || !q || typeof q !== 'object') return;
       s.qty[sz] = {}; ITEMS.forEach(function (i) { var n = Math.floor(+q[i]); if (n > 0) s.qty[sz][i] = Math.min(500, n); else if (i in q) s.qty[sz][i] = 0; });
@@ -318,6 +318,7 @@
     root.innerHTML =
       '<div class="nca-head"><p class="nca-eyebrow">Personalized T-shirts &amp; Pajamas</p><h2 class="nca-title">Design your custom apparel</h2>' +
       '<ol class="nca-progress" aria-label="Steps">' + STEPS.map(function (n, i) { return '<li class="' + (i < s ? 'done' : i === s ? 'now' : '') + '"' + (i === s ? ' aria-current="step"' : '') + '><button type="button" data-go="' + i + '"' + (i > furthest ? ' disabled' : '') + '><span>' + (i + 1) + '</span><em>' + n + '</em></button></li>'; }).join('') + '</ol></div>' +
+      (back ? '<p class="nca-warn">This is your last order, ' + S.ref + '. Change it and send again, or <button type="button" class="nca-link" data-new>start a new one</button>.</p>' : '') +
       '<form class="nca-body" novalidate><h3 class="nca-stepname">' + (s + 1) + '. ' + STEPS[s] + '</h3>' + VIEWS[s]() +
       '<div class="nca-nav">' + (s ? '<button type="button" class="nca-btn ghost" data-back>Back</button>' : '<span></span>') +
       (last ? '<div class="nca-send"><button type="button" class="nca-btn" data-send="email">Send by email</button><button type="button" class="nca-btn alt" data-send="sms">Send by text</button></div>'
@@ -439,10 +440,11 @@
   }
   // Tells the optional visitor statistics (nile-events.js) what happened. Never carries anything the visitor typed.
   function track(name, params) { try { document.dispatchEvent(new CustomEvent('ncs:track', { detail: { name: name, params: params || {} } })); } catch (e) {} }
-  var resend = null, lastRef = '';   // kept while they edit and resend, so Randa sees one request, not two
+  var resend = null, back = false;   // back: this visit began with an order that was already sent
   function send(via) {
     if (!validate(6)) { render(); focusErr(); return; }
-    var ref = lastRef = lastRef || orderRef();
+    var ref = S.ref = S.ref || orderRef();   // kept while they edit and resend, so Randa sees one request, not two
+    save();
     var body = message(ref);
     var subject = 'Apparel order ' + ref + ': ' + occasionText() + ' (' + S.name + ')';
     var link = function (v) {
@@ -529,7 +531,7 @@
     }
     if (b.hasAttribute('data-other')) { resend(/text/.test(b.textContent) ? 'sms' : 'email'); return; }
     if (b.hasAttribute('data-share')) { shareSite(b); return; }
-    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); lastRef = ''; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
+    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); back = false; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
   }
 
   var CSS = [
@@ -643,7 +645,7 @@
   function mount(el) {
     if (el.__nca) return; el.__nca = true; root = el; el.classList.add('nca');
     if (!document.getElementById('nca-css')) { var st = document.createElement('style'); st.id = 'nca-css'; st.textContent = CSS; document.head.appendChild(st); }
-    load(); furthest = S.step;
+    load(); furthest = S.step; back = !!S.ref;
     OCCASIONS.forEach(function (g, i) { if (g[1].indexOf(S.occasion) > -1) { orbitIdx = i; orbitRot = i * 360 / OCCASIONS.length; } });
     render();
     var sx = null;
@@ -684,7 +686,7 @@
     if (location.hash === '#apparel') setTimeout(function () { el.scrollIntoView({ behavior: 'smooth' }); }, 300);
   }
   // Quick start bar on the home page: carry its occasion and date in instead of asking twice (they used to be dropped).
-  // A form already under way keeps its place; only the answers given just now are replaced.
+  // A form already under way keeps its other answers, and opens on the step that shows what was just added.
   var FROM_QUICK = {
     'Wedding': 'Wedding / Bridal Shower', 'Bridal Shower': 'Wedding / Bridal Shower', 'Engagement': 'Engagement Party',
     'Bachelorette': 'Bachelorette / Bachelor Party', 'Baby Shower': 'Baby Shower / Gender Reveal', 'Baptism / Communion': 'Baptism / Christening',
@@ -694,19 +696,23 @@
   var RING = { 'Birthday': 0, 'Holiday': 2, 'New Baby': 3 };   // several apparel occasions fit: turn the ring there and let them pick
   function start(from) {
     if (!root) return;
+    if (from.place) track('apparel_open', { place: from.place });
     var occ = FROM_QUICK[from.occasion] || '', ring = RING[from.occasion];
     // the last order was already handed to their email or messages app: this is a new one
-    if (!root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); lastRef = ''; returnTo = null; furthest = 0; sizeGroup = -1; }
+    if (back || !root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); back = false; returnTo = null; furthest = 0; sizeGroup = -1; }
     if (occ) S.occasion = occ;
     if (from.date) S.eventDate = from.date;
-    if (from.items && !S.items.length) S.items = ITEMS.filter(function (i) { return from.items.indexOf(i) > -1; });
+    if (from.items) S.items = ITEMS.filter(function (i) { return from.items.indexOf(i) > -1 || S.items.indexOf(i) > -1; });
+    // e.g. "Birthday" over an older graduation draft: let them pick which birthday
+    if (!occ && ring != null && OCCASIONS[ring][1].indexOf(S.occasion) < 0) S.occasion = '';
     OCCASIONS.forEach(function (g, i) { if (occ && g[1].indexOf(occ) > -1) ring = i; });
     if (ring != null) { orbitIdx = ring; orbitRot = ring * 360 / OCCASIONS.length; orbitTouched = true; }
     save();
     // the panel is closed until a form link opens it; golden.js does the same for #apparel links
     var panel = root.closest('.gl-panel');
     if (panel && panel.hidden) { panel.hidden = false; layoutOrbit(); }
-    if (occ && S.step === 0) go(1);
+    if (occ) go(1);
+    else if (ring != null && !S.occasion) go(0);
     else { render(); if (panel) panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); }
   }
   // links that already know the answers, e.g. the wedding carriage's "Getting Ready"
