@@ -694,7 +694,9 @@
   var RING = { 'Birthday': 0, 'Holiday': 2, 'New Baby': 3 };   // several apparel occasions fit: turn the ring there and let them pick
   function start(from) {
     if (!root) return;
-    var occ = FROM_QUICK[from.occasion] || '', ring = RING[from.occasion], sent = !root.querySelector('.nca-done').hidden;
+    var occ = FROM_QUICK[from.occasion] || '', ring = RING[from.occasion];
+    // the last order was already handed to their email or messages app: this is a new one
+    if (!root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); lastRef = ''; returnTo = null; furthest = 0; sizeGroup = -1; }
     if (occ) S.occasion = occ;
     if (from.date) S.eventDate = from.date;
     if (from.items && !S.items.length) S.items = ITEMS.filter(function (i) { return from.items.indexOf(i) > -1; });
@@ -705,7 +707,7 @@
     var panel = root.closest('.gl-panel');
     if (panel && panel.hidden) { panel.hidden = false; layoutOrbit(); }
     if (occ && S.step === 0) go(1);
-    else { if (!sent) render(); if (panel) panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+    else { render(); if (panel) panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); }
   }
   // links that already know the answers, e.g. the wedding carriage's "Getting Ready"
   document.addEventListener('click', function (e) {
