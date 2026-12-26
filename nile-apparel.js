@@ -44,7 +44,7 @@
     ['Adult', ['Adult XS', 'Adult S', 'Adult M', 'Adult L', 'Adult XL', 'Adult 2XL', 'Adult 3XL', 'Adult 4XL']]
   ];
   var ITEMS = ['T-shirts', 'Pajamas'];
-  var STYLES = ['Standard T-shirt', 'Oversized T-shirt', 'Long-sleeve shirt', 'Short-sleeve pajama set', 'Long-sleeve pajama set', 'Matching family pajama sets', 'Need recommendations'];
+  var STYLES = ['Standard T-shirt', 'Oversized T-shirt', 'Long-sleeve shirt', 'Short-sleeve pajama set', 'Long-sleeve pajama set', 'Matching family pajama sets', 'Getting-ready robes', 'Need recommendations'];
   var PLACEMENTS = ['Front center', 'Small chest design', 'Back', 'Front and back', 'Sleeve', 'Pajama top', 'Pajama pants'];
   var PROVIDERS = ['Nile Crafted Studio provides items', 'I will provide my own items', 'I need recommendations'];
   var BUDGETS = ['Under $50', '$50–$100', '$100–$200', '$200–$400', '$400+', 'Please provide a quote'];
@@ -189,7 +189,7 @@
           '<p class="nca-total">Total: <b>' + t.all + '</b>' + (items.length > 1 ? ' <span>(' + t['T-shirts'] + (t['T-shirts'] === 1 ? ' tee · ' : ' tees · ') + t.Pajamas + (t.Pajamas === 1 ? ' PJ set)</span>' : ' PJ sets)</span>') : '') + '</p></div>' : '') +
         field('colors', 'Preferred colors' + req(), '<input id="nca-colors" data-k="colors" maxlength="120" placeholder="e.g. white tees with gold lettering" value="' + esc(S.colors) + '">') +
         '<fieldset class="nca-set"><legend>Preferred style</legend>' + chips('style', STYLES.filter(function (s) {
-          if (S.items.length === 1 && S.items[0] === 'T-shirts') return !/pajama/i.test(s);
+          if (S.items.length === 1 && S.items[0] === 'T-shirts') return !/pajama|robe/i.test(s);
           if (S.items.length === 1 && S.items[0] === 'Pajamas') return !/shirt/i.test(s);
           return true;
         }), S.style) + '</fieldset>' +
@@ -337,6 +337,7 @@
     if (n > S.step) { for (var i = S.step; i < n; i++) { if (!validate(i)) { S.step = i; render(); focusErr(); return; } } }
     if (n >= STEPS.length - 1 || n < S.step) returnTo = null;
     errs = {}; S.step = n; furthest = Math.max(furthest, n); save(); render(true);
+    track('apparel_step', { step: STEPS[n] });
     scrollTo(root.querySelector('.nca-stepname'));
     // a step that opens with a typed answer: put the cursor there
     var first = root.querySelector('.nca-body .nca-f input');
@@ -436,25 +437,36 @@
       'Seasonal updates: ' + (S.updates ? 'Yes please' : 'No thanks')
     ].filter(function (l) { return l !== null; }).join('\n');
   }
+  // Tells the optional visitor statistics (nile-events.js) what happened. Never carries anything the visitor typed.
+  function track(name, params) { try { document.dispatchEvent(new CustomEvent('ncs:track', { detail: { name: name, params: params || {} } })); } catch (e) {} }
+  var resend = null, lastRef = '';   // kept while they edit and resend, so Randa sees one request, not two
   function send(via) {
     if (!validate(6)) { render(); focusErr(); return; }
-    var ref = orderRef();
+    var ref = lastRef = lastRef || orderRef();
     var body = message(ref);
-    var href = via === 'sms'
-      ? 'sms:' + CONFIG.sms + (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body)
-      : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Apparel order ' + ref + ': ' + occasionText() + ' (' + S.name + ')') + '&body=' + encodeURIComponent(body);
-    try { window.location.href = href; } catch (e) {}
+    var subject = 'Apparel order ' + ref + ': ' + occasionText() + ' (' + S.name + ')';
+    var link = function (v) {
+      return v === 'sms'
+        ? 'sms:' + CONFIG.sms + (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(body)
+        : 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    };
+    try { window.location.href = link(via); } catch (e) {}
+    track('order_request', { form: 'apparel', method: via, category: 'Personalized Apparel', occasion: S.occasion, budget: S.budget || 'none', delivery: S.delivery });
+    // on a computer mailto: often does nothing, so offer webmail too; everywhere, offer the other app
+    var other = via === 'sms' ? 'email' : 'sms';
+    var web = matchMedia('(hover:hover) and (pointer:fine)').matches ? '<a data-web="gmail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + encodeURIComponent(CONFIG.email) + '&amp;su=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(body) + '">Open it in Gmail<span class="sr-only"> (opens in a new tab)</span></a> or <a data-web="outlook" target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(CONFIG.email) + '&amp;subject=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(body) + '">Outlook.com<span class="sr-only"> (opens in a new tab)</span></a>, or ' : '';
     var done = root.querySelector('.nca-done');
     root.querySelector('.nca-body').hidden = true;
     done.hidden = false;
     done.innerHTML = '<h3 class="nca-stepname">Almost there</h3><p>Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your order written out. Tap send there to reach Randa.</p><p class="nca-ref">Your reference: <b>' + ref + '</b></p>' +
-      '<p>If nothing opened, copy your order and send it to <b class="nca-sel">' + CONFIG.email + '</b> or text <b class="nca-sel">' + CONFIG.phoneLabel + '</b>.</p>' +
+      '<p>Didn\'t open? ' + web + '<button type="button" class="nca-link" data-other>' + (web ? 'send' : 'Send') + ' it by ' + (other === 'sms' ? 'text' : 'email') + ' instead</button>. You can also copy your order and send it to <b class="nca-sel">' + CONFIG.email + '</b> or text <b class="nca-sel">' + CONFIG.phoneLabel + '</b>.</p>' +
       '<textarea class="nca-copybox" readonly rows="8" aria-label="Your order, ready to copy">' + esc(body) + '</textarea>' +
       '<div class="nca-nav"><button type="button" class="nca-btn ghost" data-reopen>Back to my order</button><button type="button" class="nca-btn" data-copy>Copy my order</button></div>' +
       '<p class="nca-next">Planning with family or friends? <button type="button" class="nca-link" data-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
       '<button type="button" class="nca-link" data-new>Start a new order</button>';
     // the form just collapsed: keep the confirmation in view instead of whatever slid up underneath
     scrollTo(done);
+    resend = function (v) { track('order_resend', { method: v }); if (v === other) window.location.href = link(v); };
     var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
   }
 
@@ -479,6 +491,8 @@
     }
   }
   function onClick(e) {
+    var w = e.target.closest('[data-web]');
+    if (w && resend) { resend(w.getAttribute('data-web')); return; }
     var b = e.target.closest('button'); if (!b || !root.contains(b)) return;
     var items = S.items.length ? S.items : ['T-shirts'];
     if (b.hasAttribute('data-orb')) { turnTo(orbitIdx + (+b.getAttribute('data-orb')), true); return; }
@@ -513,8 +527,9 @@
       try { navigator.clipboard.writeText(box.value).then(done, function () { box.select(); }); } catch (x) { box.select(); }
       return;
     }
+    if (b.hasAttribute('data-other')) { resend(/text/.test(b.textContent) ? 'sms' : 'email'); return; }
     if (b.hasAttribute('data-share')) { shareSite(b); return; }
-    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
+    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); lastRef = ''; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
   }
 
   var CSS = [
@@ -531,6 +546,7 @@
     '.nca-progress em{font-style:normal;font-size:11px;letter-spacing:.06em;color:var(--nca-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
     '.nca-progress .now em{color:var(--nca-ink);font-weight:500}',
     '.nca-progress button:focus-visible{outline:2px solid var(--nca-gold);outline-offset:3px;border-radius:4px}',
+    '.nca-done p a[data-web]{color:var(--nca-ink);border-bottom:1px solid currentColor}',
     '@media(max-width:560px){.nca-progress em{display:none}}',
     '.nca-body,.nca-done{background:var(--nca-paper);border:1px solid var(--nca-line);border-radius:18px;padding:clamp(18px,4vw,30px);display:grid;gap:18px}',
     '.nca-stepname{margin:0;font-family:var(--nca-serif);font-weight:500;font-size:26px;outline:none}',
@@ -667,6 +683,39 @@
     });
     if (location.hash === '#apparel') setTimeout(function () { el.scrollIntoView({ behavior: 'smooth' }); }, 300);
   }
+  // Quick start bar on the home page: carry its occasion and date in instead of asking twice (they used to be dropped).
+  // A form already under way keeps its place; only the answers given just now are replaced.
+  var FROM_QUICK = {
+    'Wedding': 'Wedding / Bridal Shower', 'Bridal Shower': 'Wedding / Bridal Shower', 'Engagement': 'Engagement Party',
+    'Bachelorette': 'Bachelorette / Bachelor Party', 'Baby Shower': 'Baby Shower / Gender Reveal', 'Baptism / Communion': 'Baptism / Christening',
+    'Anniversary': 'Anniversary', "Valentine's Day": "Valentine's Day", 'Graduation': 'Graduation / School Celebration', 'Eid': 'Eid',
+    'Memorial': 'Memorial / Celebration of Life', 'Corporate Event': 'Corporate / Business Logo Shirts', 'Just Because': 'Custom Gift / Just Because'
+  };
+  var RING = { 'Birthday': 0, 'Holiday': 2, 'New Baby': 3 };   // several apparel occasions fit: turn the ring there and let them pick
+  function start(from) {
+    if (!root) return;
+    var occ = FROM_QUICK[from.occasion] || '', ring = RING[from.occasion], sent = !root.querySelector('.nca-done').hidden;
+    if (occ) S.occasion = occ;
+    if (from.date) S.eventDate = from.date;
+    if (from.items && !S.items.length) S.items = ITEMS.filter(function (i) { return from.items.indexOf(i) > -1; });
+    OCCASIONS.forEach(function (g, i) { if (occ && g[1].indexOf(occ) > -1) ring = i; });
+    if (ring != null) { orbitIdx = ring; orbitRot = ring * 360 / OCCASIONS.length; orbitTouched = true; }
+    save();
+    // the panel is closed until a form link opens it; golden.js does the same for #apparel links
+    var panel = root.closest('.gl-panel');
+    if (panel && panel.hidden) { panel.hidden = false; layoutOrbit(); }
+    if (occ && S.step === 0) go(1);
+    else { if (!sent) render(); if (panel) panel.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' }); }
+  }
+  // links that already know the answers, e.g. the wedding carriage's "Getting Ready"
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-apparel-occasion]');
+    if (!a || !root) return;
+    e.preventDefault();
+    start({ occasion: a.getAttribute('data-apparel-occasion'), items: a.getAttribute('data-apparel-items') || '' });
+  });
+  window.NileApparel = { start: start };
+
   function init() { var el = document.querySelector('[data-apparel-order]'); if (el) mount(el); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
