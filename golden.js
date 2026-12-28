@@ -83,7 +83,7 @@
   // date form: occasion steers the collection; no past dates
   var occ = document.querySelector('[name=qs-occasion]'), cat = document.querySelector('[name=qs-cat]'), dt = document.querySelector('[name=qs-date]');
   if (dt) { var n = new Date(); dt.min = new Date(n.getTime() - n.getTimezoneOffset() * 60000).toISOString().slice(0, 10); }
-  var WED = /Wedding|Engagement|Bridal/, picked = false;
+  var WED = /Wedding|Engagement|Bridal|Bachelorette/, picked = false;
   if (cat) cat.addEventListener('change', function () { picked = true; });
   if (occ) occ.addEventListener('change', function () {
     if (picked) return;

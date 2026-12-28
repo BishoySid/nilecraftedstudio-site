@@ -42,3 +42,19 @@
   });
   document.addEventListener('pointerdown', function () { mb.classList.remove('egg-tuck'); }, { passive: true });
 })();
+
+/* Dec 25, 2026: the carriage's "Gift Timeline" option closes the doors and jumps to the timeline, but the stage
+   shrinks after the jump and left the timeline's heading under the header. Close the doors quickly on that
+   option and land on the section again once the stage has settled. */
+(function () {
+  'use strict';
+  var stage = document.getElementById('wcStage');
+  if (!stage) return;
+  stage.addEventListener('click', function (e) {
+    var leave = e.target.closest('[data-wc-leave]');
+    if (!leave) return;
+    var to = document.getElementById((leave.getAttribute('href') || '').slice(1));
+    stage.classList.add('wc-fast');
+    setTimeout(function () { if (to) to.scrollIntoView({ block: 'start' }); stage.classList.remove('wc-fast'); }, 450);
+  });
+})();

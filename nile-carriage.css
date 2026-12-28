@@ -176,3 +176,22 @@
   .wc-open .wc-cimg, .wc-open .wc-wall { transform: none; }
   .wc-cimg .spark, .wc-cimg .heart { opacity: .8; }
 }
+
+/* Gift timeline planner (nile-timeline.js): a wedding date in, real order-by dates out */
+.tl-plan[hidden], .tl-act[hidden] { display: none; }
+.tl-plan { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; margin: 16px auto 4px; padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: #fffdf9; }
+.tl-plan label { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--ink); }
+.tl-plan input { min-height: 46px; padding: 8px 12px; border: 1px solid #a8927a; border-radius: 12px; background: #fff; color: var(--ink); font: 400 16px var(--sans); }
+.tl-plan input:focus-visible, .tl-cal:focus-visible { outline: 2px solid #7f6323; outline-offset: 2px; }
+.gl-block .wc-timeline .tl-say, .tl-say { flex: 1 1 100%; margin: 0; text-align: center; font-family: var(--sans); font-size: 14.5px; line-height: 1.45; color: var(--ink-soft); }
+.tl-act { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 20px; }
+.tl-cal { min-height: 44px; padding: 0 4px; border: 0; background: none; font-family: var(--sans); font-size: 14.5px; color: var(--ink); text-decoration: underline; text-decoration-color: #9d7f39; text-underline-offset: 4px; cursor: pointer; }
+.wc-tl .tl-when { margin: 4px 0 2px; font-family: var(--sans); font-size: 14.5px !important; font-weight: 500; color: var(--ink) !important; }
+.wc-tl li.tl-late .tl-when { color: #8a4a3e !important; }
+.wc-tl li.tl-now { border-color: #ae8c3c; box-shadow: inset 0 0 0 1px #ae8c3c; }
+
+/* Phones: the first screen says what is sold (the shop tiles sit behind the Shop tab) */
+.gl-crest-what { display: none; }
+@media (max-width: 699px) {
+  .gl-crest-what { display: block; margin: 0; padding: 7px 16px 3px; background: #fbf7f1; text-align: center; font-family: var(--sans); font-size: 13.5px; line-height: 1.3; letter-spacing: .02em; color: var(--ink-soft); }
+}
