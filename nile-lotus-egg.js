@@ -155,7 +155,7 @@
     }
     var sleep = 0;
     function go() { clearTimeout(sleep); if (!raf && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } }
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) go(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && !reduce) go(); });
     btn.addEventListener('click', function () { if (!reduce) setTimeout(go, 0); });
 
     if (reduce) {
