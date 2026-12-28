@@ -19,7 +19,7 @@ const G=[
  {day:13,c:BLK,icon:'carriage',t:'The golden carriage',p:'Step inside for wedding gift planning.'},
  {day:17,c:GRN,icon:'portrait',img:'/randa-portrait.jpg',cls:'portrait',t:'Meet Randa',p:'The founder and the hands behind every piece.'},
  {day:21,c:RED,icon:'book',t:'The magical storybook',p:'Open the book and turn the pages of Randa’s work.'},
- {day:25,c:LAP,icon:'star',t:'Merry Christmas',p:'A thank-you gift for counting down with us: a launch-week offer.'},
+ {day:25,c:LAP,icon:'star',t:'Merry Christmas',p:'Thank you for counting down with us.'},
  {day:31,c:RED,icon:'fire',t:'Happy New Year',p:'Nile Crafted Studio and Weddings by Nile Crafted Studio are open. Come in, and find the New Year lotus just above these doors.',enter:1}
 ];
 // wreath: a ring of leaves with berries and a red bow
