@@ -153,14 +153,14 @@
     },
     function itemsDates() {
       var t = S.eventDate && S.needBy && S.needBy > S.eventDate ? '<p class="nca-warn">Your need-by date is after the event. Most people want their pieces a few days before.</p>' : '';
-      var soon = S.needBy && daysUntil(S.needBy) >= 0 && daysUntil(S.needBy) < 14 ? '<p class="nca-warn">That\'s in ' + daysUntil(S.needBy) + ' day' + (daysUntil(S.needBy) === 1 ? '' : 's') + '. Send it anyway and Randa will let you know if it can be done in time.</p>' : '';
+      var soon = S.needBy && daysUntil(S.needBy) >= 0 && daysUntil(S.needBy) < 14 ? '<p class="nca-warn">That’s in ' + daysUntil(S.needBy) + ' day' + (daysUntil(S.needBy) === 1 ? '' : 's') + '. Send it anyway and Randa will let you know if it can be done in time.</p>' : '';
       return '<fieldset class="nca-set"><legend>What would you like to customize?' + req() + ' <small>Pick one or both</small></legend>' + chips('items', ITEMS.map(function (i) { return 'Personalized ' + i; }), S.items.map(function (i) { return 'Personalized ' + i; }), 'checkbox') + '</fieldset>' + err('items') +
         '<div class="nca-row">' +
         field('eventDate', 'Event or celebration date', '<input type="date" id="nca-eventDate" data-k="eventDate" min="' + today() + '" value="' + esc(S.eventDate) + '">') +
         field('needBy', 'Date the order is needed' + req(), '<input type="date" id="nca-needBy" data-k="needBy" min="' + today() + '" value="' + esc(S.needBy) + '">') +
         '</div>' + t + soon +
         field('theme', 'Theme or favorite characters', '<textarea id="nca-theme" data-k="theme" maxlength="600" placeholder="e.g. pastel rainbow, soccer, “Team Bride”, matching family colors">' + esc(S.theme) + '</textarea>',
-          CHARACTER.test(S.occasion) ? 'Character-themed designs depend on artwork licensing and availability. We\'ll suggest an original design in the same spirit if needed.' : '');
+          CHARACTER.test(S.occasion) ? 'Character-themed designs depend on artwork licensing and availability. We’ll suggest an original design in the same spirit if needed.' : '');
     },
     function sizes() {
       var items = S.items.length ? S.items : ['T-shirts'];
@@ -232,7 +232,7 @@
         '<p>If an item arrives damaged, defective, or incorrect, please contact us with photos so we can review the issue and assist you. Please carefully verify names, sizes, colors, and design details before approving your order.</p></div>' +
         '<label class="nca-check"><input type="checkbox" id="nca-agree" data-k="agree"' + (S.agree ? ' checked' : '') + '><span>I have read and agree to the Custom Order &amp; Refund Policy.' + req() + '</span></label>' + err('agree') +
         '<label class="nca-check"><input type="checkbox" id="nca-updates" data-k="updates"' + (S.updates ? ' checked' : '') + '><span>Send me updates about seasonal collections and special offers.</span></label>' +
-        '<p class="nca-hint">This is an order inquiry, not a purchase. Randa will confirm pricing and timing and send a design preview. Nothing is made until you approve it.</p>';
+        '<p class="nca-hint">This is an order inquiry, not a purchase. Randa will confirm pricing and timing and send a design preview. Nothing is made until you approve it. We accept Venmo and Zelle<sup>\u00ae</sup>.</p>';
     }
   ];
 
@@ -302,7 +302,7 @@
     if (step === 1) { if (!S.items.length) errs.items = 'Choose T-shirts, pajamas, or both.'; if (!S.needBy) errs.needBy = 'Add the date you need the order.'; else if (S.needBy < today()) errs.needBy = 'That date has passed. Choose today or a later date.'; if (S.eventDate && S.eventDate < today()) errs.eventDate = 'That date has passed. Choose today or a later date, or leave it blank.'; }
     if (step === 2) { if (!totals().all) errs.sizes = 'Tap at least one size and set how many.'; if (!S.colors.trim()) errs.colors = 'Add your preferred colors, or write “Need ideas”.'; }
     if (step === 3) { if (!S.wording.trim()) errs.wording = 'Type the names or wording to print, or write “Need ideas”.'; }
-    if (step === 4) { if (!S.delivery) errs.delivery = 'Choose pickup, delivery or shipping.'; else if (!/pickup/i.test(S.delivery) && !S.location.trim()) errs.location = 'Add where it\'s going so we can price delivery.'; }
+    if (step === 4) { if (!S.delivery) errs.delivery = 'Choose pickup, delivery or shipping.'; else if (!/pickup/i.test(S.delivery) && !S.location.trim()) errs.location = 'Add where it’s going so we can price delivery.'; }
     if (step === 5) {
       if (!S.name.trim()) errs.name = 'Add your name.';
       if (S.phone.replace(/\D/g, '').length < 7) errs.phone = 'Add a phone number we can text.';
@@ -417,7 +417,7 @@
   function message(ref) {
     var t = totals();
     return [
-      'Hi Randa! I\'d like a custom apparel order.', 'Order reference: ' + ref, '',
+      'Hi Randa! I’d like a custom apparel order.', 'Order reference: ' + ref, '',
       'Occasion: ' + occasionText(),
       'Items: ' + S.items.map(function (i) { return 'Personalized ' + i; }).join(' + '),
       'Event date: ' + (fmtDate(S.eventDate) || 'N/A'),
@@ -461,7 +461,7 @@
     root.querySelector('.nca-body').hidden = true;
     done.hidden = false;
     done.innerHTML = '<h3 class="nca-stepname">Almost there</h3><p>Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your order written out. Tap send there to reach Randa.</p><p class="nca-ref">Your reference: <b>' + ref + '</b></p>' +
-      '<p>Didn\'t open? ' + web + '<button type="button" class="nca-link" data-other>' + (web ? 'send' : 'Send') + ' it by ' + (other === 'sms' ? 'text' : 'email') + ' instead</button>. You can also copy your order and send it to <b class="nca-sel">' + CONFIG.email + '</b> or text <b class="nca-sel">' + CONFIG.phoneLabel + '</b>.</p>' +
+      '<p>Didn’t open? ' + web + '<button type="button" class="nca-link" data-other>' + (web ? 'send' : 'Send') + ' it by ' + (other === 'sms' ? 'text' : 'email') + ' instead</button>. You can also copy your order and send it to <b class="nca-sel">' + CONFIG.email + '</b> or text <b class="nca-sel">' + CONFIG.phoneLabel + '</b>.</p>' +
       '<textarea class="nca-copybox" readonly rows="8" aria-label="Your order, ready to copy">' + esc(body) + '</textarea>' +
       '<div class="nca-nav"><button type="button" class="nca-btn ghost" data-reopen>Back to my order</button><button type="button" class="nca-btn" data-copy>Copy my order</button></div>' +
       '<p class="nca-next">Planning with family or friends? <button type="button" class="nca-link" data-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
@@ -536,7 +536,7 @@
 
   var CSS = [
     '.nca{--nca-ink:var(--ink,#2b2420);--nca-soft:var(--ink-soft,#6b5d54);--nca-gold:var(--gold,#a87a3d);--nca-gold-text:var(--gl-label,#7f6323);--nca-blush:var(--blush,#d49a8c);--nca-line:var(--line,#e8ddd0);--nca-paper:var(--paper,#fff);--nca-tint:var(--tint,#f6ece0);--nca-serif:var(--serif,"Cormorant Garamond",Garamond,serif);--nca-sans:var(--sans,"Jost","Helvetica Neue",Arial,sans-serif);',
-    'max-width:760px;margin:0 auto;font-family:var(--nca-sans);color:var(--nca-ink);display:grid;gap:22px}',
+    'max-width:760px;margin:0 auto;font-family:var(--nca-sans);color:var(--nca-ink);display:grid;grid-template-columns:minmax(0,1fr);gap:22px}',
     '.nca *{box-sizing:border-box}.nca [hidden]{display:none!important}',
     '.nca-eyebrow{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--nca-gold-text)}',
     '.nca-title{margin:4px 0 18px;font-family:var(--nca-serif);font-weight:500;font-size:clamp(28px,5vw,38px);line-height:1.1;text-wrap:balance}',
@@ -577,7 +577,7 @@
     '.nca-err{margin:0;color:#b4473c;font-size:14px}.nca-err:empty{display:none}',
     '.nca-qty{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--nca-tint)}',
     '.nca-qrow{display:grid;grid-template-columns:minmax(64px,1fr) auto auto auto;align-items:center;gap:6px 14px;padding:6px 0;border-bottom:1px solid var(--nca-line)}',
-    '@media(max-width:480px){.nca-qrow{grid-template-columns:1fr auto auto}.nca-qrow .nca-x{grid-row:1;grid-column:3}.nca-qsize{grid-column:1/3}.nca-qrow .nca-step{grid-column:span 1}}',
+    '@media(max-width:480px){.nca-qrow{display:flex;flex-wrap:wrap}.nca-qsize{flex:1 1 calc(100% - 60px)}.nca-qrow .nca-x{order:1}.nca-qrow .nca-step{order:2;flex:none}}',
     '.nca-qsize{font-weight:500}',
     '.nca-step{display:inline-flex;align-items:center;gap:4px}',
     '.nca-qitem{font-size:12px;color:var(--nca-soft);margin-right:2px}',

@@ -19,7 +19,7 @@
     // same choices as nile-apparel.js; delivery is worded shorter to fit half a phone's width
     budgets: ['Under $50', '$50\u2013$100', '$100\u2013$200', '$200\u2013$400', '$400+', 'Please provide a quote'],
     delivery: ['Local pickup', 'Local delivery', 'Shipping'],
-    found: ['Instagram', 'Friend or family', 'Google or web search', 'Wedding vendor or venue', 'Market or event', 'I\'ve ordered before', 'Somewhere else'],
+    found: ['Instagram', 'Friend or family', 'Google or web search', 'Wedding vendor or venue', 'Market or event', 'I’ve ordered before', 'Somewhere else'],
     draftKey: 'ncs-order-draft',
     draftDays: 14,
     // Personalization (Dec 16 2026). Line lengths are kept short so the words stay inside the real stitch / print / engrave area.
@@ -43,7 +43,7 @@
       { id: 'Floral monogram', icon: 'floral' },
       { id: 'Minimalist crest', icon: 'crest' },
       { id: 'Heart & star detail', icon: 'heart' },
-      { id: 'I\'ll send my logo or photo', icon: 'photo' }
+      { id: 'I’ll send my logo or photo', icon: 'photo' }
     ],
     // Mockups the live preview can show; the text box is the area we can actually print / stitch / engrave (percent of the stage).
     products: [
@@ -331,7 +331,7 @@
   function soonNote() {
     var v = val('date'), n = v ? Math.round((new Date(v + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5) : -1;
     var el = form.querySelector('[data-ncq-soon]'), show = n >= 0 && n < 14;
-    var t = show ? 'That\'s ' + (n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '. Send it anyway and Randa will let you know if it can be done in time.' : '';
+    var t = show ? 'That’s ' + (n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days') + '. Send it anyway and Randa will let you know if it can be done in time.' : '';
     if (el.textContent !== t) el.textContent = t;
     el.hidden = !show;
   }
@@ -360,11 +360,11 @@
       '<div class="ncq-dialog" role="dialog" aria-modal="true" aria-labelledby="ncq-title">' +
       ' <div class="ncq-head"><div><p class="ncq-eyebrow">Custom order</p><h2 class="ncq-title" id="ncq-title">Start a custom order</h2></div>' +
       '  <button type="button" class="ncq-x" data-ncq-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
-      ' <p class="ncq-sub">Tell us a little about your piece and we\'ll reply with a design preview and price.</p>' +
+      ' <p class="ncq-sub">Tell us a little about your piece and we’ll reply with a design preview and price.</p>' +
       ' <p class="ncq-note" data-ncq-kept style="margin:-6px 0 16px" hidden><span data-ncq-keptsay>We kept what you filled in last time.</span> <button type="button" class="ncq-link" data-ncq-fresh>Start fresh</button></p>' +
       ' <form novalidate>' +
       '  <div class="ncq-grid">' +
-      '   <fieldset class="ncq-chips ncq-full"><legend>What\'s the occasion?</legend>' +
+      '   <fieldset class="ncq-chips ncq-full"><legend>What’s the occasion?</legend>' +
             CONFIG.occasions.map(function (o) { return '<label class="ncq-chip"><input type="radio" name="occasion" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</fieldset>' +
       '   <div class="ncq-f ncq-full"><label for="ncq-cat">What are you looking for?</label><select id="ncq-cat" name="category" required><option value="">Choose one</option>' +
             CONFIG.categories.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
@@ -374,7 +374,7 @@
       '   <div class="ncq-f"><label for="ncq-qty">Quantity or guests <small>(optional)</small></label><input id="ncq-qty" name="qty" type="number" inputmode="numeric" min="1" max="5000" placeholder="e.g. 1, 25, 120"></div>' +
       '   <p class="ncq-note ncq-full" data-ncq-soon role="status" style="margin:0" hidden></p>' +
       '   ' + personalizeHTML() +
-      '   <div class="ncq-f ncq-full"><label for="ncq-notes">Anything else? <small>(optional)</small></label><textarea id="ncq-notes" name="notes" maxlength="2000" placeholder="Theme, sizes, wording for more pieces, a design you loved — anything that helps us picture it."></textarea></div>' +
+      '   <div class="ncq-f ncq-full"><label for="ncq-notes">Anything else? <small>(optional)</small></label><textarea id="ncq-notes" name="notes" maxlength="2000" placeholder="Theme, wording for more pieces, or a design you loved. Anything that helps us picture it."></textarea></div>' +
       '   <div class="ncq-f"><label for="ncq-budget">Budget <small>(optional)</small></label>' + pick('ncq-budget', 'budget', CONFIG.budgets) + '</div>' +
       '   <div class="ncq-f"><label for="ncq-delivery">Getting it to you <small>(optional)</small></label>' + pick('ncq-delivery', 'delivery', CONFIG.delivery) + '</div>' +
       '   <div class="ncq-f ncq-full" data-ncq-where hidden><label for="ncq-where"><span data-ncq-wherelabel>ZIP code</span> <small>(so we can price it)</small></label><input id="ncq-where" name="where" type="text" autocomplete="postal-code" maxlength="120"></div>' +
@@ -386,7 +386,7 @@
       '  <label class="ncq-ok" hidden><input type="checkbox" name="proofed" id="ncq-ok" value="yes"><span>Spelling &amp; preview confirmed<small>I checked every letter above. Randa still sends a design proof before anything is made.</small></span></label>' +
       '  <p class="ncq-err" role="alert"></p>' +
       '  <div class="ncq-actions"><button type="submit" class="ncq-btn" data-via="email">Send by email</button><button type="submit" class="ncq-btn alt" data-via="sms">Send by text</button></div>' +
-      '  <p class="ncq-fine">Opens your email or messages app with everything filled in, ready to send.<br>Nothing is made until you approve your design. If it arrives damaged or incorrect, send photos and we\'ll make it right.</p>' +
+      '  <p class="ncq-fine">Opens your email or messages app with everything filled in, ready to send.<br>Nothing is made until you approve your design. If it arrives damaged or incorrect, send photos and we’ll make it right.<br>We accept Venmo and Zelle<sup>\u00ae</sup>.</p>' +
       ' </form>' +
       '</div>';
     document.body.appendChild(overlay);
@@ -471,7 +471,7 @@
 
   function open(category, date, occasion) {
     if (!overlay) build();
-    if (done) { done.remove(); done = null; form.hidden = false; }
+    if (done) { done.remove(); done = null; form.hidden = overlay.querySelector('.ncq-sub').hidden = false; }
     if (sent) { sent = false; freshForm(); } // the last request was handed to their email or messages app: start clean
     // back after sending one request, and now tapping something in particular: that's a new order, not a change to the old one
     if (wasSent && category) freshForm();
@@ -525,10 +525,10 @@
     var problem =
       date && date < min ? ['#ncq-date', 'That date has passed. Choose today or a later date, or leave it blank.'] :
       qty && !(/^\d+$/.test(qty) && +qty >= 1 && +qty <= 5000) ? ['#ncq-qty', 'Quantity should be a whole number from 1 to 5,000, or leave it blank.'] :
-      !d.get('category') ? ['#ncq-cat', 'Please choose what you\'re looking for, or pick \u201cSomething else\u201d.'] :
+      !d.get('category') ? ['#ncq-cat', 'Please choose what you’re looking for, or pick \u201cSomething else\u201d.'] :
       !name ? ['#ncq-name', 'Please add your name so we know who the order is for.'] :
       !contact ? ['#ncq-contact', 'Please add a phone number or email so we can reply.'] :
-      !isEmail && (contact.indexOf('@') > -1 || digits < 7) ? ['#ncq-contact', 'That doesn\'t look like a phone number or email. Check it so we can reply.'] :
+      !isEmail && (contact.indexOf('@') > -1 || digits < 7) ? ['#ncq-contact', 'That doesn’t look like a phone number or email. Check it so we can reply.'] :
       (l1 || l2) && !d.get('proofed') ? ['#ncq-ok', 'Check the spelling in the live preview, then tick \u201cSpelling & preview confirmed\u201d.'] : null;
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
     if (problem) {
@@ -543,7 +543,7 @@
     if (!ref) ref = orderRef(); // kept while they edit and resend, so Randa sees one request, not two
     var where = (d.get('where') || '').trim(), delivery = d.get('delivery') || '';
     var body = [
-      'Hi Randa! I\'d like to start a custom order.',
+      'Hi Randa! I’d like to start a custom order.',
       'Order reference: ' + ref,
       '',
       'Occasion: ' + (d.get('occasion') || 'Not set'),
@@ -560,7 +560,7 @@
       'Studio accent: ' + (accent || 'None'),
       'Previewed on: ' + product,
       'Spelling & preview confirmed: ' + (l1 || l2 ? 'Yes' : 'N/A')
-    ].concat(accent.indexOf('photo') > -1 ? ['Logo / photo: attached to this message, or I\'ll reply with it.'] : []) : []).concat([
+    ].concat(accent.indexOf('photo') > -1 ? ['Logo / photo: attached to this message, or I’ll reply with it.'] : []) : []).concat([
       '',
       'Anything else: ' + ((d.get('notes') || '').trim() || '-'),
       'Budget: ' + (d.get('budget') || 'Not set'),
@@ -585,13 +585,14 @@
     var other = via === 'sms' ? 'email' : 'sms';
 
     form.hidden = true;
+    overlay.querySelector('.ncq-sub').hidden = true;   // "tell us about your piece" no longer applies
     done = document.createElement('div');
     done.className = 'ncq-done';
     done.innerHTML = '<h3 class="ncq-title">Almost there</h3>' +
-      '<p class="ncq-sub">Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your request. Tap send and we\'ll be in touch.</p>' +
-      (accent.indexOf('photo') > -1 ? '<p class="ncq-hint">Don\'t forget your logo or photo: attach it before you tap send, or reply with it in the same ' + (via === 'sms' ? 'text thread' : 'email thread') + '.</p>' : '') +
+      '<p class="ncq-sub">Your ' + (via === 'sms' ? 'messages' : 'email') + ' app should open with your request. Tap send and we’ll be in touch.</p>' +
+      (accent.indexOf('photo') > -1 ? '<p class="ncq-hint">Don’t forget your logo or photo: attach it before you tap send, or reply with it in the same ' + (via === 'sms' ? 'text thread' : 'email thread') + '.</p>' : '') +
       '<p class="ncq-sub ncq-ref">Your reference: <b>' + ref + '</b></p>' +
-      '<p class="ncq-sub">Didn\'t open? ' + web + '<button type="button" class="ncq-link" data-ncq-other>' + (other === 'sms' ? (web ? 'send' : 'Send') + ' it by text instead' : (web ? 'send' : 'Send') + ' it by email instead') + '</button>. You can also call or text <a href="tel:' + CONFIG.sms + '">' + CONFIG.phoneLabel + '</a> or email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.</p>' +
+      '<p class="ncq-sub">Didn’t open? ' + web + '<button type="button" class="ncq-link" data-ncq-other>' + (other === 'sms' ? (web ? 'send' : 'Send') + ' it by text instead' : (web ? 'send' : 'Send') + ' it by email instead') + '</button>. You can also call or text <a href="tel:' + CONFIG.sms + '">' + CONFIG.phoneLabel + '</a> or email <a href="mailto:' + CONFIG.email + '">' + CONFIG.email + '</a>.</p>' +
       '<p class="ncq-sub ncq-next">Planning with family or friends? <button type="button" class="ncq-share" data-ncq-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-edit>Change something</button></div>' +
       '<p class="ncq-sub" style="margin:14px 0 0"><button type="button" class="ncq-link" data-ncq-close>Close</button></p>';
@@ -615,7 +616,7 @@
     });
     // back to the filled-in form, same reference
     done.querySelector('[data-ncq-edit]').addEventListener('click', function () {
-      done.remove(); done = null; sent = false; form.hidden = false; saveDraft(); preview();
+      done.remove(); done = null; sent = false; form.hidden = overlay.querySelector('.ncq-sub').hidden = false; saveDraft(); preview();
       form.querySelector('#ncq-cat').focus();
     });
   }

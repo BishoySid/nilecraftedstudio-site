@@ -6,6 +6,7 @@
  *   nilecraftedstudio.com/#gift-order      Gifts & Keepsakes
  *   nilecraftedstudio.com/#event-order     Events & Celebrations
  *   nilecraftedstudio.com/#business-order  Business & Group Orders
+ *   nilecraftedstudio.com/#gift-box        opens the shop's gift box (used by the New Year lotus)
  * (#quote opens the form as it is, #apparel opens the apparel form.)
  * The address becomes #quote, so closing the form or pressing Back works the same as #quote.
  * Loaded after nile-quote.js; uses its window.NileQuote.open.
@@ -30,6 +31,16 @@
     window.NileQuote.open(pick[0], null, pick[1]);
   }
 
-  window.addEventListener('hashchange', check);
+  // on a phone the gift box is on the Shop side, so switch to it first
+  function giftBox() {
+    var gift = document.getElementById('wnGift'), shop = document.getElementById('glTabR');
+    if (location.hash !== '#gift-box' || !gift) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    if (shop && shop.offsetWidth) shop.click();
+    setTimeout(function () { gift.scrollIntoView({ block: 'center' }); gift.click(); }, 700);
+  }
+
+  window.addEventListener('hashchange', function () { check(); giftBox(); });
   check();
+  if (document.readyState === 'complete') giftBox(); else window.addEventListener('load', giftBox);
 })();

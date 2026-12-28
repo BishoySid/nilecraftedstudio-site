@@ -77,8 +77,7 @@ body[data-layout="c"] .gl-first>.gl-col{padding-bottom:calc(var(--bw)*.653)!impo
 @media (prefers-reduced-motion:reduce){.wn-float,.wn-halo{animation:none}}
 
 /* 5 ─ shop: the logo now says "Nile Crafted Studio Shop" */
-/* keep the shop heading's height (invisible) so both cards start on the same line */
-#shop .gl-head h2{opacity:0;pointer-events:none;user-select:none}
+/* the heading ("Made for every occasion") balances "Wedding gift planning", so both cards start on the same line */
 #shop .gl-head{padding-top:clamp(70px,7vw,110px)}
 #shop .ncs-shop-crest img{height:clamp(96px,9vw,124px)!important}
 @media (max-width:699px){#L .gl-head,#shop .gl-head{padding-top:clamp(64px,18vw,90px)}#shop .gl-head{padding-top:8px}#shop .ncs-shop-crest img{height:88px!important}}
@@ -116,7 +115,7 @@ body[data-layout="c"] .gl-first>.gl-line{-webkit-mask:linear-gradient(to bottom,
 #shop .cats.ncs-fun .ncs-f-b img{animation-delay:-1s}#shop .cats.ncs-fun .ncs-f-p img{animation-delay:-2s}#shop .cats.ncs-fun .ncs-f-g img{animation-delay:-3s}
 #shop .cats.ncs-fun .cat:hover img{animation:none;transform:scale(1.1) rotate(-6deg)!important}
 @keyframes wn-float-ic{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (max-width:699px){#shop .cats.ncs-fun .cat::after{left:50%!important;right:auto!important;transform:translateX(-50%);inset:auto auto 6px 50%!important;width:22px;height:22px;font-size:12px!important}}
+@media (max-width:699px){#shop .cats.ncs-fun .cat::after{inset:auto 7px 7px auto!important;width:22px;height:22px;font-size:12px!important}#shop .cats.ncs-fun .cat{padding-bottom:30px!important}}
 @media (prefers-reduced-motion:reduce){#shop .cats.ncs-fun .cat img{animation:none}}
 
 /* 6. Shop gift box: the shop's counterpart to the storybook (opens a lookbook) */
@@ -142,6 +141,8 @@ circle.wg-ink{fill:#fff}
 .wg-cap{position:absolute;left:50%;bottom:calc(100% + 2px);transform:translateX(-50%);white-space:nowrap;text-align:center;font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7f6323;opacity:0;transition:opacity .35s}
 .wg-cap em{display:block;font:italic 500 19px/1.1 var(--serif);letter-spacing:.01em;text-transform:none;color:#3b2a22;margin-bottom:4px}
 .wn-gift:hover .wg-cap,.wn-gift:focus-visible .wg-cap{opacity:1}
+/* always say what the gift box does (tablets have no hover) */
+.wg-cap{opacity:1}
 @media (max-width:699px){
  .wn-gift{display:none;left:50%;width:min(50vw,190px);bottom:14px}
  .wg-cap{opacity:1}

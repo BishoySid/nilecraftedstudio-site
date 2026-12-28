@@ -1,0 +1,40 @@
+/* The New Year lotus on countdown.html: seven petals, one a day from January 1 to 7 (nile-newyear.js) */
+.clock-say{margin:0 auto 10px;color:var(--gold);font-size:15px}
+.unit[hidden],.clock-say[hidden],.ny[hidden]{display:none}
+.ny{margin:0 calc(50% - 50vw);padding:34px max(4vw,16px) 38px;background:radial-gradient(90% 70% at 50% 34%,#2a4c98 0%,#163a85 45%,#102a63 100%)}
+.ny h2{font-size:clamp(28px,4.4vw,38px)}
+.ny-lead{color:#dbe3f3;margin:8px auto 0;max-width:44ch}
+.ny-flower{display:block;width:min(92vw,440px);height:auto;margin:6px auto 0;overflow:visible}
+.ny-petal{transform-origin:220px 232px;transition:transform 1.1s cubic-bezier(.3,1.3,.5,1),opacity .6s}
+.ny-petal path{stroke:#e9c46a;stroke-width:1.6}
+.ny-petal.locked{opacity:.5}
+.ny-petal.ready,.ny-petal.open{cursor:pointer}
+.ny-petal.ready path{animation:ny-glow 1.9s ease-in-out infinite}
+.ny-petal.sel path{stroke-width:3}
+@keyframes ny-glow{50%{filter:drop-shadow(0 0 9px #ffd98a);stroke-width:3}}
+.ny-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:520px;margin:10px auto 0}
+.ny-day{min-height:52px;padding:4px 0;border-radius:12px;border:1px solid #e9c46a66;background:#0b1a3d66;color:#c9d2e6;font:500 13px/1.2 Jost,sans-serif;cursor:pointer}
+.ny-day b{display:block;font:600 21px/1 "Cormorant Garamond",serif;font-variant-numeric:lining-nums;color:inherit}
+.ny-day.open{border-color:#e9c46a;color:#fbf6ea}
+.ny-day.ready{background:var(--gold);border-color:var(--gold);color:#3a2410}
+.ny-day[aria-pressed=true]{box-shadow:0 0 0 2px #fbf4e6}
+.ny-day:focus-visible,.ny input:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.ny-card{max-width:560px;margin:20px auto 0;min-height:150px}
+.ny-card small{color:var(--gold)}
+.ny-card h3{font-size:clamp(25px,3.8vw,32px);margin:4px 0 8px}
+.ny-card p{color:#dbe3f3;margin:0 auto;max-width:46ch}
+.ny-wish{display:flex;gap:10px;justify-content:center;align-items:end;flex-wrap:wrap;margin-top:14px}
+.ny-wish label{flex:1 1 210px;max-width:280px;text-align:left;font-size:14px;color:#dbe3f3}
+.ny-wish input{display:block;width:100%;min-height:46px;margin-top:4px;padding:0 14px;border-radius:12px;border:1px solid #e9c46a;background:#fbf4e6;color:#3a2410;font:400 16px Jost,sans-serif}
+.ny-wish .btn{margin:0;border:0}
+.ny-river{position:relative;height:96px;margin:16px auto 0;overflow:hidden;border-radius:14px;background:linear-gradient(#0e2454,#1b478f);max-width:520px}
+.ny-river::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-radial-gradient(60px 14px at 50% 26px,#e9c46a55 0 1px,transparent 2px 12px)}
+.ny-boat{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);text-align:center;font:600 22px/1.1 "Cormorant Garamond",serif;color:#ffe9b8;white-space:nowrap;text-shadow:0 0 14px #ffd98a88}
+.ny-boat svg{display:block;width:54px;margin:2px auto 0}
+.ny-boat.go{animation:ny-float 9s cubic-bezier(.2,.6,.4,1) both}
+@keyframes ny-float{from{left:-30%}}
+.ny-note{font-size:13px!important;margin-top:8px!important}
+.tool-days{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;flex-basis:100%}
+@media(max-width:600px){.ny-days{gap:5px}.ny-day{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ny-boat.go{animation:none}}
+.sub,.ny p,.reveal p{text-wrap:balance}
