@@ -71,11 +71,14 @@
     '.ncq-share:focus-visible{outline:2px solid var(--gl-label,#7f6323);outline-offset:2px}',
     '.ncq-x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center}',
     '.ncq-dialog :focus-visible{outline:2px solid var(--gold);outline-offset:2px}',
-    '.ncq-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}',
+    '.ncq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}',
+    '.ncq-f{min-width:0;display:flex;flex-direction:column;justify-content:flex-end}',
     '.ncq-full{grid-column:1/-1}',
     '.ncq-f label{display:block;font-size:14px;font-weight:500;margin:0 0 6px}',
     '.ncq-f label small{font-weight:400;color:var(--muted)}',
     '.ncq-dialog input,.ncq-dialog select,.ncq-dialog textarea{width:100%;box-sizing:border-box;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}',
+    // one height for every one-line box, so side-by-side fields line up on every device
+    '.ncq-f>input,.ncq-f>select{height:48px;min-width:0;max-width:100%;margin:0}',
     '.ncq-dialog textarea{min-height:110px;resize:vertical}',
     '.ncq-chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}',
     '.ncq-chips legend{font-size:14px;font-weight:500;margin:0 0 8px;padding:0}',
@@ -148,7 +151,7 @@
     '.ncq-ok small{display:block;color:var(--muted);font-size:13px}',
     '.ncq-ok:has(input[aria-invalid=true]){border-color:#a12d2d}',
     '.ncq-ok:has(input:checked){border-color:#9d7f39;background:#fbf4e6}',
-    '@media(max-width:380px){.ncq-grid{grid-template-columns:1fr}}',
+    '@media(max-width:380px){.ncq-grid{grid-template-columns:minmax(0,1fr)}}',
     '@media(prefers-reduced-motion:reduce){.ncq-overlay,.ncq-dialog{transition:none}}'
   ].join('\n');
 

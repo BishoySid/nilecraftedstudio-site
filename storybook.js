@@ -28,6 +28,7 @@
     if(!open) shift='-25%';
     else if(narrow) shift = focusL ? '25%' : '-25%';
     book.style.setProperty('--shift',shift);
+    book.style.setProperty('--sc',!open && narrow ? .9 : 1); // the tilted, closed book keeps its corners on a phone screen
     peeked=-1;
     var changed=[];
     leaves.forEach(function(l,i){ if(l.classList.contains('flipped')!==(i<s)) changed.push(i); });
