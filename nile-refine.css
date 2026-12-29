@@ -269,3 +269,5 @@ body #shop .cats.ncs-fun .cat::after{transform:none}
   #L.gl-col::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;left:min(0px,calc((var(--gl-max) - 100vw)/2));pointer-events:none;
     background:radial-gradient(110% 55% at 50% 0%,#9b7662 0%,#8a6652 40%,#78574a 75%,#6e5043 100%)}
 }
+/* 6. Phones: links to Shop and Weddings stop below the fixed header and tabs, so the card's logo shows whole */
+@media (max-width:699px){.gl-first #shop,.gl-first #weddings{scroll-margin-top:168px}}
