@@ -228,3 +228,38 @@ html::after{content:"";position:fixed;inset:0;z-index:58;pointer-events:none;mix
 .foot-pay sup,#payment sup,.ncq-fine sup,.nca-hint sup{font-size:.6em;line-height:0}
 #payment{scroll-margin-top:96px}
 @media (max-width:699px){#payment{scroll-margin-top:120px}}
+
+/* Dec 29 2026: alignment pass, every screen size and system.
+   1. iPhone and iPad draw a date box by their own rules: wider than its column (so it ran into the box beside it),
+      taller, and centred. Hand its drawing back to the page, and give it a calendar mark since an empty one looks blank. */
+input[type=date]{min-width:0;max-width:100%;box-sizing:border-box}
+@supports (-webkit-touch-callout:none){
+  input[type=date]{-webkit-appearance:none;appearance:none;display:inline-flex;align-items:center;vertical-align:top;text-align:left;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237f6323' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='4' y='5.5' width='16' height='14.5' rx='2.5'/%3E%3Cpath d='M4 10h16M8.5 3.5v4M15.5 3.5v4'/%3E%3C/svg%3E")!important;
+    background-repeat:no-repeat!important;background-position:right 11px center!important;background-size:20px 20px!important;padding-right:36px!important}
+  input[type=date]::-webkit-date-and-time-value{flex:1 1 auto;text-align:left;margin:0}
+  .tl-plan input[type=date]{min-width:170px}
+}
+/* 2. Quick start and apparel boxes: one height for lists, dates and text */
+.quick select,.quick input,.nca-row .nca-f input{height:48px}
+.nca-row .nca-f{align-content:start}
+/* 3. Shop tiles: the arrow sits in the same corner at every width, clear of the words */
+body #shop .cats.ncs-fun .cat::after{transform:none}
+@media (min-width:700px) and (max-width:1279px){
+  body #shop .cats.ncs-fun .cat{padding:10px 8px 26px!important;gap:4px}
+  body #shop .cats.ncs-fun .cat img{height:44px}
+  body #shop .cats.ncs-fun .cat h3{line-height:1.12}
+  body #shop .cats.ncs-fun .cat::after{inset:auto 7px 7px auto!important;width:22px;height:22px;font-size:12px!important}
+}
+@media (min-width:700px) and (max-width:1279px) and (max-height:500px){body #shop .cats.ncs-fun .cat img{height:32px}}
+/* 4. Wedding card: if it ever runs short of height, it trims the foot, never the logo; larger type on big screens gets its room */
+.gl-first .wc-s1{justify-content:safe center}
+@media (min-width:1700px){.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 276px)*1.733))}}
+/* 5. Screens wider than the layout: the dusk column runs to the edge of the screen instead of stopping short */
+#L .wn-lights{overflow:visible}
+@media (min-width:1441px){
+  body .gl-first{overflow-x:visible}
+  body #L.gl-col{background:none!important}
+  #L.gl-col::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;left:min(0px,calc((var(--gl-max) - 100vw)/2));pointer-events:none;
+    background:radial-gradient(110% 55% at 50% 0%,#9b7662 0%,#8a6652 40%,#78574a 75%,#6e5043 100%)}
+}
