@@ -251,15 +251,21 @@ body #shop .cats.ncs-fun .cat::after{transform:none}
   body #shop .cats.ncs-fun .cat h3{line-height:1.12}
   body #shop .cats.ncs-fun .cat::after{inset:auto 7px 7px auto!important;width:22px;height:22px;font-size:12px!important}
 }
+@media (min-width:700px) and (max-width:1279px) and (min-height:800px){body #shop .cats.ncs-fun .cat img{height:56px}}
 @media (min-width:700px) and (max-width:1279px) and (max-height:500px){body #shop .cats.ncs-fun .cat img{height:32px}}
 /* 4. Wedding card: if it ever runs short of height, it trims the foot, never the logo; larger type on big screens gets its room */
 .gl-first .wc-s1{justify-content:safe center}
 @media (min-width:1700px){.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 276px)*1.733))}}
+/* larger phones: the link under the button needs its line too */
+@media (max-width:699px) and (min-height:761px){.gl-first .wc-s1 .wc-cbtn{width:min(100%,calc((var(--gl-stage) - 222px)*1.733))}}
+/* the two cards stand level: on short windows the wedding card used to end above the shop card */
+@media (min-width:700px) and (max-width:1699px){:root{--gl-row:clamp(136px,calc((100dvh - 352px)/3),150px)}}
 /* 5. Screens wider than the layout: the dusk column runs to the edge of the screen instead of stopping short */
 #L .wn-lights{overflow:visible}
 @media (min-width:1441px){
   body .gl-first{overflow-x:visible}
   body #L.gl-col{background:none!important}
+  .gl-second.gl-split>.gl-col,.gl-close.gl-split>.gl-col,.gl-second>.gl-col{background-image:none}
   #L.gl-col::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;right:0;left:min(0px,calc((var(--gl-max) - 100vw)/2));pointer-events:none;
     background:radial-gradient(110% 55% at 50% 0%,#9b7662 0%,#8a6652 40%,#78574a 75%,#6e5043 100%)}
 }
