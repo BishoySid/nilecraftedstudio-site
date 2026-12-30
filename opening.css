@@ -19,7 +19,7 @@ h1{font:italic 500 clamp(32px,4.2vw,58px)/1.06 "Cormorant Garamond",Georgia,seri
 .nums b{display:block;min-width:1.05em;font:500 clamp(32px,3.6vw,52px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:inherit;color:var(--gold)}
 .nums small{font-size:13px;color:var(--soft)}
 .sub{font-size:18px;color:var(--cream);text-wrap:balance}
-.reach{font-size:15px;line-height:1.9;max-width:400px;color:var(--soft);text-wrap:balance}
+.reach{font-size:15px;line-height:1.75;color:var(--soft);text-wrap:balance}
 a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
 .enter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
@@ -41,4 +41,10 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
  .enter{justify-content:flex-start}
 }
 @media (min-aspect-ratio:11/10) and (max-width:900px){.nums span{padding:0 9px}.nums b{font-size:28px}h1{font-size:30px}.reach,.sub{font-size:14px}}
+/* phones held upright: the watch gives way so the words fit the first screen */
+@media (max-width:699px) and (max-aspect-ratio:11/10){
+ main{gap:14px}.words{gap:8px}
+ .watch{--d:max(236px,min(90vw,(100svh - 306px)/1.2))}
+}
+@media (max-width:699px) and (max-height:760px) and (max-aspect-ratio:11/10){.words .name{display:none}.watch{--d:max(236px,min(90vw,(100svh - 276px)/1.2))}}
 @media (prefers-reduced-motion:reduce){.works svg,.bloom.on{animation:none}}
