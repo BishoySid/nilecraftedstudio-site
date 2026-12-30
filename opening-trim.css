@@ -1,0 +1,24 @@
+/* the trim under the timepiece (opening-trim.js): a picture only, nothing here can be pressed.
+   --d: the watch's width, --y: its top, --x: its middle, all measured by the script */
+.trim{position:absolute;inset:0;overflow:clip;pointer-events:none;opacity:0;visibility:hidden;transition:opacity 1.6s,visibility 0s 1.6s;--line:calc(var(--y) + var(--d)*1.105)}
+.trim.on{opacity:1;visibility:visible;transition:opacity 1.6s}
+.trim i{position:absolute;background:center/100% 100% no-repeat}
+.across{position:absolute;left:var(--x);top:var(--line)}
+.across i{filter:drop-shadow(0 calc(var(--d)*.012) calc(var(--d)*.014) #000a)}
+.across .long{left:calc(var(--d)*-1.607);top:calc(var(--d)*-.116);width:calc(var(--d)*4.8214);height:calc(var(--d)*.1786);background-image:url(/trim-line.webp?v=20261230)}
+.across .knot{left:calc(var(--d)*-.125);top:calc(var(--d)*-.083);width:calc(var(--d)*.25);height:calc(var(--d)*.1465);background-image:url(/trim-knot.webp?v=20261230)}
+.across .tl,.across .tr{top:calc(var(--d)*-.012);width:calc(var(--d)*.082);height:calc(var(--d)*.1265)}
+.across .tl{left:calc(var(--d)*-.077);background-image:url(/trim-l.webp?v=20261230)}.across .tr{left:calc(var(--d)*-.005);background-image:url(/trim-r.webp?v=20261230)}
+.across .knot,.across .tl,.across .tr{filter:brightness(1.17) saturate(1.08) drop-shadow(0 calc(var(--d)*.01) calc(var(--d)*.012) #000a)}
+.side{--w:min(calc(var(--d)*.66),27vw);position:absolute;right:max(6px,2.2vw);top:calc(var(--line) - var(--w)*.40);width:var(--w);height:calc(var(--w)*.6667)}
+.side::before{content:"";position:absolute;left:12%;right:4%;bottom:0;height:34%;border-radius:50%;background:radial-gradient(closest-side,#000b,#0000);filter:blur(calc(var(--w)*.02))}
+.side i{inset:0;background-image:url(/trim-side.webp?v=20261230)}
+.side .light{background:linear-gradient(105deg,#fff0 44%,#fff 50%,#fff0 56%) 130% 0/300% 100% no-repeat;-webkit-mask:url(/trim-light.webp?v=20261230) center/100% 100%;mask:url(/trim-light.webp?v=20261230) center/100% 100%;animation:light 8s ease-in-out infinite}
+@keyframes light{0%,55%{background-position:130% 0}85%,to{background-position:-30% 0}}
+@media (max-width:699px) and (max-aspect-ratio:11/10){.side{--w:min(calc(var(--d)*.46),34vw);right:2px;top:calc(var(--line) - var(--w)*.42)}}
+@media (prefers-reduced-motion:reduce){.side .light{display:none}}
+.trimmed .watch{margin-bottom:calc(var(--d)*.215)}.trimmed .watch,.trimmed .words{z-index:1}
+@media (max-height:480px) and (min-aspect-ratio:11/10){.trimmed .words{align-self:start;gap:6px;margin-top:8px}.trimmed .reach{line-height:1.5}}
+@media (min-aspect-ratio:11/10) and (min-width:700px){.trimmed .watch{--d:min(calc((100svh - 54px)/1.4),46vw,900px)}.trimmed .charms{--c:min(13vh,9.5vw,124px);--l:min(6vh,7vw)}.trimmed .shop{--l:min(9vh,10vw)}}
+@media (min-width:700px) and (max-aspect-ratio:11/10){.trimmed .watch{--d:min(78vw,calc((100svh - 356px)/1.42))}}
+@media (max-width:699px) and (max-aspect-ratio:11/10){.trimmed .watch{--d:max(200px,min(80vw,(100svh - 286px)/1.44))}}
