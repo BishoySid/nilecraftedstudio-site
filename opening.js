@@ -30,15 +30,14 @@
   function words(x, y, s, size, font, c, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + c + '" text-anchor="middle" dominant-baseline="central" font-family="' + font + '" ' + (extra || '') + '>' + s + '</text>'; }
   var SERIF = 'Cormorant Garamond,Georgia,serif', CAPS = 'Cinzel,Georgia,serif';
   var DEFS = '<defs>' +
-    '<linearGradient id="g1" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fff3c8"/><stop offset=".22" stop-color="#d9ae58"/><stop offset=".45" stop-color="#8f6524"/><stop offset=".62" stop-color="#e9c978"/><stop offset=".8" stop-color="#a67a30"/><stop offset="1" stop-color="#5f4114"/></linearGradient>' +
-    '<linearGradient id="g2" x1=".85" y1="1" x2=".15" y2="0"><stop offset="0" stop-color="#fff0be"/><stop offset=".3" stop-color="#c4933f"/><stop offset=".6" stop-color="#7b561c"/><stop offset="1" stop-color="#e6c272"/></linearGradient>' +
-    '<linearGradient id="g3" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#6c4b18"/><stop offset=".25" stop-color="#f7e0a0"/><stop offset=".5" stop-color="#c39240"/><stop offset=".78" stop-color="#f0d186"/><stop offset="1" stop-color="#5b3f13"/></linearGradient>' +
-    '<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc97"/><stop offset=".5" stop-color="#bb8a3a"/><stop offset="1" stop-color="#7d5820"/></linearGradient>' +
+    '<linearGradient id="g1" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".14" stop-color="#ffdf8e"/><stop offset=".34" stop-color="#d9982f"/><stop offset=".5" stop-color="#8a5210"/><stop offset=".62" stop-color="#f3c25c"/><stop offset=".7" stop-color="#fff0bd"/><stop offset=".84" stop-color="#c07f20"/><stop offset="1" stop-color="#5e3407"/></linearGradient>' +
+    '<linearGradient id="g3" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5e3407"/><stop offset=".16" stop-color="#d9982f"/><stop offset=".28" stop-color="#fff6d0"/><stop offset=".42" stop-color="#e5ab42"/><stop offset=".6" stop-color="#96590f"/><stop offset=".8" stop-color="#ffd97f"/><stop offset="1" stop-color="#5e3407"/></linearGradient>' +
+    '<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".45" stop-color="#d9982f"/><stop offset="1" stop-color="#7d4a0c"/></linearGradient>' +
     '<radialGradient id="face" cx=".42" cy=".34" r=".78"><stop offset="0" stop-color="#2c4f97"/><stop offset=".5" stop-color="#162e66"/><stop offset="1" stop-color="#081330"/></radialGradient>' +
     '<radialGradient id="small" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#1f3b78"/><stop offset="1" stop-color="#091534"/></radialGradient>' +
     '<radialGradient id="pit" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a2a14"/><stop offset="1" stop-color="#120b06"/></radialGradient>' +
     '<linearGradient id="glass" x1=".1" y1="0" x2=".6" y2=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-    '<path id="arcT" d="M184 500A316 316 0 0 1 816 500"/><path id="arcB" d="M164 500A336 336 0 0 0 836 500"/><clipPath id="hole"><circle cx="500" cy="303" r="96"/></clipPath></defs>';
+    '<path id="arcB" d="M164 500A336 336 0 0 0 836 500"/><clipPath id="hole"><circle cx="500" cy="500" r="88"/></clipPath></defs>';
 
   function ring(r, w, c) { return '<circle cx="500" cy="500" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }
   function knob(a, w, h, top) { // a pusher, or the crown
@@ -46,37 +45,38 @@
     for (var i = 1; i < 9; i++) lines += '<path d="M' + f(500 - w / 2 + i * w / 9) + ' ' + (y + 3) + 'v' + (h * .62) + '" stroke="#4d3510" stroke-width="2.4" opacity=".7"/>';
     return '<g transform="rotate(' + a + ' 500 500)"><rect x="' + (500 - w * .27) + '" y="' + (y + h * .5) + '" width="' + w * .54 + '" height="' + h * .7 + '" fill="url(#g3)"/><rect x="' + (500 - w / 2) + '" y="' + y + '" width="' + w + '" height="' + h * .7 + '" rx="' + (top ? 12 : 8) + '" fill="url(#g3)" stroke="#4d3510" stroke-width="2"/>' + lines + '</g>';
   }
-  function dial() {
-    var s = DEFS, i, a;
-    // bow, crown, pushers and case
+  function metal(x, y, r, turn) { return '<div class="metal" style="left:' + (x - r) / 10 + '%;top:' + (y - r) / 10 + '%;width:' + r / 5 + '%;height:' + r / 5 + '%;--a:' + turn + 'deg"></div>'; }
+  function crown() {
+    var s = DEFS;
     s += '<circle cx="500" cy="-84" r="76" fill="none" stroke="#4d3510" stroke-width="27"/><circle cx="500" cy="-84" r="76" fill="none" stroke="url(#g1)" stroke-width="22"/>';
     s += knob(-27, 66, 40) + knob(27, 66, 40) + knob(0, 104, 66, true);
-    s += '<circle cx="500" cy="500" r="492" fill="url(#g1)"/>' + ticks(500, 500, 491, 240, 15, 2.2, '#4d3510');
-    s += ring(470, 16, 'url(#g2)') + ring(461, 2, '#4d3510') + ring(454, 12, 'url(#g1)') + ring(447, 3, '#2a1c07');
+    return s;
+  }
+  function dial() {
+    var s = '', i, a;
+    s += ticks(500, 500, 491, 240, 15, 2.2, '#4a2906') + ring(491, 2, '#4a2906') + ring(475, 1.5, '#fff3c4') + ring(461, 3, '#4a2906') + ring(447, 4, '#1f1203');
     // dial, engine-turned rosette
     s += '<circle cx="500" cy="500" r="446" fill="url(#face)"/><g fill="none" stroke="#a9c0f2" stroke-opacity=".13" stroke-width="1.1">';
     for (i = 0; i < 72; i++) { a = i / 72 * TAU; s += '<circle cx="' + f(500 + 150 * Math.cos(a)) + '" cy="' + f(500 + 150 * Math.sin(a)) + '" r="150"/>'; }
     s += '</g>';
     // seconds scale, printed in reverse; a gold lotus stands for zero
     s += '<circle cx="500" cy="500" r="394" fill="none" stroke="#071029" stroke-opacity=".5" stroke-width="96"/>' + ring(346, 1.6, '#e3bf6e') + ring(441, 1.6, '#e3bf6e');
-    s += ticks(500, 500, 440, 300, 9, 1.1, '#cbb27a', 5) + ticks(500, 500, 440, 60, 18, 2, '#f0d99a', 5) + ticks(500, 500, 440, 12, 24, 6, '#f0d186');
-    for (i = 1; i < 12; i++) { a = pol(500, 502, 381, i / 12 * TAU).split(' '); s += words(a[0], a[1], 60 - i * 5, 50, SERIF, '#f3dca0', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
+    s += ticks(500, 500, 440, 300, 9, 1.1, '#cbb27a', 5) + ticks(500, 500, 440, 60, 18, 2, '#f0d99a', 5) + ticks(500, 500, 440, 12, 24, 6, '#ffd97f');
+    for (i = 1; i < 12; i++) { a = pol(500, 502, 381, i / 12 * TAU).split(' '); s += words(a[0], a[1], 60 - i * 5, 50, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
     s += '<g transform="translate(500 458)scale(1.05)" fill="url(#g1)" stroke="#5b3f13" stroke-width="1"><path d="M0-300C-15-318-13-338 0-352 13-338 15-318 0-300Z"/><path d="M0-300C-24-306-34-322-32-340-16-334-4-320 0-300ZM0-300C24-306 34-322 32-340 16-334 4-320 0-300Z"/><path d="M0-298C-28-296-46-306-52-320-32-324-12-314 0-298ZM0-298C28-296 46-306 52-320 32-324 12-314 0-298Z"/></g>';
     // signatures
-    s += '<text font-family="' + CAPS + '" font-size="25" letter-spacing="7" fill="#ecd394" text-anchor="middle"><textPath href="#arcT" startOffset="50%">NILE CRAFTED STUDIO</textPath></text>';
+    s += '<image href="/logo-main.webp?v=20261213r" x="306" y="222" width="388" height="110.7"/>';
     s += '<text font-family="' + CAPS + '" font-size="19" letter-spacing="7" fill="#c9b27c" text-anchor="middle"><textPath href="#arcB" startOffset="50%">NEW YORK TIME</textPath></text>';
-    // the open heart
-    s += '<circle cx="500" cy="303" r="98" fill="url(#pit)"/>';
     return s;
   }
   function sub(x, y, n, step, name, fine) { // a small dial: n divisions, a numeral every step
-    var s = '<circle cx="' + x + '" cy="' + y + '" r="113" fill="url(#small)"/><g fill="none" stroke="#a9c0f2" stroke-opacity=".1">', i, p;
+    var s = '<g transform="translate(' + f(x * .08) + ' ' + f(y * .08) + ')scale(.92)"><circle cx="' + x + '" cy="' + y + '" r="108" fill="url(#small)"/><g fill="none" stroke="#a9c0f2" stroke-opacity=".1">', i, p;
     for (i = 12; i < 108; i += 6) s += '<circle cx="' + x + '" cy="' + y + '" r="' + i + '"/>';
-    s += '</g><circle cx="' + x + '" cy="' + y + '" r="112" fill="none" stroke="url(#g1)" stroke-width="7"/><circle cx="' + x + '" cy="' + y + '" r="107" fill="none" stroke="#050c20" stroke-width="2"/>';
-    s += ticks(x, y, 104, fine, 8, 1.3, '#d9c084') + ticks(x, y, 104, n / step, 14, 3, '#f0d186');
-    for (i = 1; i < n / step; i++) { p = pol(x, y + 1, 74, i * step / n * TAU).split(' '); s += words(p[0], p[1], n - i * step, 31, SERIF, '#f3dca0', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
-    s += '<path d="M' + x + ' ' + (y - 90) + 'l7 11-7 11-7-11z" fill="#f0d186"/>';
-    return s + words(x, y + 36, name, 17, CAPS, '#dcc68e', 'letter-spacing="2"');
+    s += '</g><circle cx="' + x + '" cy="' + y + '" r="107" fill="none" stroke="#050c20" stroke-width="2"/>';
+    s += ticks(x, y, 104, fine, 8, 1.3, '#d9c084') + ticks(x, y, 104, n / step, 14, 3, '#ffd97f');
+    for (i = 1; i < n / step; i++) { p = pol(x, y + 1, 74, i * step / n * TAU).split(' '); s += words(p[0], p[1], n - i * step, 31, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
+    s += '<path d="M' + x + ' ' + (y - 90) + 'l7 11-7 11-7-11z" fill="#ffd97f"/>';
+    return s + words(x, y + 36, name, 17, CAPS, '#e8cd8a', 'letter-spacing="2"') + '</g>';
   }
   function hand(x, y, len, w) { // a faceted hand with a counterweight
     return '<g><path d="M' + x + ' ' + (y - len) + 'L' + (x - w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#fff0c4"/><path d="M' + x + ' ' + (y - len) + 'L' + (x + w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#b98836"/><circle cx="' + x + '" cy="' + y + '" r="' + w * 1.35 + '" fill="url(#g1)" stroke="#4d3510" stroke-width="1.4"/></g>';
@@ -84,18 +84,18 @@
   var shade = function (body, dx, dy) { return '<g transform="translate(' + dx + ' ' + dy + ')" opacity=".42">' + body.replace(/fill="[^"]*"/g, 'fill="#02060f"').replace(/stroke="[^"]*"/g, 'stroke="none"') + '</g>'; };
 
   var W = $('watch'), wheels = [
-    ['g', 430, 262, 62, 34, 6, -1], ['g', 566, 255, 48, 26, 5, 1.31], ['g', 575, 352, 40, 20, 5, -1.7]
+    ['g', 436, 452, 58, 32, 6, -1], ['g', 562, 446, 46, 26, 5, 1.31], ['g', 566, 548, 40, 20, 5, -1.7]
   ];
-  var bal = '<circle cx="488" cy="318" r="54" fill="none" stroke="#5d431a" stroke-width="13"/><circle cx="488" cy="318" r="54" fill="none" stroke="url(#br)" stroke-width="10"/><path d="M434 318h108M488 264v108" stroke="url(#br)" stroke-width="7"/><path d="M434 318h108" stroke="#f6dc97" stroke-width="3"/>' +
-    [0, 60, 120, 180, 240, 300].map(function (d) { return '<circle cx="488" cy="257" r="4.5" fill="#f6dc97" stroke="#5d431a" transform="rotate(' + (d + 30) + ' 488 318)"/>'; }).join('');
-  var spring = (function () { var d = 'M488 318'; for (var a = 0; a < TAU * 5; a += .3) d += 'L' + pol(488, 318, 5 + a * .95, a); return '<path d="' + d + '" fill="none" stroke="#7fa0e6" stroke-width="1.5"/>'; })();
+  var bal = '<circle cx="500" cy="500" r="54" fill="none" stroke="#5d431a" stroke-width="13"/><circle cx="500" cy="500" r="54" fill="none" stroke="url(#br)" stroke-width="10"/><path d="M446 500h108M500 446v108" stroke="url(#br)" stroke-width="7"/><path d="M446 500h108" stroke="#f6dc97" stroke-width="3"/>' +
+    [0, 60, 120, 180, 240, 300].map(function (d) { return '<circle cx="500" cy="439" r="4.5" fill="#f6dc97" stroke="#5d431a" transform="rotate(' + (d + 30) + ' 500 500)"/>'; }).join('');
+  var spring = (function () { var d = 'M500 500'; for (var a = 0; a < TAU * 5; a += .3) d += 'L' + pol(500, 500, 5 + a * .95, a); return '<path d="' + d + '" fill="none" stroke="#7fa0e6" stroke-width="1.5"/>'; })();
   var needle = '<path d="M496 500L498.4 74h3.2L504 500Z" fill="#f6dfa3"/><path d="M500 74h1.6L504 500H500Z" fill="#a97b2e"/><path d="M498.4 74h3.2l.6 76h-4.4z" fill="#d9849a"/><path d="M497 500h6l2 84h-10z" fill="url(#g1)"/><path d="M500 640C480 622 480 600 500 580 520 600 520 622 500 640Z" fill="url(#g1)" stroke="#5b3f13"/>';
 
-  W.innerHTML = svg(dial()) +
-    svg('<g clip-path="url(#hole)">' + wheels.map(function (w, i) { return '<g data-w="' + i + '">' + gear(w[1], w[2], w[3], w[4], { f: 'url(#br)', s: w[5], h: 7 }) + '</g>'; }).join('') + spring + '<g id="bal">' + bal + '</g><path d="M392 372Q440 330 488 318T606 356" fill="none" stroke="#6b4c1c" stroke-width="19" stroke-linecap="round"/><path d="M392 371Q440 329 488 317T606 355" fill="none" stroke="url(#br)" stroke-width="15" stroke-linecap="round"/><circle cx="488" cy="318" r="9" fill="#b4546a" stroke="#f3dc9e" stroke-width="3"/></g><circle cx="500" cy="303" r="98" fill="none" stroke="url(#g1)" stroke-width="7"/><circle cx="500" cy="303" r="93" fill="none" stroke="#0009" stroke-width="4"/>') +
-    svg(sub(305, 500, 7, 1, 'DAYS', 28) + sub(695, 500, 24, 6, 'HOURS', 24) + sub(500, 695, 60, 15, 'MINUTES', 60)) +
-    [[305, 500], [695, 500], [500, 695]].map(function (p, i) {
-      var h = hand(p[0], p[1], 84, 8);
+  W.innerHTML = svg(crown()) + metal(500, 500, 492, 0) + metal(500, 500, 461, 180) + svg(dial()) +
+    metal(500, 500, 97, 40) + svg('<circle cx="500" cy="500" r="89" fill="url(#pit)"/><g clip-path="url(#hole)">' + wheels.map(function (w, i) { return '<g data-w="' + i + '">' + gear(w[1], w[2], w[3], w[4], { f: 'url(#br)', s: w[5], h: 7 }) + '</g>'; }).join('') + spring + '<g id="bal">' + bal + '</g><path d="M400 566Q450 520 500 500T606 470" fill="none" stroke="#6b4c1c" stroke-width="19" stroke-linecap="round"/><path d="M400 565Q450 519 500 499T606 469" fill="none" stroke="url(#br)" stroke-width="15" stroke-linecap="round"/><circle cx="500" cy="500" r="9" fill="#b4546a" stroke="#f3dc9e" stroke-width="3"/></g><circle cx="500" cy="500" r="87" fill="none" stroke="#000a" stroke-width="4"/>') +
+    metal(292, 500, 106, 20) + metal(708, 500, 106, 70) + metal(500, 708, 106, 120) + svg(sub(292, 500, 7, 1, 'DAYS', 28) + sub(708, 500, 24, 6, 'HOURS', 24) + sub(500, 708, 60, 15, 'MINUTES', 60)) +
+    [[292, 500], [708, 500], [500, 708]].map(function (p, i) {
+      var h = hand(p[0], p[1], 78, 8);
       return '<div class="hand" data-s="' + i + '" style="transform-origin:' + p[0] / 10 + '% ' + p[1] / 10 + '%">' + svg(shade(h, 3, 4)) + '</div><div class="hand" data-h="' + i + '" style="transform-origin:' + p[0] / 10 + '% ' + p[1] / 10 + '%">' + svg(h) + '</div>';
     }).join('') +
     '<div style="transform:translate(.7%,1.1%);opacity:.4"><div class="hand" data-s="3" style="width:100%;height:100%">' + svg(needle.replace(/fill="[^"]*"/g, 'fill="#02060f"').replace(/stroke="[^"]*"/g, '')) + '</div></div>' +
@@ -127,7 +127,7 @@
   function frame(t) {
     hands(Date.now());
     if (!calm.matches) {
-      balance.setAttribute('transform', 'rotate(' + f(Math.sin(t / 1e3 * TAU / 1.1) * 140) + ' 488 318)');
+      balance.setAttribute('transform', 'rotate(' + f(Math.sin(t / 1e3 * TAU / 1.1) * 140) + ' 500 500)');
       var beat = Math.floor(t / 550) + Math.min(1, t % 550 / 90);
       teeth.forEach(function (g, i) { var w = wheels[i]; g.setAttribute('transform', 'rotate(' + f(beat * 6 * w[6] % 360) + ' ' + w[1] + ' ' + w[2] + ')'); });
       requestAnimationFrame(frame);
