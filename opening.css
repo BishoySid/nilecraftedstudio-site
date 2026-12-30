@@ -3,7 +3,7 @@
 *{box-sizing:border-box;min-width:0;margin:0}
 html{background:#070f26}
 body{min-height:100vh;min-height:100svh;overflow-x:clip;background:radial-gradient(90% 80% at 50% 34%,#1a3164 0,#0f1f47 45%,#070f26 100%) fixed;color:var(--cream);font:17px/1.5 Jost,system-ui,sans-serif}
-main{position:relative;overflow-x:clip;z-index:1;min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-content:center;gap:clamp(16px,3vh,34px);padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+main{position:relative;overflow:clip;z-index:1;min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-content:center;gap:clamp(16px,3vh,34px);padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .watch{pointer-events:none;--d:min(90vw,58svh,620px);position:relative;width:var(--d);height:var(--d);margin-top:calc(var(--d)*.2)}
 .watch>svg,.watch>div{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .watch::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 calc(var(--d)*.05) calc(var(--d)*.13) #000c,0 0 calc(var(--d)*.3) #e3bf6e1f}
