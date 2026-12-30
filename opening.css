@@ -22,6 +22,10 @@ h1{font:italic 500 clamp(32px,4.2vw,58px)/1.06 "Cormorant Garamond",Georgia,seri
 .reach{font-size:15px;line-height:1.75;color:var(--soft);text-wrap:balance}
 a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
+.makes{font-size:16px;line-height:1.45;color:var(--gold);text-wrap:balance}.makes small{display:block;font-size:14px;color:var(--soft)}
+.notify{margin:4px 0}.notify .btn{box-shadow:0 6px 16px #0006}.notify .by-text{display:none}
+@media (hover:none),(pointer:coarse){.notify .by-text{display:inline-flex}.notify .by-email{display:none}} /* phones text, computers email */
+.enter:not([hidden])~.notify{display:none}
 .enter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .enter[hidden],.left[hidden]{display:none}
 .btn{min-height:48px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:500 16px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer}
@@ -67,3 +71,14 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 }
 @media (max-width:699px) and (max-height:760px) and (max-aspect-ratio:11/10){.words .name{display:none}.watch{--d:max(236px,min(90vw,(100svh - 276px)/1.2))}}
 @media (prefers-reduced-motion:reduce){.works svg,.bloom.on{animation:none}.locket .disc>.lid{transition:none}}
+/* the first screen of a phone: the button and the links stay in view, the watch stays the main thing */
+@media (max-width:699px) and (max-aspect-ratio:11/10){
+ .makes{font-size:14px}.makes small{display:none}.notify{margin:2px 0}.notify .btn{min-height:46px}.reach{font-size:14px;line-height:1.6}
+ body[data-phase=count] .words:has(.enter[hidden]) .sub{display:none}
+}
+@media (max-width:374px){.makes{font-size:13px}}
+/* short, wide screens: fewer lines, so the words stay clear of the pendants above */
+@media (max-height:829px) and (min-aspect-ratio:11/10){
+ body[data-phase=count] .words:has(.enter[hidden]) .sub,.words .name{display:none}.words{gap:8px}
+}
+@media (max-height:480px) and (min-aspect-ratio:11/10){.makes{font-size:14px}.makes small{display:none}.notify .btn{min-height:44px}}

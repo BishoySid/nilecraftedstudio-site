@@ -20,5 +20,5 @@
 .trimmed .watch{margin-bottom:calc(var(--d)*.215)}.trimmed .watch,.trimmed .words{z-index:1}
 @media (max-height:480px) and (min-aspect-ratio:11/10){.trimmed .words{align-self:start;gap:6px;margin-top:8px}.trimmed .reach{line-height:1.5}}
 @media (min-aspect-ratio:11/10) and (min-width:700px){.trimmed .watch{--d:min(calc((100svh - 54px)/1.4),46vw,900px)}.trimmed .charms{--c:min(13vh,9.5vw,124px);--l:min(6vh,7vw)}.trimmed .shop{--l:min(9vh,10vw)}}
-@media (min-width:700px) and (max-aspect-ratio:11/10){.trimmed .watch{--d:min(78vw,calc((100svh - 356px)/1.42))}}
-@media (max-width:699px) and (max-aspect-ratio:11/10){.trimmed .watch{--d:max(200px,min(80vw,(100svh - 286px)/1.44))}}
+@media (min-width:700px) and (max-aspect-ratio:11/10){.trimmed .watch{--d:min(78vw,calc((100svh - 420px)/1.42))}}
+@media (max-width:699px) and (max-aspect-ratio:11/10){.trimmed .watch{--d:max(200px,min(80vw,(100svh - 312px)/1.42))}}
