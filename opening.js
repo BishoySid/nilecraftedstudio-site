@@ -229,7 +229,7 @@
     var now = Date.now(), s = Math.ceil((MIDNIGHT - now) / 1e3), next = open ? 'open' : s > 0 ? 'count' : 'new';
     if (next !== phase) {
       var watched = phase !== '';
-      phase = next;
+      document.body.dataset.phase = phase = next;
       $('left').hidden = next !== 'count';
       $('title').textContent = next === 'open' ? 'Our doors are open' : next === 'new' ? 'Happy New Year' : 'Counting down to 2027';
       $('sub').textContent = next === 'open' ? 'Come in, and see what we can make for your story.' : next === 'new' ? 'Our doors are about to open. Stay close.' : 'Our doors open with the New Year.';
