@@ -41,6 +41,8 @@
     '<linearGradient id="glass" x1=".1" y1="0" x2=".6" y2=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
     '<linearGradient id="plate" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#2b509c"/><stop offset=".55" stop-color="#173270"/><stop offset="1" stop-color="#0d1f4b"/></linearGradient>' +
     '<linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f4e9d6"/><stop offset="1" stop-color="#cdb898"/></linearGradient>' +
+    '<radialGradient id="silver" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf6"/><stop offset=".6" stop-color="#f3ebd8"/><stop offset="1" stop-color="#cfc1a0"/></radialGradient>' +
+    '<linearGradient id="blued" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#3f6fe0"/><stop offset=".5" stop-color="#1c3f9f"/><stop offset="1" stop-color="#0e2266"/></linearGradient>' +
     '<radialGradient id="petal" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#8a5210"/><stop offset=".45" stop-color="#f0b94e"/><stop offset="1" stop-color="#fff3c6"/></radialGradient>' +
     '<pattern id="grain" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#060d24"/><g fill="none" stroke="#7f9fe6" stroke-opacity=".17"><circle cx="13" cy="11" r="12"/><circle cx="13" cy="11" r="8"/><circle cx="13" cy="11" r="4"/><circle cx="0" cy="0" r="12"/><circle cx="26" cy="0" r="12"/><circle cx="0" cy="22" r="12"/><circle cx="26" cy="22" r="12"/></g></pattern>' +
     '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>' +
@@ -61,12 +63,12 @@
   }
   function dial() {
     var s = '', i, a;
-    s += ticks(500, 500, 491, 240, 15, 2.2, '#4a2906') + ring(491, 2, '#4a2906') + ring(475, 1.5, '#fff3c4') + ring(461, 3, '#4a2906') + ring(447, 4, '#1f1203');
+    s += ticks(500, 500, 491, 288, 13, 1.9, '#4a2906') + ring(491, 2, '#4a2906') + ring(477, 1.4, '#fff3c4') + ring(470, 2.6, '#4a2906') + ring(457, 4, '#1f1203');
     // soft shadows the plates throw on the movement
     s += '<g filter="url(#soft)" fill="none" stroke="#02060f"><circle cx="503" cy="508" r="352" stroke-width="22" opacity=".85"/><path d="' + WING + '" fill="#02060f" stroke="none" opacity=".8" transform="translate(4 11)"/></g>';
     s += '<g filter="url(#soft)" fill="#02060f" opacity=".75"><circle cx="297" cy="511" r="108"/><circle cx="713" cy="511" r="108"/><circle cx="505" cy="719" r="108"/></g>';
     // numeral ring
-    s += '<path fill-rule="evenodd" d="M500 54A446 446 0 1 0 500 946 446 446 0 1 0 500 54ZM500 154A346 346 0 1 1 500 846 346 346 0 1 1 500 154Z" fill="url(#face)"/>' + ring(441, 1.6, '#e3bf6e');
+    s += '<path fill-rule="evenodd" d="M500 44A456 456 0 1 0 500 956 456 456 0 1 0 500 44ZM500 154A346 346 0 1 1 500 846 346 346 0 1 1 500 154Z" fill="url(#face)"/>' + ring(451, 1.6, '#e3bf6e');
     // logo plate: polished bevel, Nile waves
     s += '<path d="' + WING + '" fill="url(#plate)"/><g clip-path="url(#up)" fill="none" stroke="#a9c4ff" stroke-opacity=".17" stroke-width="1.3">';
     for (i = 0; i < 17; i++) { s += '<path d="M' + (150 - i % 2 * 23) + ' ' + (166 + i * 14.5); for (a = 0; a < 17; a++) s += 'q11.5-9 23 0t23 0'; s += '"/>'; }
@@ -75,32 +77,37 @@
     // a stitched line, for the embroidery
     s += '<circle cx="501" cy="502" r="355" fill="none" stroke="#02060f" stroke-opacity=".6" stroke-width="3.4" stroke-dasharray="11 7.6" stroke-linecap="round"/><circle cx="500" cy="500" r="355" fill="none" stroke="#f3c869" stroke-width="3" stroke-dasharray="11 7.6" stroke-linecap="round"/><circle cx="499.6" cy="499.2" r="355" fill="none" stroke="#fff0bd" stroke-width=".9" stroke-dasharray="8 10.6" stroke-dashoffset="-1"/>';
     // seconds scale, printed in reverse; a gold lotus stands for zero
-    s += ticks(500, 500, 440, 300, 9, 1.1, '#cbb27a', 5) + ticks(500, 500, 440, 60, 18, 2, '#f0d99a', 5) + ticks(500, 500, 440, 12, 24, 6, '#ffd97f');
-    for (i = 1; i < 12; i++) { a = pol(500, 502, 388, i / 12 * TAU).split(' '); s += words(a[0], a[1], 60 - i * 5, 47, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
-    s += '<g transform="translate(500 451)scale(1.05)" fill="url(#g1)" stroke="#5b3f13" stroke-width="1"><path d="M0-300C-15-318-13-338 0-352 13-338 15-318 0-300Z"/><path d="M0-300C-24-306-34-322-32-340-16-334-4-320 0-300ZM0-300C24-306 34-322 32-340 16-334 4-320 0-300Z"/><path d="M0-298C-28-296-46-306-52-320-32-324-12-314 0-298ZM0-298C28-296 46-306 52-320 32-324 12-314 0-298Z"/></g>';
+    s += ticks(500, 500, 450, 300, 9, 1.1, '#cbb27a', 5) + ticks(500, 500, 450, 60, 18, 2, '#f0d99a', 5) + ticks(500, 500, 450, 12, 24, 6, '#ffd97f');
+    for (i = 1; i < 12; i++) { a = pol(500, 502, 395, i / 12 * TAU).split(' '); s += words(a[0], a[1], 60 - i * 5, 50, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
+    s += '<g transform="translate(500 446)scale(1.05)" fill="url(#g1)" stroke="#5b3f13" stroke-width="1"><path d="M0-300C-15-318-13-338 0-352 13-338 15-318 0-300Z"/><path d="M0-300C-24-306-34-322-32-340-16-334-4-320 0-300ZM0-300C24-306 34-322 32-340 16-334 4-320 0-300Z"/><path d="M0-298C-28-296-46-306-52-320-32-324-12-314 0-298ZM0-298C28-296 46-306 52-320 32-324 12-314 0-298Z"/></g>';
     // signatures
     s += '<image href="/logo-main.webp?v=20261213r" x="306" y="222" width="388" height="110.7"/>';
     s += words(500, 370, 'NEW YORK TIME', 17, CAPS, '#d8c08a', 'letter-spacing="5"');
     return s;
   }
-  function sub(x, y, n, step, name, fine) { // a small dial: n divisions, a numeral every step
-    var s = '<g transform="translate(' + f(x * .08) + ' ' + f(y * .08) + ')scale(.92)"><circle cx="' + x + '" cy="' + y + '" r="108" fill="url(#small)"/><g fill="none" stroke="#a9c0f2" stroke-opacity=".1">', i, p;
-    for (i = 12; i < 108; i += 6) s += '<circle cx="' + x + '" cy="' + y + '" r="' + i + '"/>';
-    s += '</g><circle cx="' + x + '" cy="' + y + '" r="107" fill="none" stroke="#050c20" stroke-width="2"/>';
-    s += ticks(x, y, 104, fine, 8, 1.3, '#d9c084') + ticks(x, y, 104, n / step, 14, 3, '#ffd97f');
-    for (i = 1; i < n / step; i++) { p = pol(x, y + 1, 74, i * step / n * TAU).split(' '); s += words(p[0], p[1], n - i * step, 31, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
-    s += '<path d="M' + x + ' ' + (y - 90) + 'l7 11-7 11-7-11z" fill="#ffd97f"/>';
+  // small dials after the classical rule: silvered, each zone with its own engine turning, dark numerals, blued hands
+  function sub(x, y, n, step, name, fine) {
+    var s = '<g transform="translate(' + f(x * .08) + ' ' + f(y * .08) + ')scale(.92)"><circle cx="' + x + '" cy="' + y + '" r="109" fill="url(#silver)"/><g fill="none" stroke="#8d7c58" stroke-opacity=".34" stroke-width=".9">', i, j, p, d;
+    if (name === 'DAYS') for (i = 0; i < 36; i++) { p = pol(x, y, 24, i / 36 * TAU).split(' '); s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="24"/>'; } // rosette
+    else if (name === 'HOURS') for (i = 0; i < 60; i++) { d = 'M' + pol(x, y, 8, i / 60 * TAU); for (j = 1; j < 9; j++) d += 'L' + pol(x, y, 8 + j * 5, i / 60 * TAU + (j % 2 ? .05 : -.05)); s += '<path d="' + d + '"/>'; } // flame
+    else for (j = 8; j < 50; j += 4.2) { d = ''; for (i = 0; i <= 144; i++) d += (i ? 'L' : 'M') + pol(x, y, j + 1.7 * Math.sin(i / 144 * TAU * 18 + j), i / 144 * TAU); s += '<path d="' + d + '"/>'; } // waves
+    s += '</g><circle cx="' + x + '" cy="' + y + '" r="51" fill="none" stroke="#a98a4a" stroke-width="1.4"/><circle cx="' + x + '" cy="' + y + '" r="108" fill="none" stroke="#3b2a0c" stroke-opacity=".5" stroke-width="3"/>';
+    s += ticks(x, y, 104, fine, 7, 1.3, '#26386b') + ticks(x, y, 104, n / step, 13, 3, '#16275a');
+    for (i = 1; i < n / step; i++) { p = pol(x, y + 1, 73, i * step / n * TAU).split(' '); s += words(p[0], p[1], n - i * step, 34, SERIF, '#14235a', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
+    s += '<path d="M' + x + ' ' + (y - 91) + 'l7 11-7 11-7-11z" fill="#b8741a"/>';
     s += '</g><path id="n' + name + '" d="M' + (x - 128) + ' ' + y + 'A128 128 0 0 0 ' + (x + 128) + ' ' + y + '" fill="none"/>'; // named below, clear of the hand
     return s + '<text font-family="' + CAPS + '" font-size="21" letter-spacing="4" fill="#f0d592" text-anchor="middle"><textPath href="#n' + name + '" startOffset="' + (x < 500 ? 29 : x > 500 ? 71 : 50) + '%">' + name + '</textPath></text>';
   }
-  function hand(x, y, len, w) { // a faceted hand with a counterweight
-    return '<g><path d="M' + x + ' ' + (y - len) + 'L' + (x - w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#fffdf6"/><path d="M' + x + ' ' + (y - len) + 'L' + (x + w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#d3c3a6"/><circle cx="' + x + '" cy="' + y + '" r="' + w * 1.35 + '" fill="url(#g1)" stroke="#4d3510" stroke-width="1.4"/></g>';
+  function hand(x, y, len) { // a blued leaf with a round counterweight
+    var L = function (k, w) { return y - len * k; }, w = 7.5;
+    return '<g><path d="M' + x + ' ' + (y - len) + 'C' + (x - w * 1.5) + ' ' + L(.62) + ' ' + (x - w) + ' ' + L(.3) + ' ' + (x - 2.4) + ' ' + y + 'V' + (y + len * .3) + 'H' + (x + 2.4) + 'V' + y + 'C' + (x + w) + ' ' + L(.3) + ' ' + (x + w * 1.5) + ' ' + L(.62) + ' ' + x + ' ' + (y - len) + 'Z" fill="url(#blued)" stroke="#0b1b52" stroke-width=".8"/><path d="M' + x + ' ' + (y - len) + 'C' + (x - w * 1.5) + ' ' + L(.62) + ' ' + (x - w) + ' ' + L(.3) + ' ' + x + ' ' + (y - 8) + 'Z" fill="#7fa6ff" opacity=".75"/><circle cx="' + x + '" cy="' + (y + len * .27) + '" r="5.5" fill="url(#blued)" stroke="#0b1b52" stroke-width=".8"/><circle cx="' + x + '" cy="' + y + '" r="8.5" fill="url(#g1)" stroke="#4d3510" stroke-width="1.3"/></g>';
   }
   var shade = function (body, dx, dy) { return '<g transform="translate(' + dx + ' ' + dy + ')" opacity=".42">' + body.replace(/fill="[^"]*"/g, 'fill="#02060f"').replace(/stroke="[^"]*"/g, 'stroke="none"') + '</g>'; };
 
   /* ---------- the movement ----------
-   * A pocket watch beat, 18,000 an hour: five steps a second. The fourth wheel turns with the seconds hand once a
-   * minute and drives the 15-tooth escape wheel ten times faster, so each beat lets half a tooth pass the lever. */
+   * opening-physics.js swings the balance and releases the train, five beats a second. Every wheel follows from its
+   * teeth: the 100-tooth fourth wheel carries the seconds hand, drives the escape wheel through a 10-tooth pinion and
+   * turns a 28-tooth third wheel. The escape wheel has 15 teeth, so each beat lets half a tooth pass the lever. */
   var W = $('watch'), M = 4.546, Q = TAU / 8;
   var at = function (d, a) { return [500 + d * Math.sin(a), 500 - d * Math.cos(a)]; };
   var E = at(250, 3 * Q), T = at(290.9, 5 * Q), P = at(174, 3 * Q); // escape wheel, third wheel, lever
@@ -113,7 +120,7 @@
   var third = cog(T[0], T[1], 28, { f: 'url(#br)', s: 5 }) + shine(T[0], T[1], 43.5);
   var pinion = mesh(3 * Q, 10), e0 = pinion * TAU / 360;
   var escape = (function () {
-    var x = E[0], y = E[1], d = '', t = TAU / 15, lock = 7 * Q - .52 - e0, i, a; // a tooth waits at the lever's first stone
+    var x = E[0], y = E[1], d = '', t = TAU / 15, lock = 7 * Q - 42 / 360 * TAU - e0, i, a; // a tooth waits at the lever's first stone
     for (i = 0; i < 15; i++) { a = lock + i * t; d += (i ? 'L' : 'M') + pol(x, y, 45, a + t * .62) + 'L' + pol(x, y, 60, a + t * .1) + 'L' + pol(x, y, 65, a) + 'L' + pol(x, y, 60, a - t * .02) + 'L' + pol(x, y, 45, a + t * .14); }
     d += 'Z';
     for (i = 0; i < 4; i++) { a = i * TAU / 4; d += 'M' + pol(x, y, 37, a + .16) + 'A37 37 0 0 1 ' + pol(x, y, 37, a + TAU / 4 - .16) + 'L' + pol(x, y, 14, a + TAU / 4 - .4) + 'A14 14 0 0 0 ' + pol(x, y, 14, a + .4) + 'Z'; }
@@ -121,8 +128,8 @@
   })();
   var lever = (function () { // drawn pointing up, then turned towards the balance
     var x = f(P[0]), y = f(P[1]), g = function (dx, dy) { return f(P[0] + dx) + ' ' + f(P[1] + dy); };
-    return '<g transform="rotate(-45 ' + x + ' ' + y + ')"><path d="M' + g(-5, 0) + 'L' + g(-4, -82) + 'l-6-11 5 0 5 8 5-8 5 0-6 11L' + g(5, 0) + 'Q' + g(26, 8) + ' ' + g(37, 31) + 'L' + g(28, 35) + 'Q' + g(17, 16) + ' ' + g(0, 12) + 'Q' + g(-17, 16) + ' ' + g(-28, 35) + 'L' + g(-37, 31) + 'Q' + g(-26, 8) + ' ' + g(-5, 0) + 'Z" fill="#eef2fa" stroke="#3c4a6b" stroke-width="1.2"/>' +
-      '<path d="M' + g(28, 30) + 'l9-2 1 14-7 1zM' + g(-28, 30) + 'l-9-2-1 14 7 1z" fill="#c63a5c" stroke="#f3a9b8" stroke-width=".8"/><circle cx="' + x + '" cy="' + y + '" r="6" fill="#c63a5c" stroke="url(#br)" stroke-width="3"/></g>';
+    return '<g transform="rotate(-45 ' + x + ' ' + y + ')"><path d="M' + g(-5, 0) + 'L' + g(-4, -82) + 'l-6-11 5 0 5 8 5-8 5 0-6 11L' + g(5, 0) + 'Q' + g(26, -4) + ' ' + g(49, 12) + 'L' + g(43, 21) + 'Q' + g(22, 8) + ' ' + g(0, 11) + 'Q' + g(-24, 9) + ' ' + g(-49, 28) + 'L' + g(-57, 20) + 'Q' + g(-28, -3) + ' ' + g(-5, 0) + 'Z" fill="#eef2fa" stroke="#3c4a6b" stroke-width="1.2"/>' +
+      '<path d="M' + g(35.9, 21.8) + 'L' + g(43.5, 27.7) + 'L' + g(52.3, 16.8) + 'L' + g(44.2, 10.5) + 'ZM' + g(-50.2, 34.7) + 'L' + g(-43.5, 27.7) + 'L' + g(-53.4, 17.8) + 'L' + g(-60.5, 25.2) + 'Z" fill="#c63a5c" stroke="#f3a9b8" stroke-width=".8"/><circle cx="' + x + '" cy="' + y + '" r="6" fill="#c63a5c" stroke="url(#br)" stroke-width="3"/></g>';
   })();
   var bal = '<circle cx="500" cy="500" r="82" fill="none" stroke="#4a2906" stroke-width="14"/><circle cx="500" cy="500" r="82" fill="none" stroke="url(#g1)" stroke-width="11"/><circle cx="500" cy="500" r="79" fill="none" stroke="#fff3c6" stroke-width="1.3" opacity=".8"/><rect x="422" y="494" width="156" height="12" fill="#4a2906"/><rect x="422" y="495.5" width="156" height="9" fill="url(#br)"/>' +
     [30, 60, 120, 150, 210, 240, 300, 330].map(function (d) { return '<circle cx="500" cy="411" r="4.6" fill="#ffe9a6" stroke="#4a2906" transform="rotate(' + (d + 90) + ' 500 500)"/>'; }).join('');
@@ -139,10 +146,10 @@
   var spin = function (name, x, y, body) { return '<div class="hand" data-m="' + name + '" style="transform-origin:' + f(x / 10) + '% ' + f(y / 10) + '%">' + svg(body) + '</div>'; };
   var needle = '<path d="M496 500L498.4 74h3.2L504 500Z" fill="#fffdf6"/><path d="M500 74h1.6L504 500H500Z" fill="#d3c3a6"/><path d="M498.4 74h3.2l.6 76h-4.4z" fill="#d9849a"/><path d="M497 500h6l2 84h-10z" fill="url(#g1)"/><path d="M500 640C480 622 480 600 500 580 520 600 520 622 500 640Z" fill="url(#g1)" stroke="#5b3f13"/>';
 
-  W.innerHTML = svg(crown()) + metal(500, 500, 492, 0) + metal(500, 500, 461, 180) +
-    svg('<circle cx="500" cy="500" r="446" fill="url(#grain)"/><circle cx="500" cy="500" r="118" fill="#071027"/>' + ring(118, 3, '#c98a2a')) +
+  W.innerHTML = svg(crown()) + metal(500, 500, 492, 0) + metal(500, 500, 470, 180) +
+    svg('<circle cx="500" cy="500" r="456" fill="url(#grain)"/><circle cx="500" cy="500" r="118" fill="#071027"/>' + ring(118, 3, '#c98a2a')) +
     spin('third', T[0], T[1], third) + spin('fourth', 500, 500, fourth) + svg('<circle cx="500" cy="500" r="104" fill="#071027" stroke="#c98a2a" stroke-width="3"/>') + spin('escape', E[0], E[1], escape) + spin('lever', P[0], P[1], lever) +
-    svg(spring) + spin('balance', 500, 500, bal) + svg(bridges) + svg(dial()) +
+    spin('spring', 500, 500, spring) + spin('balance', 500, 500, bal) + svg(bridges) + svg(dial()) +
     metal(292, 500, 106, 20) + metal(708, 500, 106, 70) + metal(500, 708, 106, 120) + svg(sub(292, 500, 7, 1, 'DAYS', 28) + sub(708, 500, 24, 6, 'HOURS', 24) + sub(500, 708, 60, 15, 'MINUTES', 60)) +
     [[292, 500], [708, 500], [500, 708]].map(function (p, i) {
       var h = hand(p[0], p[1], 78, 8);
@@ -153,6 +160,22 @@
     svg(lotus) + svg('<path d="M500 60A440 440 0 0 0 92 336 700 700 0 0 1 700 108 440 440 0 0 0 500 60Z" fill="url(#glass)"/>') +
     '<div class="bloom" id="bloom"></div>';
 
+  // charms beside the watch: the two houses, and a locket
+  var charms = [];
+  (function () {
+    var box = $('charms'), link = '<svg class="chain" aria-hidden="true"><defs><pattern id="link" width="8" height="13" patternUnits="userSpaceOnUse"><ellipse cx="4" cy="4.2" rx="2.3" ry="3.9" fill="none" stroke="#e9b34a" stroke-width="1.4"/><path d="M4 7.4v5.4" stroke="#fff0bd" stroke-width="1.6"/></pattern></defs><rect width="8" height="100%" fill="url(#link)"/></svg>';
+    var gold = '<i class="metal" style="--a:20deg"></i>';
+    box.innerHTML = '<div class="charm wed">' + link + '<div class="disc">' + gold + '<span><img src="/mark-weddings.webp" width="360" height="276" alt="Weddings by Nile Crafted Studio"></span></div></div>' +
+      '<div class="charm shop">' + link + '<div class="disc">' + gold + '<span><img src="/logo-shop-name.webp" width="560" height="275" alt="Nile Crafted Studio Shop"></span></div></div>' +
+      '<div class="charm locket">' + link + '<button type="button" class="disc" aria-expanded="false" aria-label="Open the locket">' + gold + '<span class="face" role="img" aria-label="Portrait of the studio’s founder"></span><span class="lid"><i class="metal" style="--a:200deg"></i><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lidg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a6"/><stop offset=".5" stop-color="#d9982f"/><stop offset="1" stop-color="#8a5210"/></linearGradient></defs><circle cx="50" cy="50" r="44" fill="url(#lidg)"/><g fill="none" stroke="#6b3f0a" stroke-width="1.1"><circle cx="50" cy="50" r="39"/><circle cx="50" cy="50" r="36.5" stroke-dasharray="2.4 2"/><path d="M50 68C42 58 43 42 50 32 57 42 58 58 50 68ZM50 68C38 64 32 53 33 42 42 46 48 56 50 68ZM50 68C62 64 68 53 67 42 58 46 52 56 50 68ZM50 68C37 69 28 63 24 54 35 53 45 59 50 68ZM50 68C63 69 72 63 76 54 65 53 55 59 50 68ZM30 75q5-4 10 0t10 0 10 0 10 0"/></g></svg></span></button></div>';
+    Array.prototype.forEach.call(box.children, function (el, i) { charms.push({ el: el, p: new NilePhysics.Charm([1.5, 1.9, 1.35][i], i + 1) }); });
+    box.querySelector('button').addEventListener('click', function () {
+      var on = this.getAttribute('aria-expanded') !== 'true';
+      this.setAttribute('aria-expanded', on); this.setAttribute('aria-label', on ? 'Close the locket' : 'Open the locket');
+      charms[2].p.v += on ? .35 : -.25;
+    });
+  })();
+
   // the great wheels behind the watch
   $('works').innerHTML = [[-12, 62, 74, 48, 260, 1], [78, -22, 62, 40, 215, -1], [84, 66, 40, 26, 140, 1], [30, -18, 30, 20, 105, 1]].map(function (g) {
     return '<svg viewBox="0 0 200 200" style="left:' + g[0] + 'vmax;top:' + g[1] * .6 + 'vmax;width:' + g[2] * .7 + 'vmax;--t:' + g[4] + 's;--r:' + g[5] * 360 + 'deg">' + gear(100, 100, 98, g[3], { f: '#c39a4c', k: '#f0d99a', w: .5, h: 8, s: 6, j: '#0a1530' }) + '</svg>';
@@ -160,7 +183,7 @@
 
   /* ---------- time ---------- */
   var els = { h: [0, 1, 2, 3].map(function (i) { return W.querySelector('[data-h="' + i + '"]'); }), s: [0, 1, 2, 3].map(function (i) { return W.querySelector('[data-s="' + i + '"]'); }) };
-  var part = {}; ['third', 'fourth', 'escape', 'lever', 'balance'].forEach(function (n) { part[n] = W.querySelector('[data-m="' + n + '"]'); });
+  var part = {}; ['third', 'fourth', 'escape', 'lever', 'spring', 'balance'].forEach(function (n) { part[n] = W.querySelector('[data-m="' + n + '"]'); });
   var petals = [0, 1, 2].map(function (i) { return W.querySelector('[data-l="' + i + '"]'); }), bloomed = -1, born = performance.now(), last = {};
   function set(n, a) { part[n].style.transform = 'rotate(' + a.toFixed(2) + 'deg)'; }
   function flower(left) {
@@ -173,29 +196,29 @@
     if (last[i] === a) return;
     last[i] = a; els.h[i].style.transform = els.s[i].style.transform = 'rotate(' + a + 'deg)';
   }
-  // the train waits, then jumps: five beats a second
-  function step(left) { var b = -left / 200, i = Math.floor(b), k = Math.min(1, (b - i) / .3); return Math.max(0, -(i - 1 + k * k * (3 - 2 * k)) * 200); }
+  var watch = new NilePhysics.Watch(), then = 0;
+  watch.start(-(MIDNIGHT - Date.now()) / 200, 2.8); // beats counted towards midnight
   function hands(now) {
     var left = Math.max(0, MIDNIGHT - now), still = calm.matches;
-    if (!open && left) left = still ? Math.ceil(left / 1e3) * 1e3 : step(left);
+    if (!open && left) left = still ? Math.ceil(left / 1e3) * 1e3 : Math.max(0, -watch.train * 200); // the hand is geared to the train
     if (open) left = 0;
     // on arrival the hands sweep from the top to the time
     var k = still ? 1 : Math.min(1, (performance.now() - born - 250) / 2200); k = k < 0 ? 0 : 1 - Math.pow(1 - k, 4);
     var a = [left / DAY / 7, left / 36e5 % 24 / 24, left / 6e4 % 60 / 60, left / 1e3 % 60 / 60];
     a.forEach(function (v, i) { v = v ? (1 - v % 1) % 1 : 0; turn(i, +(v * 360 * k).toFixed(3)); });
   }
-  function movement(now) {
-    var left = MIDNIGHT - now, s = -step(left > 0 ? left : left % 6e4 + 6e4) / 1e3 % 60, b = -left / 200, i = Math.floor(b), k = Math.min(1, (b - i) / .3);
-    set('fourth', s * 6); set('escape', pinion - s * 60); set('third', mesh(5 * Q, 28) - s * 6 * 100 / 28);
-    set('lever', (i % 2 ? 1 : -1) * (2 * k - 1) * 5);
-    set('balance', Math.sin(b * Math.PI) * 125);
+  function movement() {
+    var s = watch.train / 5 % 60, x = watch.x * 360 / TAU, k = watch.busy ? Math.max(-1, Math.min(1, watch.x * watch.dir / watch.lift)) : -1;
+    set('fourth', s * 6); set('escape', pinion - s * 6 * 100 / 10); set('third', mesh(5 * Q, 28) - s * 6 * 100 / 28);
+    set('lever', -watch.dir * k * 5); set('balance', x);
+    part.spring.style.transform = 'rotate(' + (x * .45).toFixed(2) + 'deg)scale(' + (1 - x / 3600).toFixed(4) + ')'; // it winds and unwinds
   }
-  function frame() {
-    var now = Date.now();
+  function frame(t) {
+    var now = Date.now(), dt = Math.min(.1, (t - then) / 1e3 || 0); then = t;
+    if (!calm.matches) { watch.runTo(-(MIDNIGHT - now) / 200); movement(); charms.forEach(function (c) { c.p.run(dt); c.el.style.transform = 'rotate(' + (c.p.x * 360 / TAU).toFixed(2) + 'deg)'; }); requestAnimationFrame(frame); }
     hands(now); flower(open ? 0 : Math.max(0, MIDNIGHT - now));
-    if (!calm.matches) { movement(now); requestAnimationFrame(frame); }
   }
-  movement(MIDNIGHT - 6e4);
+  movement();
 
   /* ---------- words ---------- */
   var open = false, phase = '', me = '', dest = '/', spoken = '';
