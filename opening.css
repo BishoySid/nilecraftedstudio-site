@@ -1,0 +1,44 @@
+/* The timepiece (opening.html, opening.js), December 30, 2026 */
+:root{color-scheme:dark;--gold:#f0c566;--cream:#fbf3e0;--soft:#c8d0e4}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{background:#070f26}
+body{min-height:100vh;min-height:100svh;overflow-x:clip;background:radial-gradient(90% 80% at 50% 34%,#1a3164 0,#0f1f47 45%,#070f26 100%) fixed;color:var(--cream);font:17px/1.5 Jost,system-ui,sans-serif}
+main{position:relative;overflow-x:clip;z-index:1;min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-content:center;gap:clamp(16px,3vh,34px);padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.watch{pointer-events:none;--d:min(90vw,58svh,620px);position:relative;width:var(--d);height:var(--d);margin-top:calc(var(--d)*.2)}
+.watch>svg,.watch>div{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.watch::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 calc(var(--d)*.05) calc(var(--d)*.13) #000c,0 0 calc(var(--d)*.3) #e3bf6e1f}
+.watch>.metal{inset:auto;border-radius:50%;background:conic-gradient(from var(--a),#fff6cf,#f6c65e 5%,#b8741a 13%,#6e3f0a 19%,#c98a2a 25%,#ffe39a 31%,#fffbe6 34%,#e9ad45 40%,#96590f 48%,#5e3407 54%,#b8741a 60%,#ffd97f 67%,#fff6cf 70%,#d9982f 77%,#7d4a0c 85%,#d9982f 92%,#ffe9a6 97%,#fff6cf)}
+.watch .hand{will-change:transform}
+.words{position:relative;z-index:1;text-align:center;display:grid;gap:10px;justify-items:center;max-width:560px}
+.name{font:500 15px/1.3 Cinzel,Georgia,serif;letter-spacing:.16em;color:var(--gold)}
+h1{font:italic 500 clamp(32px,4.2vw,58px)/1.06 "Cormorant Garamond",Georgia,serif;text-wrap:balance;font-variant-numeric:lining-nums}
+.nums{display:flex;justify-content:center;font-variant-numeric:lining-nums tabular-nums}
+.nums span{padding:0 clamp(11px,1.5vw,22px)}
+.nums span+span{border-left:1px solid #e3bf6e55}
+.nums span[hidden]{display:none}.nums span[hidden]+span{border:0}
+.nums b{display:block;min-width:1.05em;font:500 clamp(32px,3.6vw,52px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:inherit;color:var(--gold)}
+.nums small{font-size:13px;color:var(--soft)}
+.sub{font-size:18px;color:var(--cream);text-wrap:balance}
+.reach{font-size:15px;line-height:1.9;max-width:400px;color:var(--soft);text-wrap:balance}
+a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
+.enter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.enter[hidden],.left[hidden]{display:none}
+.btn{min-height:48px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:500 16px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn.gold{background:linear-gradient(#ffe7a3,#e2a640 55%,#c98a2a);color:#2c1d08}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.works{position:fixed;inset:0;overflow:hidden;opacity:.13}
+.works svg{position:absolute;overflow:visible;animation:turn var(--t) linear infinite}
+@keyframes turn{to{transform:rotate(var(--r,360deg))}}
+.bloom{border-radius:50%;background:radial-gradient(circle,#fff3cf 0,#f2cf7a88 32%,transparent 68%);opacity:0;pointer-events:none}
+.bloom.on{animation:bloom 4.5s ease-out}
+@keyframes bloom{12%{opacity:.85;transform:scale(1.02)}to{opacity:0;transform:scale(1.7)}}
+@media (min-aspect-ratio:11/10) and (min-width:700px){
+ main{grid-template-columns:auto minmax(0,auto);align-items:center;align-content:center;justify-content:center;gap:clamp(30px,6vw,110px)}
+ .watch{--d:min(79svh,50vw,900px);margin-top:calc(var(--d)*.17)}
+ .words{text-align:left;justify-items:start;gap:clamp(10px,2vh,20px)}
+ .nums{justify-content:flex-start}.nums span:first-child,.nums span[hidden]+span{padding-left:0}
+ .enter{justify-content:flex-start}
+}
+@media (min-aspect-ratio:11/10) and (max-width:900px){.nums span{padding:0 9px}.nums b{font-size:28px}h1{font-size:30px}.reach,.sub{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.works svg,.bloom.on{animation:none}}
