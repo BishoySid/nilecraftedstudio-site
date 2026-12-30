@@ -49,6 +49,8 @@ window.NileRibbon = (function () {
     function lay() {
       D = Math.min(window.devicePixelRatio || 1, 2); W = box.clientWidth; H = box.clientHeight; cv.width = W * D; cv.height = H * D;
       U = Math.max(0.62, Math.min(1.25, Math.min(W / 900, H / 760))); bu = Math.max(74, Math.min(160, 128 * U)); ry = Math.min(H * 0.56, Math.max(H * 0.485, box.querySelector('.rb-top').offsetTop + box.querySelector('.rb-top').offsetHeight + bu * (H < 520 ? 0.3 : 0.62)));
+      if (H >= 520) bu = Math.min(bu, Math.max(62, (box.querySelector('.rb-act').offsetTop - 12 - ry) / 2.3)); // the tails end above the button
+      var tp = box.querySelector('.rb-top'); box.style.setProperty('--seam', (tp.offsetTop + tp.offsetHeight + 6) / H * 100 + '%'); // no gold line behind the words
       if (cut >= 0) return;
       N = Math.max(26, Math.round(W / 22)); L = []; seg = (W + 90) / (N - 1) * 1.0022;
       for (var i = 0; i < N; i++) { var px = -45 + (W + 90) * i / (N - 1), py = ry + Math.sin(Math.PI * i / (N - 1)) * 16; L.push({ x: px, y: py, a: px, b: py }); }
@@ -79,7 +81,7 @@ window.NileRibbon = (function () {
     }
     function cast(m) { // its shadow on the velvet
       x.lineJoin = 'round'; x.strokeStyle = '#14020a';
-      [[0.62, 0.16], [0.5, 0.16], [0.36, 0.16]].forEach(function (e) { x.globalAlpha = e[1] * show; x.lineWidth = bu * e[0]; x.beginPath(); m.forEach(function (p, i) { x[i ? 'lineTo' : 'moveTo'](p.x + bu * 0.05, p.y + bu * 0.17); }); x.stroke(); });
+      [0.72, 0.66, 0.6, 0.54, 0.48, 0.42, 0.36, 0.3].forEach(function (e) { x.globalAlpha = 0.062 * show; x.lineWidth = bu * e; x.beginPath(); m.forEach(function (p, i) { x[i ? 'lineTo' : 'moveTo'](p.x + bu * 0.05, p.y + bu * 0.17); }); x.stroke(); });
       x.globalAlpha = show;
     }
     function band(m, from, to) { // the satin picture, laid along the line in thin slices

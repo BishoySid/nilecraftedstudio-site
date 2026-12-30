@@ -55,10 +55,10 @@
   }
   function ceremony(key, u) {
     if (window.NileDoor && NileDoor.open) { try { NileDoor.open(); } catch (e) {} } // the closed door, if there is one, steps aside
-    if (!document.querySelector('link[href^="nile-ribbon.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'nile-ribbon.css?v=20261230'; document.head.appendChild(l); }
+    if (!document.querySelector('link[href^="nile-ribbon.css"]')) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'nile-ribbon.css?v=20261230b'; document.head.appendChild(l); }
     var start = function () { window.NileRibbon.start({ done: function () { set(DONE, '1'); try { signal(key, u); } catch (e) {} } }); };
     if (window.NileRibbon) { start(); return; }
-    var s = document.createElement('script'); s.src = 'nile-ribbon.js?v=20261230'; s.onload = start; document.head.appendChild(s);
+    var s = document.createElement('script'); s.src = 'nile-ribbon.js?v=20261230b'; s.onload = start; document.head.appendChild(s);
   }
   function hostCheck(u) {
     if (!u || !hostTime || get(DONE)) return Promise.resolve(false);
