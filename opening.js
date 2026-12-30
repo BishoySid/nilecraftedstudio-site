@@ -37,7 +37,7 @@
     '<radialGradient id="small" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#1f3b78"/><stop offset="1" stop-color="#091534"/></radialGradient>' +
     '<radialGradient id="pit" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a2a14"/><stop offset="1" stop-color="#120b06"/></radialGradient>' +
     '<linearGradient id="glass" x1=".1" y1="0" x2=".6" y2=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-    '<path id="arcB" d="M164 500A336 336 0 0 0 836 500"/><clipPath id="hole"><circle cx="500" cy="500" r="88"/></clipPath></defs>';
+    '<clipPath id="hole"><circle cx="500" cy="500" r="88"/></clipPath></defs>';
 
   function ring(r, w, c) { return '<circle cx="500" cy="500" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }
   function knob(a, w, h, top) { // a pusher, or the crown
@@ -66,7 +66,7 @@
     s += '<g transform="translate(500 458)scale(1.05)" fill="url(#g1)" stroke="#5b3f13" stroke-width="1"><path d="M0-300C-15-318-13-338 0-352 13-338 15-318 0-300Z"/><path d="M0-300C-24-306-34-322-32-340-16-334-4-320 0-300ZM0-300C24-306 34-322 32-340 16-334 4-320 0-300Z"/><path d="M0-298C-28-296-46-306-52-320-32-324-12-314 0-298ZM0-298C28-296 46-306 52-320 32-324 12-314 0-298Z"/></g>';
     // signatures
     s += '<image href="/logo-main.webp?v=20261213r" x="306" y="222" width="388" height="110.7"/>';
-    s += '<text font-family="' + CAPS + '" font-size="19" letter-spacing="7" fill="#c9b27c" text-anchor="middle"><textPath href="#arcB" startOffset="50%">NEW YORK TIME</textPath></text>';
+    s += words(500, 370, 'NEW YORK TIME', 17, CAPS, '#d8c08a', 'letter-spacing="5"');
     return s;
   }
   function sub(x, y, n, step, name, fine) { // a small dial: n divisions, a numeral every step
@@ -76,7 +76,8 @@
     s += ticks(x, y, 104, fine, 8, 1.3, '#d9c084') + ticks(x, y, 104, n / step, 14, 3, '#ffd97f');
     for (i = 1; i < n / step; i++) { p = pol(x, y + 1, 74, i * step / n * TAU).split(' '); s += words(p[0], p[1], n - i * step, 31, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
     s += '<path d="M' + x + ' ' + (y - 90) + 'l7 11-7 11-7-11z" fill="#ffd97f"/>';
-    return s + words(x, y + 36, name, 17, CAPS, '#e8cd8a', 'letter-spacing="2"') + '</g>';
+    s += '</g><path id="n' + name + '" d="M' + (x - 128) + ' ' + y + 'A128 128 0 0 0 ' + (x + 128) + ' ' + y + '" fill="none"/>'; // named below, clear of the hand
+    return s + '<text font-family="' + CAPS + '" font-size="21" letter-spacing="4" fill="#f0d592" text-anchor="middle"><textPath href="#n' + name + '" startOffset="50%">' + name + '</textPath></text>';
   }
   function hand(x, y, len, w) { // a faceted hand with a counterweight
     return '<g><path d="M' + x + ' ' + (y - len) + 'L' + (x - w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#fff0c4"/><path d="M' + x + ' ' + (y - len) + 'L' + (x + w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#b98836"/><circle cx="' + x + '" cy="' + y + '" r="' + w * 1.35 + '" fill="url(#g1)" stroke="#4d3510" stroke-width="1.4"/></g>';
@@ -154,7 +155,7 @@
     var v = [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60];
     cells[0].hidden = !v[0];
     v.forEach(function (n, i) { cells[i].firstChild.textContent = (i && n < 10 ? '0' : '') + n; cells[i].lastChild.textContent = NUMS[i] + (n === 1 ? '' : 's'); });
-    var say = (v[0] ? v[0] + (v[0] === 1 ? ' day, ' : ' days, ') : '') + v[1] + ' hours and ' + v[2] + ' minutes until midnight in New York';
+    var say = (v[0] ? v[0] + (v[0] === 1 ? ' day, ' : ' days, ') : '') + v[1] + (v[1] === 1 ? ' hour and ' : ' hours and ') + v[2] + (v[2] === 1 ? ' minute until' : ' minutes until') + ' midnight in New York';
     if (say !== spoken) $('say').textContent = spoken = say;
   }
   function el(tag, cls, text, on) { var e = document.createElement(tag); e.className = cls; e.textContent = text; if (on) e.addEventListener('click', on); return e; }
