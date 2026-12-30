@@ -1,0 +1,48 @@
+/* nile-welcome.css · soft opening: guest book, feedback, and the band above the footer (nile-welcome.js) */
+.nw{position:fixed;inset:0;margin:auto;width:min(440px,calc(100vw - 28px));height:fit-content;max-height:calc(100dvh - 28px);overflow:auto;padding:0;border:0;border-radius:6px;background:none;color:#3b2a1e}
+.nw::backdrop{background:rgba(40,26,18,.6);backdrop-filter:blur(3px)}
+.nw[open]{animation:nw-in .5s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes nw-in{from{opacity:0;transform:translateY(18px)}}
+.nw-in{position:relative;display:grid;gap:13px;justify-items:center;text-align:center;padding:34px clamp(20px,6vw,36px) 24px;background:radial-gradient(120% 70% at 50% 0,#fffaf1,#f7ecdd);border:1px solid #c6a65a;outline:1px solid #e0cb98;outline-offset:-7px;border-radius:6px}
+.nw-mark svg{display:block;width:44px;fill:#c98b80;stroke:#9d7f39;stroke-width:1}
+.nw-eye{margin:0;font:500 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#7f6323}
+.nw h2{margin:0;font:500 clamp(27px,7vw,34px)/1.12 var(--serif);color:#2e2017;text-wrap:balance;outline:0}
+.nw-lede{margin:0 0 4px;font:400 18px/1.42 var(--serif);color:#5e4a3f;text-wrap:pretty}
+.nw-s,.nw-go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;padding:0 20px;border-radius:999px;cursor:pointer}
+.nw-s{font:600 16px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.nw-s svg{width:18px;height:20px;flex:none}
+.nw-a{background:#000;color:#fff;border:1px solid #000}
+.nw-g{background:#fff;color:#1f1f1f;border:1px solid #747775}
+.nw-go{background:#8f5145;color:#fff8ee;border:1px solid #8f5145;font:500 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;transition:background .25s}
+.nw-go:hover{background:#7a4238}
+.nw-go:disabled{opacity:.6}
+.nw-skip{min-height:44px;padding:0 14px;border:0;background:none;color:#6d5140;font:italic 500 18px/1.2 var(--serif);text-decoration:underline;text-decoration-color:#c6a65a;text-underline-offset:4px;cursor:pointer}
+.nw-msg{margin:0;min-height:1.35em;font:400 15px/1.35 var(--sans);color:#8a3f34}
+.nw-fine{margin:0;font:400 13.5px/1.45 var(--sans);color:#6d5a4a}
+.nw-fine a{color:#7f6323}
+.nw-x{position:absolute;right:10px;top:10px;width:44px;height:44px;border:0;background:none;font:300 27px/1 var(--sans);color:#6d5140;cursor:pointer}
+.nw :focus-visible,.nw-band :focus-visible{outline:2px solid #7f6323;outline-offset:3px}
+.nw h2:focus-visible{outline:0}
+.nw-in.busy .nw-s{opacity:.55;pointer-events:none}
+.nw-f{display:grid;gap:12px;width:100%}
+.nw-f fieldset{border:0;margin:0;padding:0;min-width:0}
+.nw-f legend,.nw-l{padding:0;margin:0 auto;font:400 15px/1.4 var(--sans);color:#5e4a3f}
+.nw-stars{display:flex;flex-direction:row-reverse;justify-content:center;gap:2px;margin-top:8px}
+.nw-stars input{position:absolute;opacity:0;width:1px;height:1px}
+.nw-stars label{display:grid;place-items:center;width:54px;height:48px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nw-stars svg{width:42px;fill:#fff8ee;stroke:#a5874a;stroke-width:1.3;transition:fill .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.nw-stars span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.nw-stars input:checked~label svg,.nw-stars label:hover svg,.nw-stars label:hover~label svg{fill:#d79a8e;stroke:#8f5145}
+.nw-stars input:checked+label svg{transform:scale(1.12)}
+.nw-stars input:focus-visible+label{outline:2px solid #7f6323}
+.nw-f textarea{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #b99b57;border-radius:12px;background:#fffdf9;color:#2e2017;font:400 16px/1.45 var(--sans);resize:vertical}
+.nw-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nw-two .nw-go{padding:0 8px;letter-spacing:.06em}
+.nw-band{display:flex;align-items:center;justify-content:center;gap:12px 22px;flex-wrap:wrap;padding:20px max(4vw,18px);background:#fbf4e8;border-top:1px solid #d9c497;text-align:center}
+.nw-band p{margin:0;font:400 18px/1.4 var(--serif);color:#4a3728;text-wrap:balance}
+.nw-band b{font-weight:600}
+.nw-band .nw-go{width:auto;min-height:44px}
+.nw-band .nw-mark svg{width:36px}
+@media (max-width:520px){.nw-band{padding-block:24px}.nw-band .nw-go{width:100%;max-width:320px}}
+@media (prefers-reduced-motion:reduce){.nw[open]{animation:none}.nw-stars svg{transition:none}}
+.nw-msg:empty{min-height:0;margin:-13px 0 0}

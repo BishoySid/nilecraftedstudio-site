@@ -114,7 +114,8 @@
     who.hidden=false;
   }
   var cfg=window.NILE_FIREBASE||{};
-  var configured = !!(cfg.apiKey && !/^PASTE/.test(cfg.apiKey) && cfg.appId && !/^PASTE/.test(cfg.appId));
+  var op=window.NILE_OPENING||{};
+  var configured = Date.now() < Date.parse(op.until||0) && !!(cfg.apiKey && !/^PASTE/.test(cfg.apiKey) && cfg.appId && !/^PASTE/.test(cfg.appId));
   function initAuth(){
     if(authOk || !configured || !window.NileAuth) return;
     try{
@@ -127,8 +128,13 @@
     pendingAt=[x,y]; gateMsg.textContent=''; gate.hidden=false;
     requestAnimationFrame(function(){ gate.classList.add('in'); });
     if(!RM) burst(x,y,24);
-    setTimeout(function(){ document.getElementById('signApple').focus({preventScroll:true}); },60);
+    setTimeout(function(){ document.getElementById(op.apple===false?'signGoogle':'signApple').focus({preventScroll:true}); },60);
   }
+  // signing in is optional: skipping opens the book just the same, and is remembered so nobody is asked twice
+  function skipped(){ try{ return localStorage.getItem('ncs-guest')==='later'; }catch(e){ return false; } }
+  function remember(v){ try{ localStorage.setItem('ncs-guest',v); }catch(e){} }
+  function skip(){ remember('later'); closeGate(); var at=pendingAt||[innerWidth/2,innerHeight/2]; setTimeout(function(){ openBook(at[0],at[1]); },250); }
+  if(op.apple===false) document.getElementById('signApple').hidden=true;
   function closeGate(){
     gate.classList.remove('in'); setTimeout(function(){ gate.hidden=true; },300);
     document.getElementById('openBtn').focus({preventScroll:true});
@@ -137,7 +143,7 @@
     if(!authOk){ gateMsg.textContent = configured ? 'Sign-in couldn’t load. Check your connection and try again.' : 'Sign-in is not switched on yet. Please check back soon.'; return; }
     gate.classList.add('busy'); gateMsg.textContent='Opening '+(which==='apple'?'Apple':'Google')+' sign-in…';
     NileAuth.signIn(which).then(function(u){
-      user=u; showWho(); gate.classList.remove('busy'); closeGate();
+      user=u; remember('in'); showWho(); gate.classList.remove('busy'); closeGate();
       var at=pendingAt||[innerWidth/2,innerHeight/2]; setTimeout(function(){ openBook(at[0],at[1]); },250);
     },function(err){
       gate.classList.remove('busy');
@@ -152,24 +158,24 @@
   }
   document.getElementById('signApple').addEventListener('click',function(){ signIn('apple'); });
   document.getElementById('signGoogle').addEventListener('click',function(){ signIn('google'); });
-  document.getElementById('gateClose').addEventListener('click',closeGate);
+  document.getElementById('gateClose').addEventListener('click',skip);
   gate.addEventListener('click',function(e){ if(e.target===gate) closeGate(); });
   gate.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.stopPropagation(); closeGate(); } });
   document.getElementById('signOut').addEventListener('click',function(){
-    NileAuth.signOut().then(function(){ user=null; showWho(); closeBook(); });
+    NileAuth.signOut().then(function(){ user=null; remember('later'); showWho(); closeBook(); });
   });
 
   document.getElementById('openBtn').addEventListener('click',function(e){
     var r=book.getBoundingClientRect(), x=e.clientX||r.left+r.width*.75, y=e.clientY||r.top+r.height/2;
     // Until the Firebase settings are pasted in, the book opens without sign-in.
-    if(user || !configured) openBook(x,y); else openGate(x,y);
+    if(user || !configured || skipped()) openBook(x,y); else openGate(x,y);
   });
   // arriving from the book on the home page (storybook.html#open): carry on opening it
   if(location.hash==='#open'){
     try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
     var autoOpen=function(){
       var r=book.getBoundingClientRect(), x=r.left+r.width*.75, y=r.top+r.height/2;
-      if(!configured){ openBook(x,y); return; }
+      if(!configured || skipped()){ openBook(x,y); return; }
       var done=false, decide=function(u){ if(done) return; done=true; if(u){ user=u; showWho(); openBook(x,y); } else openGate(x,y); };
       var ask=function(){ if(authOk) NileAuth.ready().then(decide,function(){ decide(null); }); };
       if(authOk) ask(); else window.addEventListener('nile-auth-ready',function(){ setTimeout(ask,0); },{once:true});

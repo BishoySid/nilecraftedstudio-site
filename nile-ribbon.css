@@ -1,0 +1,47 @@
+/* nile-ribbon.css · the ribbon cutting (nile-ribbon.js) */
+.rb{position:fixed;inset:0;z-index:2000;overflow:hidden;color:#fff3dc;text-align:center;touch-action:none;animation:rb-in .6s ease both;-webkit-user-select:none;user-select:none}
+@keyframes rb-in{from{opacity:0}}
+.rb-cur{position:absolute;top:0;bottom:0;width:calc(50% + 3px);background:
+  linear-gradient(180deg,rgba(20,3,10,.42),transparent 26%,transparent 52%,rgba(12,3,8,.62)),
+  linear-gradient(90deg,rgba(12,3,8,.45),transparent 55%),
+  url(rb-velvet.webp?v=20261230) 100% 0/max(520px,58vh) 100% repeat-x #4a1429;
+  box-shadow:0 0 60px rgba(0,0,0,.6);transition:transform 2.6s cubic-bezier(.6,.02,.2,1)}
+.rb-cur.l{left:0}
+.rb-cur.r{right:0;transform:scaleX(-1)}
+/* the gold edge starts below the greeting, so no line runs through the words */
+.rb-cur::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,#8a6230,#f1ddad 45%,#9d7f39);-webkit-mask:linear-gradient(transparent 38%,#000 46%,#000 80%,transparent 88%);mask:linear-gradient(transparent 38%,#000 46%,#000 80%,transparent 88%);transition:-webkit-mask .6s,mask .6s}
+.rb.cut .rb-cur::after{-webkit-mask:none;mask:none}
+.rb.cut .rb-cur.l{transform:translateX(-125%) skewX(6deg)}
+.rb.cut .rb-cur.r{transform:translateX(125%) skewX(-6deg) scaleX(-1)}
+.rb-val{position:absolute;left:0;right:0;top:0;height:clamp(46px,8vh,84px);background:linear-gradient(180deg,rgba(20,3,10,.25),rgba(20,3,10,.05) 60%,rgba(20,3,10,.45)),url(rb-velvet.webp?v=20261230) 50% 0/max(380px,42vh) 300% repeat-x #5a1a33;border-bottom:5px solid #c6a65a;box-shadow:0 10px 30px rgba(0,0,0,.45);transition:transform 1.6s cubic-bezier(.6,.02,.2,1) .7s}
+.rb-val::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;margin-top:5px;background:repeating-linear-gradient(90deg,#e7cd8e 0 2px,#a8853c 2px 4px,transparent 4px 6px)}
+.rb.cut .rb-val{transform:translateY(-140%)}
+.rb canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity 1s}
+.rb canvas.on{opacity:1}
+.rb-top{position:absolute;left:0;right:0;top:clamp(74px,15vh,170px);padding:0 20px;transition:opacity .6s,transform .8s}
+.rb-eye{margin:0 0 8px;font:500 12px/1.3 var(--sans,Jost),sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f1ddad}
+.rb h2{margin:0;font:400 clamp(48px,11.5vw,104px)/1.05 'Pinyon Script',cursive;color:#ffe9b4;text-shadow:0 0 26px rgba(255,205,120,.55),0 2px 3px rgba(40,10,20,.6);outline:0;padding:.06em .1em;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 0 0/230% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 0 0/230% 100% no-repeat;animation:rb-write 2.4s .5s cubic-bezier(.4,.1,.4,1) both}
+@keyframes rb-write{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+.rb-sub{margin:10px 0 0;font:400 clamp(20px,2.6vw,27px)/1.35 var(--serif,'Cormorant Garamond'),serif;color:#fff3dc;text-wrap:balance;animation:rb-in 1s 2s both}
+.rb.cut .rb-top{opacity:0;transform:translateY(-24px);pointer-events:none}
+.rb-sc{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
+.rb-sc:active{cursor:grabbing}
+.rb-act{position:absolute;left:0;right:0;bottom:max(26px,calc(env(safe-area-inset-bottom,0px) + 18px));display:grid;justify-items:center;gap:4px;animation:rb-in 1s 2.4s both;transition:opacity .4s}
+.rb.snip .rb-act{animation:none;opacity:0;pointer-events:none}
+.rb-btn{min-height:52px;padding:0 34px;border-radius:999px;border:1px solid #fff0c8;background:linear-gradient(180deg,#f6e2ac,#c6a65a);color:#3a1a14;font:500 14px/1 var(--sans,Jost),sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 26px -10px rgba(0,0,0,.6)}
+.rb-later{min-height:44px;padding:0 14px;border:0;background:none;color:#f1ddad;font:italic 500 17px/1 var(--serif,'Cormorant Garamond'),serif;cursor:pointer}
+.rb :focus-visible{outline:3px solid #fff3dc;outline-offset:4px}
+.rb h2:focus-visible{outline:0}
+.rb-card{position:absolute;left:50%;top:50%;width:min(480px,calc(100vw - 36px));max-height:calc(100dvh - 36px);overflow:auto;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:12px;padding:38px 24px 30px;background:radial-gradient(120% 80% at 50% 0,#fffaf1,#f7ecdd);color:#3b2a1e;border:1px solid #c6a65a;outline:1px solid #e0cb98;outline-offset:-8px;border-radius:6px;box-shadow:0 30px 80px -10px rgba(40,16,20,.6);animation:rb-card 1s 2.1s cubic-bezier(.2,.9,.3,1.1) both}
+.rb-card[hidden]{display:none}
+@keyframes rb-card{from{opacity:0;transform:translate(-50%,-42%) scale(.94)}}
+.rb-card img{width:min(250px,64vw);height:auto}
+.rb-card h2{animation:none;-webkit-mask:none;mask:none;color:#8a6418;text-shadow:none;font-size:clamp(44px,11vw,62px)}
+.rb-card p{margin:0;font:400 19px/1.4 var(--serif,'Cormorant Garamond'),serif;color:#5e4a3f;text-wrap:balance}
+.rb-card .rb-eye{font:500 12px/1.4 var(--sans,Jost),sans-serif;color:#7f6323;letter-spacing:.18em}
+.rb-card .rb-btn{margin-top:6px}
+.rb-card .rb-btn:focus-visible{outline-color:#7f6323}
+.rb.out{opacity:0;transition:opacity .7s}
+@media (max-height:520px){.rb-top{top:58px}.rb h2{font-size:44px}.rb-eye{display:none}.rb-sub{margin-top:2px;font-size:18px}.rb-act{bottom:8px;grid-auto-flow:column;justify-content:center}.rb-val{height:26px}
+  .rb-card{width:min(560px,calc(100vw - 36px));gap:6px;padding:20px 24px 18px}.rb-card img{width:150px}.rb-card h2{font-size:38px}.rb-card p{font-size:17px}.rb-card .rb-eye{display:block}.rb-card .rb-btn{min-height:46px;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.rb,.rb h2,.rb-sub,.rb-act,.rb-card{animation:none}.rb-cur,.rb-val,.rb canvas{transition:none}}
