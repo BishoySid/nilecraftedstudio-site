@@ -1,8 +1,8 @@
 /* nile-night.css · Dec 13 2026 refresh (home page, loaded last).
    1. "Made with Heart" becomes a slim gold-ruled ribbon; the lotus badge is gone, so the header logo always shows.
    2. The four promises sit in one slim row above Our Story.
-   3. The wedding column is an evening reception: espresso dusk with warm string lights hanging from the top (nile-night.js draws them).
-   4. The storybook lies open in the wedding column with the logo rising out of it (nile-night.js adds the gold dust).
+   3. The wedding column is an evening reception: candlelit plum with draped strings of warm lights (nile-night.js draws them).
+   4. The storybook lies open where the two columns meet; pixie dust writes its words in the air (nile-tale.js).
    5. The shop's logo carries its name, so its text heading is kept for screen readers only. */
 
 /* 1 ─ ribbon */
@@ -25,20 +25,19 @@ body.gl-crest-seen header .brand img{opacity:1!important;width:auto!important;ma
 .ncs-promise .ncs-trust i{font:400 13px/1.3 var(--sans);font-style:normal;color:#6e5644}
 @media (max-width:699px){.ncs-promise .ncs-trust{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px!important;justify-content:stretch}.ncs-promise .ncs-trust b{font-size:10.5px!important;white-space:normal!important}}
 
-/* 3 ─ wedding column at dusk: warm mocha, lighter than night, with string lights hanging from the top */
-#L.gl-col{position:relative;isolation:isolate;background:radial-gradient(110% 55% at 50% 0%,#9b7662 0%,#8a6652 40%,#78574a 75%,#6e5043 100%)!important;color:#f3e6d2}
-#L .wn-lights{position:absolute;left:0;right:0;top:0;height:clamp(100px,9vw,135px);width:100%;z-index:0;pointer-events:none}
+/* 3 ─ wedding column by candlelight: the chocolate plum of the founder panel and the storybook, under draped lights */
+:root{--plum:radial-gradient(100% 50% at 50% 26%,#573439 0%,#4c2c31 40%,#3f242a 72%,#341d22 100%);--hang:clamp(146px,9.8vw,162px)}
+#L.gl-col{position:relative;isolation:isolate;background:var(--plum)!important;color:#f3e6d2}
+#L .wn-lights{position:absolute;right:0;top:0;height:calc(var(--hang) + 16px);width:calc(100% + max(0px,(100vw - var(--gl-max))/2));clip-path:inset(-2px 0 -60px -20px);z-index:0;pointer-events:none}
 #L .wn-lights .b{animation:wn-tw 3.4s ease-in-out infinite}
-#L .wn-lights .s{animation:wn-sway 7s ease-in-out infinite}
-@keyframes wn-sway{0%,100%{transform:rotate(-.6deg)}50%{transform:rotate(.6deg)}}
 @keyframes wn-tw{0%,100%{opacity:1}50%{opacity:.68}}
 #L>.gl-block{position:relative;z-index:1}
-#L .gl-head{padding-top:clamp(70px,7vw,110px)}
+#L .gl-head{padding-top:var(--hang)}
 #L .gl-head .eyebrow{color:#f3dc9f!important}
 #L .gl-head h2,#L .gl-head h3{color:#fff6e8!important}
 #L .gl-head h2 em{color:#f6d2c6!important}
 #L .gl-head .gl-sub{color:#f1e2cf!important}
-#L .wc-stage{background:radial-gradient(ellipse at 50% 52%,rgba(255,240,215,.22),rgba(255,236,205,.07) 70%)!important;border-color:rgba(243,220,159,.45)!important;box-shadow:inset 0 1px 0 rgba(255,246,230,.18),0 18px 40px -30px rgba(40,24,16,.7)!important}
+#L .wc-stage{background:linear-gradient(180deg,rgba(255,214,170,.07),rgba(255,214,170,.025))!important;border-color:rgba(231,201,136,.42)!important;box-shadow:inset 0 1px 0 rgba(255,240,215,.12),0 24px 50px -34px #000!important}
 #L .wc-s1 .ncs-wed-crest b,#L .wc-s1 .ncs-wed-crest span{color:#f6e0a6!important}
 #L .wc-s1 .ncs-wed-crest img{filter:drop-shadow(0 0 14px rgba(255,224,170,.35))}
 #L .wc-s1 .wc-lead{color:#fff3e2!important}
@@ -47,44 +46,49 @@ body.gl-crest-seen header .brand img{opacity:1!important;width:auto!important;ma
 #L .wc-s1 .ncs-quiet{color:#f1e2cf!important}
 #L .wc-s1 .ncs-quiet a{color:#fbe6b0!important;border-bottom-color:#e0c37a!important}
 #L :focus-visible{outline-color:#fbe6b0}
-@media (prefers-reduced-motion:reduce){#L .wn-lights .b,#L .wn-lights .s{animation:none}}
+@media (prefers-reduced-motion:reduce){#L .wn-lights .b{animation:none}}
 
-/* 4 ─ the open storybook at the foot of the gold divider, where the two columns meet, its logo floating above it */
-/* Proportions (Dec 13 2026): the book's width --bw scales with the screen; everything around it is set from it.
-   Stage height H = .768·bw. The space under the cards is .653·bw, so the card area : book area ≈ φ² (2.6) on desktop.
-   The floating boat sits at 20% of the stage, which puts it exactly on the cards' bottom edge at every size. */
-:root{--bw:clamp(240px,19vw,400px)}
+/* 4 ─ the open storybook at the foot of the gold divider, where the two columns meet (Dec 30 2026: enchanted) */
+/* No logo floats over it any more: pixie dust pours out of the pages and writes "Explore the Portfolio" in the air
+   (nile-tale.js draws the dust and the words on .wn-dust). --bw is the book's width; everything around it is set from it. */
+:root{--bw:clamp(250px,20vw,420px);--under:calc(var(--bw)*.98)}
 .gl-first{position:relative;padding-bottom:0!important;overflow-x:clip}
-body[data-layout="c"] .gl-first>.gl-col{padding-bottom:calc(var(--bw)*.653)!important}
-.wn-book{position:absolute;left:50%;bottom:calc(var(--bw)*.038);transform:translateX(-50%);z-index:6;display:block;width:var(--bw);text-decoration:none;color:inherit;border-radius:18px}
-.wn-stage{position:relative;display:block;aspect-ratio:560/430}
-.wn-dust{position:absolute;inset:-10% -20% 0;width:140%;height:110%;z-index:3;pointer-events:none}
-.wn-svg{position:absolute;left:0;bottom:0;width:100%;z-index:2;filter:drop-shadow(0 10px 14px rgba(40,24,16,.35))}
-.wn-beam{position:absolute;left:50%;bottom:22%;width:70%;height:64%;transform:translateX(-50%);z-index:1;background:linear-gradient(to top,rgba(255,226,160,.5),rgba(255,226,160,.1) 60%,rgba(255,226,160,0));clip-path:polygon(44% 100%,56% 100%,100% 0,0 0);-webkit-mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
-.wn-halo{position:absolute;left:50%;top:20%;width:120%;aspect-ratio:2/1;transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,205,.75),rgba(255,214,150,.28) 50%,rgba(255,200,130,0));animation:wn-pulse 4.6s ease-in-out infinite}
-.wn-float{position:absolute;left:50%;top:20%;transform:translate(-50%,-50%);z-index:7;display:flex;justify-content:center;width:92%;animation:wn-bob 4.6s ease-in-out infinite}
-.wn-float img{width:100%;height:auto;filter:drop-shadow(0 0 8px rgba(255,236,190,.9)) drop-shadow(0 0 22px rgba(255,200,120,.45))}
-@keyframes wn-bob{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,-64%)}}
-@keyframes wn-pulse{0%,100%{opacity:.8}50%{opacity:1}}
-.wn-cap{position:absolute;left:50%;bottom:calc(100% - 2px);transform:translateX(-50%);white-space:nowrap;text-align:center;font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fbe6b0;opacity:0;transition:opacity .35s;text-shadow:0 1px 6px rgba(40,24,16,.6)}
-.wn-cap em{display:block;font:italic 500 19px/1.1 var(--serif);letter-spacing:.01em;text-transform:none;color:#fff6e8;margin-bottom:4px}
-.wn-book:hover .wn-cap,.wn-book:focus-visible .wn-cap{opacity:1}
-.wn-float,.wn-halo{transition:scale .7s cubic-bezier(.2,.8,.2,1)}
-.wn-book:hover .wn-float{scale:1.04}
-.wn-book.wn-go .wn-float{scale:1.12}.wn-book.wn-go .wn-halo{scale:1.5}
+body[data-layout="c"] .gl-first>.gl-col{padding-bottom:var(--under)!important}
+.wn-book{position:absolute;left:50%;bottom:calc(var(--bw)*.03);transform:translateX(-50%);z-index:6;display:block;width:var(--bw);text-decoration:none;color:inherit;border-radius:18px;-webkit-tap-highlight-color:transparent}
+.wn-stage{position:relative;display:block;aspect-ratio:560/520}
+.wn-dust{position:absolute;inset:-8% -26% 0;width:152%;height:108%;z-index:3;pointer-events:none}
+.wn-svg{position:absolute;left:0;bottom:0;width:100%;z-index:2;filter:drop-shadow(0 10px 14px rgba(40,24,16,.35));transition:filter .5s ease-out}
+.wn-halo{position:absolute;left:50%;top:60%;width:125%;aspect-ratio:1.5/1;transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.6),rgba(255,206,130,.2) 50%,rgba(255,200,130,0));animation:wn-pulse 5.2s ease-in-out infinite;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes wn-pulse{0%,100%{opacity:.7}50%{opacity:1}}
+.wn-book:hover .wn-svg,.wn-book.wn-go .wn-svg{filter:brightness(1.07) saturate(1.05) drop-shadow(0 -6px 18px rgba(255,214,150,.5)) drop-shadow(0 10px 14px rgba(40,24,16,.35))}
+.wn-book:hover .wn-halo{scale:1.08}.wn-book.wn-go .wn-halo{scale:1.5}
 .wn-book:focus-visible{outline:2px solid #c6a65a;outline-offset:6px}
-@media (max-width:699px){:root{--bw:min(78vw,300px)}body[data-layout="c"] .gl-first>.gl-col{padding-bottom:calc(var(--bw)*.806 + 56px)!important}.wn-cap{opacity:1}}
-@media (prefers-reduced-motion:reduce){.wn-float,.wn-halo{animation:none}}
+/* if the canvas can't run, the words are still there */
+.wn-words{position:absolute;left:-10%;right:-10%;top:4%;text-align:center;font:400 calc(var(--bw)*.17)/1 'Pinyon Script',cursive;color:#c6a65a;z-index:3}
+.wn-book.wn-live .wn-words{visibility:hidden}
+@media (max-width:699px){:root{--bw:min(80vw,320px);--under:calc(var(--bw)*1.06)}}
+@media (prefers-reduced-motion:reduce){.wn-halo{animation:none}}
+
+/* 4b ─ the wedding side's answer to the shop's gift box: an invitation that opens the gift timeline */
+.wn-invite{position:absolute;left:25%;bottom:calc(var(--bw)*.05);transform:translateX(-50%);z-index:6;width:calc(var(--bw)*.55);text-decoration:none;color:inherit;border-radius:14px}
+.wn-invite svg{display:block;width:100%;height:auto;overflow:visible}
+.wi-cap{display:block;text-align:center;white-space:nowrap;font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fbe6b0;margin:0 -40% 2px}
+.wi-cap em{display:block;font:italic 500 19px/1.1 var(--serif);letter-spacing:.01em;text-transform:none;color:#fff6e8;margin-bottom:4px}
+.wi-card{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+.wn-invite:hover .wi-card,.wn-invite:focus-visible .wi-card{transform:translateY(-13px)}
+.wn-invite:focus-visible{outline:2px solid #fbe6b0;outline-offset:6px}
+@media (max-width:699px){.wn-invite{display:none}}
+@media (prefers-reduced-motion:reduce){.wi-card{transition:none}}
 
 /* 5 ─ shop: the logo now says "Nile Crafted Studio Shop" */
 /* the heading ("Made for every occasion") balances "Wedding gift planning", so both cards start on the same line */
 #shop .gl-head{padding-top:clamp(70px,7vw,110px)}
 #shop .ncs-shop-crest img{height:clamp(96px,9vw,124px)!important}
 @media (max-width:699px){#L .gl-head,#shop .gl-head{padding-top:clamp(64px,18vw,90px)}#shop .gl-head{padding-top:8px}#shop .ncs-shop-crest img{height:88px!important}}
-#L .wn-lights.wn-off .b,#L .wn-lights.wn-off .s{animation-play-state:paused}
+#L .wn-lights.wn-off .b{animation-play-state:paused}
 @media (max-width:699px){#L.gl-col{padding-top:78px!important}}
-/* the gold divider fades out just above the floating logo, so the book's light takes over */
-body[data-layout="c"] .gl-first>.gl-line{-webkit-mask:linear-gradient(to bottom,#000 calc(100% - var(--bw)*.653 - 90px),transparent calc(100% - var(--bw)*.653 - 10px));mask:linear-gradient(to bottom,#000 calc(100% - var(--bw)*.653 - 90px),transparent calc(100% - var(--bw)*.653 - 10px))}
+/* the gold divider fades out just above the golden words, so the book's light takes over */
+body[data-layout="c"] .gl-first>.gl-line{-webkit-mask:linear-gradient(to bottom,#000 calc(100% - var(--under) - 90px),transparent calc(100% - var(--under) - 6px));mask:linear-gradient(to bottom,#000 calc(100% - var(--under) - 90px),transparent calc(100% - var(--under) - 6px))}
 /* phones show one column at a time: the book belongs to the wedding side only */
 @media (max-width:699px){body:has(#glTabR[aria-selected="true"]) .wn-book{display:none}body[data-layout="c"]:has(#glTabR[aria-selected="true"]) .gl-first>#R{padding-bottom:24px!important}}
 
@@ -171,3 +175,45 @@ circle.wg-ink{fill:#fff}
 .wn-look{position:fixed;inset:0;margin:auto;height:fit-content}
 @media (max-width:520px){.wl-grid{grid-template-columns:1fr}.wn-look .eyebrow{margin-top:34px}}
 @media (prefers-reduced-motion:reduce){.wn-look[open]{animation:none}.wl-grid a{transition:none}}
+
+/* 7 ─ the founder's portrait, lit like a painting in a gallery (Dec 30 2026) */
+.gl-block .founder-portrait{gap:0}
+.gl-block .founder-portrait::before{inset:-30% -30% 20%;background:radial-gradient(closest-side,rgba(255,226,160,.4),rgba(255,214,140,.14) 55%,transparent)}
+.gl-block .founder-frame{position:relative;box-shadow:0 30px 50px -22px rgba(0,0,0,.75),0 0 0 1px rgba(90,60,30,.6),inset 0 0 0 1px rgba(255,246,214,.5)}
+.gl-block .founder-frame>div>div{position:relative}
+.gl-block .founder-frame>div>div::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 48% at 50% 0,rgba(255,236,190,.22),transparent)}
+.gl-block .founder-plaque{margin-top:-13px;position:relative;z-index:2;border:1px solid #8a6a2c;border-radius:2px}
+/* tablets: the painting gets the room it deserves instead of leaving the space below empty */
+@media (min-width:700px) and (max-width:1099px){
+ .gl-block .founder{grid-template-columns:minmax(0,1fr);justify-items:center}
+ .gl-block .founder-portrait{width:min(74%,300px)}
+ .gl-block .founder>.gl-more{width:100%}
+}
+
+/* 8 ─ pieces from the studio, clipped to a gold wire across from the string lights (phones: a row above the two tabs) */
+.ncs-work{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;position:relative}
+.ncs-work a{display:block;text-decoration:none;color:#3b2a1e;text-align:center}
+.ncs-work img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ncs-work span{display:block;font:500 12px/1.25 var(--sans);letter-spacing:.04em;margin-top:6px}
+.ncs-work b{display:block;font:italic 500 15px/1.2 var(--serif);color:#7f6323}
+.ncs-work a:focus-visible{outline:2px solid #7f6323;outline-offset:3px;border-radius:4px}
+@media (min-width:700px){
+  #R .ncs-work{height:var(--hang);gap:0 clamp(10px,1.2vw,20px);padding-top:12px;align-content:start;z-index:1}
+  #R .ncs-work::before{content:"";position:absolute;left:calc(-1*clamp(18px,2.6vw,36px));right:-60px;top:0;height:30px;border:solid #b8923e;border-width:0 0 1.2px;border-radius:0 0 50% 50%/0 0 100% 100%;transform:translateY(-16px)}
+  .ncs-work li{position:relative}
+  .ncs-work li:nth-child(1){transform:translateY(-3px) rotate(-1.6deg)}.ncs-work li:nth-child(2){transform:translateY(1px) rotate(1deg)}.ncs-work li:nth-child(3){transform:translateY(1px) rotate(-.9deg)}.ncs-work li:nth-child(4){transform:translateY(-3px) rotate(1.7deg)}
+  .ncs-work li::before{content:"";position:absolute;left:50%;top:-6px;width:7px;height:17px;margin-left:-3.5px;border-radius:2px;background:linear-gradient(90deg,#a67f33,#f3dc9f 45%,#a67f33);box-shadow:0 2px 3px rgba(70,40,20,.35);z-index:1}
+  .ncs-work img{border:5px solid #fffdf8;box-shadow:0 1px 0 #e6d6bd,0 10px 18px -10px rgba(70,40,24,.55);transition:transform .3s}
+  .ncs-work a:hover img{transform:translateY(-2px)}
+  body[data-layout="c"] .gl-first:not(:has(.wc-stage.wc-open)) #R #shop{height:calc(100% - var(--hang))!important}
+  #R #shop .gl-head,#shop .gl-head{padding-top:0!important;min-height:0!important}
+}
+@media (min-width:700px) and (max-width:1020px){.ncs-work{grid-template-columns:repeat(3,minmax(0,1fr))}.ncs-work li:nth-child(4){display:none}.ncs-work span{font-size:11px;letter-spacing:0}}
+@media (max-width:699px){:root{--hang:clamp(96px,27vw,128px)}.ncs-work{gap:8px;padding:9px 14px 10px;background:#fbf7f1}.ncs-work img{border-radius:8px}.ncs-work span{font-size:11px;letter-spacing:0;margin-top:4px;white-space:nowrap}.ncs-work b{font-size:14px}}
+
+/* 9 ─ calm: only the lights twinkle and the candle in the carriage glows. The rest waits for a pointer or a keyboard. */
+.wc-cimg .spin,.wc-cimg .bob,.wc-cimg .rib,.wc-cimg .heart{animation-play-state:paused}
+.wc-cbtn:hover .wc-cimg *,.wc-cbtn:focus-visible .wc-cimg *{animation-play-state:running}
+.wc-cimg .spark{animation:none;opacity:.75;transform:scale(.7)}
+.wc-hint,.wn-halo,#shop .cats.ncs-fun .cat img,.wg-lid,.wg-conf b{animation:none!important}
+.wc-cimg .aura{animation-duration:5.5s}
