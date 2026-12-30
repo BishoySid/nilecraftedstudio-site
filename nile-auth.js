@@ -1,11 +1,12 @@
-// nile-auth.js · Apple / Google sign-in for the Crafted Tales storybook, and the visitor list.
+// nile-auth.js · Apple / Google sign-in, the visitor list and feedback (home page and storybook).
 // Firebase itself loads from Google's CDN (www.gstatic.com); this file only wires it up.
+// What each signed-in visitor may read and write is decided by the Firestore rules, not by this file.
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
 import {
-  getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, onAuthStateChanged, signOut
+  getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, onAuthStateChanged, signOut, connectAuthEmulator
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import {
-  getFirestore, doc, getDoc, setDoc, serverTimestamp, increment
+  getFirestore, doc, getDoc, setDoc, addDoc, collection, serverTimestamp, increment, connectFirestoreEmulator
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js';
 
 let auth, db;
@@ -17,15 +18,15 @@ function providerName(user) {
 
 async function record(user, appleName) {
   if (!db) return;
-  const ref = doc(db, 'storybook_visitors', user.uid);
-  const name = user.displayName || appleName || '';
+  const ref = doc(db, 'visitors', user.uid);
+  const name = (user.displayName || appleName || '').slice(0, 120);
   try {
     const snap = await getDoc(ref).catch(() => null);
-    const data = { email: user.email || '', provider: providerName(user), lastSeen: serverTimestamp(), visits: increment(1) };
+    const data = { email: user.email || '', provider: providerName(user), lastSeen: serverTimestamp(), visits: increment(1), page: location.pathname.slice(0, 80) };
     if (name) data.name = name;
     if (!snap || !snap.exists()) data.firstSeen = serverTimestamp();
     await setDoc(ref, data, { merge: true });
-  } catch (e) { /* the book still opens if saving fails */ }
+  } catch (e) { /* the site works the same if saving fails */ }
 }
 
 window.NileAuth = {
@@ -33,6 +34,11 @@ window.NileAuth = {
     const app = initializeApp(config);
     auth = getAuth(app);
     db = getFirestore(app);
+    // only for tests on this computer; the live site never has these two settings
+    if (config.testAuth && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+      connectAuthEmulator(auth, config.testAuth, { disableWarnings: true });
+      connectFirestoreEmulator(db, '127.0.0.1', config.testDb);
+    }
   },
   // resolves once, with the signed-in user or null, when the page loads
   ready() {
@@ -57,7 +63,20 @@ window.NileAuth = {
     await record(result.user, appleName);
     return result.user;
   },
-  visit(user) { return record(user, ''); },
+  // count a returning visitor once per browser visit, not once per page
+  visit(user) {
+    try { if (sessionStorage.getItem('ncs-counted')) return Promise.resolve(); sessionStorage.setItem('ncs-counted', '1'); } catch (e) {}
+    return record(user, '');
+  },
+  // true when this person is on the studio's private list of hosts
+  async isHost(user) {
+    if (!db || !user || !user.email) return false;
+    try { const s = await getDoc(doc(db, 'hosts', user.email.toLowerCase())); return s.exists() && s.data().ribbon === true; } catch (e) { return false; }
+  },
+  // throws if it could not be saved, so the form can offer email instead
+  async feedback(user, f) {
+    await addDoc(collection(db, 'feedback'), { uid: user.uid, email: user.email || '', name: (f.name || user.displayName || '').slice(0, 120), stars: f.stars, text: f.text.slice(0, 2000), page: location.pathname.slice(0, 80), at: serverTimestamp() });
+  },
   signOut() { return signOut(auth); }
 };
 window.dispatchEvent(new Event('nile-auth-ready'));
