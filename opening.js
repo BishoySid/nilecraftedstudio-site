@@ -176,7 +176,8 @@
     fetch(url.slice(0, url.indexOf('/site/door')) + ':commit', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ writes: [
       { update: { name: root + '/cuts/door', fields: { key: { stringValue: door.key() } } }, currentDocument: { exists: false } },
       { update: { name: root + '/site/door', fields: { open: { booleanValue: true } } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }
-    ] }) }).then(function (r) { if (!r.ok) throw r.status; return check(); }).then(function () { if (!open) throw 0; }).catch(function () {
+    ] }) }).catch(function () {}).then(check).then(function () { // a refusal can also mean it is already open, so look before saying it failed
+      if (open) return;
       $('sub').textContent = 'That didn’t go through. You can open it on GitHub: change false to true, then save.';
       var a = el('a', 'btn gold', 'Open it on GitHub'); a.href = 'https://github.com/BishoySid/nilecraftedstudio-site/edit/main/door.json';
       $('enter').append(a, el('button', 'btn', 'Back', function () { phase = ''; read(); }));
