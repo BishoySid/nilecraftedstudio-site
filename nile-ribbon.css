@@ -9,7 +9,7 @@
 .rb-cur.l{left:0}
 .rb-cur.r{right:0;transform:scaleX(-1)}
 /* the gold edge starts below the greeting, so no line runs through the words */
-.rb-cur::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,#8a6230,#f1ddad 45%,#9d7f39);-webkit-mask:linear-gradient(transparent 38%,#000 46%,#000 80%,transparent 88%);mask:linear-gradient(transparent 38%,#000 46%,#000 80%,transparent 88%);transition:-webkit-mask .6s,mask .6s}
+.rb-cur::after{content:"";position:absolute;right:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,#8a6230,#f1ddad 45%,#9d7f39);-webkit-mask:linear-gradient(transparent var(--seam,42%),#000 calc(var(--seam,42%) + 7%),#000 80%,transparent 88%);mask:linear-gradient(transparent var(--seam,42%),#000 calc(var(--seam,42%) + 7%),#000 80%,transparent 88%);transition:-webkit-mask .6s,mask .6s}
 .rb.cut .rb-cur::after{-webkit-mask:none;mask:none}
 .rb.cut .rb-cur.l{transform:translateX(-125%) skewX(6deg)}
 .rb.cut .rb-cur.r{transform:translateX(125%) skewX(-6deg) scaleX(-1)}
@@ -20,9 +20,10 @@
 .rb canvas.on{opacity:1}
 .rb-top{position:absolute;left:0;right:0;top:clamp(74px,15vh,170px);padding:0 20px;transition:opacity .6s,transform .8s}
 .rb-eye{margin:0 0 8px;font:500 12px/1.3 var(--sans,Jost),sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#f1ddad}
-.rb h2{margin:0;font:400 clamp(48px,11.5vw,104px)/1.05 'Pinyon Script',cursive;color:#ffe9b4;text-shadow:0 0 26px rgba(255,205,120,.55),0 2px 3px rgba(40,10,20,.6);outline:0;padding:.06em .1em;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 0 0/230% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 0 0/230% 100% no-repeat;animation:rb-write 2.4s .5s cubic-bezier(.4,.1,.4,1) both}
+.rb h2{margin:0;font:400 clamp(48px,11.5vw,104px)/1.05 'Pinyon Script',cursive;color:#ffe9b4;text-shadow:0 0 26px rgba(255,205,120,.55),0 2px 3px rgba(40,10,20,.6);outline:0;padding:.12em .3em .5em;margin:0 -.25em -.42em;-webkit-mask:linear-gradient(90deg,#000 45%,transparent 55%) 0 0/230% 100% no-repeat;mask:linear-gradient(90deg,#000 45%,transparent 55%) 0 0/230% 100% no-repeat;animation:rb-write 2.4s .5s cubic-bezier(.4,.1,.4,1) both}
 @keyframes rb-write{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
 .rb-sub{margin:10px 0 0;font:400 clamp(20px,2.6vw,27px)/1.35 var(--serif,'Cormorant Garamond'),serif;color:#fff3dc;text-wrap:balance;animation:rb-in 1s 2s both}
+.rb.snip .rb-top{opacity:0}
 .rb.cut .rb-top{opacity:0;transform:translateY(-24px);pointer-events:none}
 .rb-sc{position:absolute;left:0;top:0;cursor:grab;touch-action:none;will-change:transform}
 .rb-sc:active{cursor:grabbing}
@@ -36,7 +37,7 @@
 .rb-card[hidden]{display:none}
 @keyframes rb-card{from{opacity:0;transform:translate(-50%,-42%) scale(.94)}}
 .rb-card img{width:min(250px,64vw);height:auto}
-.rb-card h2{animation:none;-webkit-mask:none;mask:none;color:#8a6418;text-shadow:none;font-size:clamp(44px,11vw,62px)}
+.rb-card h2{animation:none;padding:.06em .1em;margin:0;-webkit-mask:none;mask:none;color:#8a6418;text-shadow:none;font-size:clamp(44px,11vw,62px)}
 .rb-card p{margin:0;font:400 19px/1.4 var(--serif,'Cormorant Garamond'),serif;color:#5e4a3f;text-wrap:balance}
 .rb-card .rb-eye{font:500 12px/1.4 var(--sans,Jost),sans-serif;color:#7f6323;letter-spacing:.18em}
 .rb-card .rb-btn{margin-top:6px}
