@@ -208,7 +208,7 @@
     a.forEach(function (v, i) { v = v ? (1 - v % 1) % 1 : 0; turn(i, +(v * 360 * k).toFixed(3)); });
   }
   function movement() {
-    var s = watch.train / 5 % 60, x = watch.x * 360 / TAU, k = watch.busy ? Math.max(-1, Math.min(1, watch.x * watch.dir / watch.lift)) : -1;
+    var s = watch.train / 5 % 420, x = watch.x * 360 / TAU, k = watch.busy ? Math.max(-1, Math.min(1, watch.x * watch.dir / watch.lift)) : -1; // seven minutes: every wheel is back where it began
     set('fourth', s * 6); set('escape', pinion - s * 6 * 100 / 10); set('third', mesh(5 * Q, 28) - s * 6 * 100 / 28);
     set('lever', -watch.dir * k * 5); set('balance', x);
     part.spring.style.transform = 'rotate(' + (x * .45).toFixed(2) + 'deg)scale(' + (1 - x / 3600).toFixed(4) + ')'; // it winds and unwinds
