@@ -48,9 +48,9 @@ function render(){
  const last=G.length-1,seen=opened.includes(G[last].day);
  if(live&&seen&&cur===null)cur=last;
  el('title').textContent=!live?'Something magical opens on New Year’s Eve':t<MIDNIGHT?'We’re open! Count down to midnight with us':'We’re open! Happy New Year';
- el('clock').hidden=el('clockSay').hidden=t>=MIDNIGHT;el('dl').parentNode.hidden=live;el('clockSay').textContent=live?'until 2027':'until our doors open';el('cta').hidden=live;
+ el('clock').hidden=el('clockSay').hidden=t>=MIDNIGHT;el('dl').parentNode.hidden=live;el('cta').hidden=live;
  NY.render(t,live&&seen);
- el('sub').textContent=live?'From Staten Island to the Nile: thank you for counting down with us.':'From Staten Island to the Nile: a new door opens every few days until our doors open for good.';
+ el('sub').textContent=live?'From Staten Island to the Nile: thank you for counting down with us.':'From Staten Island to the Nile: our last door opens December 31, and at midnight the New Year begins.';
  el('doors').innerHTML=G.map((g,i)=>{
   const ready=all||t>=at(g.day),open=ready&&opened.includes(g.day);
   return `<button class="door ${ready?(open?'open':'ready'):'locked'}" data-i="${i}" style="--c:${g.c}" aria-label="Dec ${g.day}: ${open?g.t:ready?'ready to open':'opens '+fmt(at(g.day))}">
@@ -74,7 +74,7 @@ el('doors').addEventListener('click',e=>{
  if(first&&G[i].enter)NY.burst(4);
 });
 let lastDay=-1,was=now();
-function tick(){const n=now(),d=Math.max(0,(n<LAUNCH?LAUNCH:MIDNIGHT)-n),dk=Math.floor((now()-BASE)/DAY);if(lastDay!==-1&&dk!==lastDay)render();lastDay=dk;
+function tick(){const n=now(),d=Math.ceil(Math.max(0,MIDNIGHT-n)/1e3)*1e3,dk=Math.floor((now()-BASE)/DAY);if(lastDay!==-1&&dk!==lastDay)render();lastDay=dk;
  if(was<MIDNIGHT&&n>=MIDNIGHT&&n-was<5e3)NY.burst(14);was=n; // the page was open at midnight
  el('dl').textContent=Math.floor(d/DAY)===1?'day':'days';
  [d/DAY,d/36e5%24,d/6e4%60,d/1e3%60].forEach((n,i)=>el('dhms'[i]).textContent=String(Math.floor(n)).padStart(2,'0'))}
