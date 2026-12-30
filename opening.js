@@ -29,6 +29,8 @@
   }
   function words(x, y, s, size, font, c, extra) { return '<text x="' + x + '" y="' + y + '" font-size="' + size + '" fill="' + c + '" text-anchor="middle" dominant-baseline="central" font-family="' + font + '" ' + (extra || '') + '>' + s + '</text>'; }
   var SERIF = 'Cormorant Garamond,Georgia,serif', CAPS = 'Cinzel,Georgia,serif';
+  // the upper plate, cut along the curve of the logo's boat
+  var WING = 'M199 330C300 384 400 395 500 395S700 384 801 330A346 346 0 0 0 199 330Z';
   var DEFS = '<defs>' +
     '<linearGradient id="g1" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#fffbe6"/><stop offset=".14" stop-color="#ffdf8e"/><stop offset=".34" stop-color="#d9982f"/><stop offset=".5" stop-color="#8a5210"/><stop offset=".62" stop-color="#f3c25c"/><stop offset=".7" stop-color="#fff0bd"/><stop offset=".84" stop-color="#c07f20"/><stop offset="1" stop-color="#5e3407"/></linearGradient>' +
     '<linearGradient id="g3" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5e3407"/><stop offset=".16" stop-color="#d9982f"/><stop offset=".28" stop-color="#fff6d0"/><stop offset=".42" stop-color="#e5ab42"/><stop offset=".6" stop-color="#96590f"/><stop offset=".8" stop-color="#ffd97f"/><stop offset="1" stop-color="#5e3407"/></linearGradient>' +
@@ -37,7 +39,12 @@
     '<radialGradient id="small" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#1f3b78"/><stop offset="1" stop-color="#091534"/></radialGradient>' +
     '<radialGradient id="pit" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#3a2a14"/><stop offset="1" stop-color="#120b06"/></radialGradient>' +
     '<linearGradient id="glass" x1=".1" y1="0" x2=".6" y2=".9"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-    '<clipPath id="hole"><circle cx="500" cy="500" r="88"/></clipPath></defs>';
+    '<linearGradient id="plate" x1=".2" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#2b509c"/><stop offset=".55" stop-color="#173270"/><stop offset="1" stop-color="#0d1f4b"/></linearGradient>' +
+    '<linearGradient id="pearl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#f4e9d6"/><stop offset="1" stop-color="#cdb898"/></linearGradient>' +
+    '<radialGradient id="petal" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#8a5210"/><stop offset=".45" stop-color="#f0b94e"/><stop offset="1" stop-color="#fff3c6"/></radialGradient>' +
+    '<pattern id="grain" width="26" height="22" patternUnits="userSpaceOnUse"><rect width="26" height="22" fill="#060d24"/><g fill="none" stroke="#7f9fe6" stroke-opacity=".17"><circle cx="13" cy="11" r="12"/><circle cx="13" cy="11" r="8"/><circle cx="13" cy="11" r="4"/><circle cx="0" cy="0" r="12"/><circle cx="26" cy="0" r="12"/><circle cx="0" cy="22" r="12"/><circle cx="26" cy="22" r="12"/></g></pattern>' +
+    '<filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>' +
+    '<clipPath id="up"><path d="' + WING + '"/></clipPath></defs>';
 
   function ring(r, w, c) { return '<circle cx="500" cy="500" r="' + r + '" fill="none" stroke="' + c + '" stroke-width="' + w + '"/>'; }
   function knob(a, w, h, top) { // a pusher, or the crown
@@ -55,15 +62,22 @@
   function dial() {
     var s = '', i, a;
     s += ticks(500, 500, 491, 240, 15, 2.2, '#4a2906') + ring(491, 2, '#4a2906') + ring(475, 1.5, '#fff3c4') + ring(461, 3, '#4a2906') + ring(447, 4, '#1f1203');
-    // dial, engine-turned rosette
-    s += '<circle cx="500" cy="500" r="446" fill="url(#face)"/><g fill="none" stroke="#a9c0f2" stroke-opacity=".13" stroke-width="1.1">';
-    for (i = 0; i < 72; i++) { a = i / 72 * TAU; s += '<circle cx="' + f(500 + 150 * Math.cos(a)) + '" cy="' + f(500 + 150 * Math.sin(a)) + '" r="150"/>'; }
-    s += '</g>';
+    // soft shadows the plates throw on the movement
+    s += '<g filter="url(#soft)" fill="none" stroke="#02060f"><circle cx="503" cy="508" r="352" stroke-width="22" opacity=".85"/><path d="' + WING + '" fill="#02060f" stroke="none" opacity=".8" transform="translate(4 11)"/></g>';
+    s += '<g filter="url(#soft)" fill="#02060f" opacity=".75"><circle cx="297" cy="511" r="108"/><circle cx="713" cy="511" r="108"/><circle cx="505" cy="719" r="108"/></g>';
+    // numeral ring
+    s += '<path fill-rule="evenodd" d="M500 54A446 446 0 1 0 500 946 446 446 0 1 0 500 54ZM500 154A346 346 0 1 1 500 846 346 346 0 1 1 500 154Z" fill="url(#face)"/>' + ring(441, 1.6, '#e3bf6e');
+    // logo plate: polished bevel, Nile waves
+    s += '<path d="' + WING + '" fill="url(#plate)"/><g clip-path="url(#up)" fill="none" stroke="#a9c4ff" stroke-opacity=".17" stroke-width="1.3">';
+    for (i = 0; i < 17; i++) { s += '<path d="M' + (150 - i % 2 * 23) + ' ' + (166 + i * 14.5); for (a = 0; a < 17; a++) s += 'q11.5-9 23 0t23 0'; s += '"/>'; }
+    s += '</g><path d="M199 330C300 384 400 395 500 395S700 384 801 330" fill="none" stroke="#4a2906" stroke-width="9"/><path d="M199 330C300 384 400 395 500 395S700 384 801 330" fill="none" stroke="url(#g1)" stroke-width="6.5"/><path d="M200 328C300 381 400 392 500 392S700 381 800 328" fill="none" stroke="#fff6d0" stroke-width="1.4"/>';
+    s += ring(346, 6, '#4a2906') + ring(346, 4, 'url(#g1)');
+    // a stitched line, for the embroidery
+    s += '<circle cx="501" cy="502" r="355" fill="none" stroke="#02060f" stroke-opacity=".6" stroke-width="3.4" stroke-dasharray="11 7.6" stroke-linecap="round"/><circle cx="500" cy="500" r="355" fill="none" stroke="#f3c869" stroke-width="3" stroke-dasharray="11 7.6" stroke-linecap="round"/><circle cx="499.6" cy="499.2" r="355" fill="none" stroke="#fff0bd" stroke-width=".9" stroke-dasharray="8 10.6" stroke-dashoffset="-1"/>';
     // seconds scale, printed in reverse; a gold lotus stands for zero
-    s += '<circle cx="500" cy="500" r="394" fill="none" stroke="#071029" stroke-opacity=".5" stroke-width="96"/>' + ring(346, 1.6, '#e3bf6e') + ring(441, 1.6, '#e3bf6e');
     s += ticks(500, 500, 440, 300, 9, 1.1, '#cbb27a', 5) + ticks(500, 500, 440, 60, 18, 2, '#f0d99a', 5) + ticks(500, 500, 440, 12, 24, 6, '#ffd97f');
-    for (i = 1; i < 12; i++) { a = pol(500, 502, 381, i / 12 * TAU).split(' '); s += words(a[0], a[1], 60 - i * 5, 50, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
-    s += '<g transform="translate(500 458)scale(1.05)" fill="url(#g1)" stroke="#5b3f13" stroke-width="1"><path d="M0-300C-15-318-13-338 0-352 13-338 15-318 0-300Z"/><path d="M0-300C-24-306-34-322-32-340-16-334-4-320 0-300ZM0-300C24-306 34-322 32-340 16-334 4-320 0-300Z"/><path d="M0-298C-28-296-46-306-52-320-32-324-12-314 0-298ZM0-298C28-296 46-306 52-320 32-324 12-314 0-298Z"/></g>';
+    for (i = 1; i < 12; i++) { a = pol(500, 502, 388, i / 12 * TAU).split(' '); s += words(a[0], a[1], 60 - i * 5, 47, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
+    s += '<g transform="translate(500 451)scale(1.05)" fill="url(#g1)" stroke="#5b3f13" stroke-width="1"><path d="M0-300C-15-318-13-338 0-352 13-338 15-318 0-300Z"/><path d="M0-300C-24-306-34-322-32-340-16-334-4-320 0-300ZM0-300C24-306 34-322 32-340 16-334 4-320 0-300Z"/><path d="M0-298C-28-296-46-306-52-320-32-324-12-314 0-298ZM0-298C28-296 46-306 52-320 32-324 12-314 0-298Z"/></g>';
     // signatures
     s += '<image href="/logo-main.webp?v=20261213r" x="306" y="222" width="388" height="110.7"/>';
     s += words(500, 370, 'NEW YORK TIME', 17, CAPS, '#d8c08a', 'letter-spacing="5"');
@@ -77,23 +91,58 @@
     for (i = 1; i < n / step; i++) { p = pol(x, y + 1, 74, i * step / n * TAU).split(' '); s += words(p[0], p[1], n - i * step, 31, SERIF, '#fbe3a4', 'font-weight="600" style="font-variant-numeric:lining-nums"'); }
     s += '<path d="M' + x + ' ' + (y - 90) + 'l7 11-7 11-7-11z" fill="#ffd97f"/>';
     s += '</g><path id="n' + name + '" d="M' + (x - 128) + ' ' + y + 'A128 128 0 0 0 ' + (x + 128) + ' ' + y + '" fill="none"/>'; // named below, clear of the hand
-    return s + '<text font-family="' + CAPS + '" font-size="21" letter-spacing="4" fill="#f0d592" text-anchor="middle"><textPath href="#n' + name + '" startOffset="50%">' + name + '</textPath></text>';
+    return s + '<text font-family="' + CAPS + '" font-size="21" letter-spacing="4" fill="#f0d592" text-anchor="middle"><textPath href="#n' + name + '" startOffset="' + (x < 500 ? 29 : x > 500 ? 71 : 50) + '%">' + name + '</textPath></text>';
   }
   function hand(x, y, len, w) { // a faceted hand with a counterweight
-    return '<g><path d="M' + x + ' ' + (y - len) + 'L' + (x - w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#fff0c4"/><path d="M' + x + ' ' + (y - len) + 'L' + (x + w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#b98836"/><circle cx="' + x + '" cy="' + y + '" r="' + w * 1.35 + '" fill="url(#g1)" stroke="#4d3510" stroke-width="1.4"/></g>';
+    return '<g><path d="M' + x + ' ' + (y - len) + 'L' + (x - w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#fffdf6"/><path d="M' + x + ' ' + (y - len) + 'L' + (x + w) + ' ' + y + 'L' + x + ' ' + (y + len * .24) + 'Z" fill="#d3c3a6"/><circle cx="' + x + '" cy="' + y + '" r="' + w * 1.35 + '" fill="url(#g1)" stroke="#4d3510" stroke-width="1.4"/></g>';
   }
   var shade = function (body, dx, dy) { return '<g transform="translate(' + dx + ' ' + dy + ')" opacity=".42">' + body.replace(/fill="[^"]*"/g, 'fill="#02060f"').replace(/stroke="[^"]*"/g, 'stroke="none"') + '</g>'; };
 
-  var W = $('watch'), wheels = [
-    ['g', 436, 452, 58, 32, 6, -1], ['g', 562, 446, 46, 26, 5, 1.31], ['g', 566, 548, 40, 20, 5, -1.7]
-  ];
-  var bal = '<circle cx="500" cy="500" r="54" fill="none" stroke="#5d431a" stroke-width="13"/><circle cx="500" cy="500" r="54" fill="none" stroke="url(#br)" stroke-width="10"/><path d="M446 500h108M500 446v108" stroke="url(#br)" stroke-width="7"/><path d="M446 500h108" stroke="#f6dc97" stroke-width="3"/>' +
-    [0, 60, 120, 180, 240, 300].map(function (d) { return '<circle cx="500" cy="439" r="4.5" fill="#f6dc97" stroke="#5d431a" transform="rotate(' + (d + 30) + ' 500 500)"/>'; }).join('');
-  var spring = (function () { var d = 'M500 500'; for (var a = 0; a < TAU * 5; a += .3) d += 'L' + pol(500, 500, 5 + a * .95, a); return '<path d="' + d + '" fill="none" stroke="#7fa0e6" stroke-width="1.5"/>'; })();
-  var needle = '<path d="M496 500L498.4 74h3.2L504 500Z" fill="#f6dfa3"/><path d="M500 74h1.6L504 500H500Z" fill="#a97b2e"/><path d="M498.4 74h3.2l.6 76h-4.4z" fill="#d9849a"/><path d="M497 500h6l2 84h-10z" fill="url(#g1)"/><path d="M500 640C480 622 480 600 500 580 520 600 520 622 500 640Z" fill="url(#g1)" stroke="#5b3f13"/>';
+  /* ---------- the movement ----------
+   * A pocket watch beat, 18,000 an hour: five steps a second. The fourth wheel turns with the seconds hand once a
+   * minute and drives the 15-tooth escape wheel ten times faster, so each beat lets half a tooth pass the lever. */
+  var W = $('watch'), M = 4.546, Q = TAU / 8;
+  var at = function (d, a) { return [500 + d * Math.sin(a), 500 - d * Math.cos(a)]; };
+  var E = at(250, 3 * Q), T = at(290.9, 5 * Q), P = at(174, 3 * Q); // escape wheel, third wheel, lever
+  function mesh(dir, n) { // the starting angle that puts a tooth of an n-tooth wheel into a gap of the 100-tooth one
+    var t = TAU / n; return (dir + Math.PI - t * (.78 - (dir / (TAU / 100) - .28))) * 360 / TAU;
+  }
+  function cog(x, y, n, o) { o.h = 2 * M; o.w = o.w || 1; return gear(x, y, n * M / 2 + .9 * M, n, o); }
+  function shine(x, y, r) { return '<circle cx="' + f(x) + '" cy="' + f(y) + '" r="' + r + '" fill="none" stroke="#fff3c6" stroke-width="1.6" opacity=".75"/>'; }
+  var fourth = cog(500, 500, 100, { f: 'url(#br)', s: 6 }) + shine(500, 500, 205.5) + shine(500, 500, 213);
+  var third = cog(T[0], T[1], 28, { f: 'url(#br)', s: 5 }) + shine(T[0], T[1], 43.5);
+  var pinion = mesh(3 * Q, 10), e0 = pinion * TAU / 360;
+  var escape = (function () {
+    var x = E[0], y = E[1], d = '', t = TAU / 15, lock = 7 * Q - .52 - e0, i, a; // a tooth waits at the lever's first stone
+    for (i = 0; i < 15; i++) { a = lock + i * t; d += (i ? 'L' : 'M') + pol(x, y, 45, a + t * .62) + 'L' + pol(x, y, 60, a + t * .1) + 'L' + pol(x, y, 65, a) + 'L' + pol(x, y, 60, a - t * .02) + 'L' + pol(x, y, 45, a + t * .14); }
+    d += 'Z';
+    for (i = 0; i < 4; i++) { a = i * TAU / 4; d += 'M' + pol(x, y, 37, a + .16) + 'A37 37 0 0 1 ' + pol(x, y, 37, a + TAU / 4 - .16) + 'L' + pol(x, y, 14, a + TAU / 4 - .4) + 'A14 14 0 0 0 ' + pol(x, y, 14, a + .4) + 'Z'; }
+    return '<path fill-rule="evenodd" d="' + d + '" fill="#e9eef8" stroke="#3c4a6b" stroke-width="1.2"/>' + gear(x, y, 5 * M + .9 * M, 10, { f: 'url(#br)', h: 2 * M, s: 0, w: 1 });
+  })();
+  var lever = (function () { // drawn pointing up, then turned towards the balance
+    var x = f(P[0]), y = f(P[1]), g = function (dx, dy) { return f(P[0] + dx) + ' ' + f(P[1] + dy); };
+    return '<g transform="rotate(-45 ' + x + ' ' + y + ')"><path d="M' + g(-5, 0) + 'L' + g(-4, -82) + 'l-6-11 5 0 5 8 5-8 5 0-6 11L' + g(5, 0) + 'Q' + g(26, 8) + ' ' + g(37, 31) + 'L' + g(28, 35) + 'Q' + g(17, 16) + ' ' + g(0, 12) + 'Q' + g(-17, 16) + ' ' + g(-28, 35) + 'L' + g(-37, 31) + 'Q' + g(-26, 8) + ' ' + g(-5, 0) + 'Z" fill="#eef2fa" stroke="#3c4a6b" stroke-width="1.2"/>' +
+      '<path d="M' + g(28, 30) + 'l9-2 1 14-7 1zM' + g(-28, 30) + 'l-9-2-1 14 7 1z" fill="#c63a5c" stroke="#f3a9b8" stroke-width=".8"/><circle cx="' + x + '" cy="' + y + '" r="6" fill="#c63a5c" stroke="url(#br)" stroke-width="3"/></g>';
+  })();
+  var bal = '<circle cx="500" cy="500" r="82" fill="none" stroke="#4a2906" stroke-width="14"/><circle cx="500" cy="500" r="82" fill="none" stroke="url(#g1)" stroke-width="11"/><circle cx="500" cy="500" r="79" fill="none" stroke="#fff3c6" stroke-width="1.3" opacity=".8"/><rect x="422" y="494" width="156" height="12" fill="#4a2906"/><rect x="422" y="495.5" width="156" height="9" fill="url(#br)"/>' +
+    [30, 60, 120, 150, 210, 240, 300, 330].map(function (d) { return '<circle cx="500" cy="411" r="4.6" fill="#ffe9a6" stroke="#4a2906" transform="rotate(' + (d + 90) + ' 500 500)"/>'; }).join('');
+  var spring = (function () { var d = 'M' + pol(500, 500, 12, 0); for (var a = .1; a < TAU * 8; a += .12) d += 'L' + pol(500, 500, 12 + a * 1.12, a); return '<path d="' + d + '" fill="none" stroke="#6f97ee" stroke-width="1.7"/>'; })();
+  // bridges grown like lotus stems: navy steel with a polished gold edge, each holding a jewel in a bud
+  function stem(d, x, y, turn) {
+    return '<g fill="none" stroke-linecap="round"><path d="' + d + '" stroke="#02060f" stroke-width="22" opacity=".5" transform="translate(3 6)"/><path d="' + d + '" stroke="#4a2906" stroke-width="22"/><path d="' + d + '" stroke="url(#g1)" stroke-width="19"/><path d="' + d + '" stroke="#1c3b80" stroke-width="12"/><path d="' + d + '" stroke="#5f86d6" stroke-width="1.6" opacity=".7"/></g>' +
+      '<g transform="translate(' + f(x) + ' ' + f(y) + ')rotate(' + turn + ')" stroke="#4a2906" stroke-width="1.2" fill="url(#g1)"><path d="M0 14C-22 8-27-8-23-20-10-17-3-6 0 14ZM0 14C22 8 27-8 23-20 10-17 3-6 0 14Z"/><path d="M0 14C-13 2-12-18 0-32 12-18 13 2 0 14Z"/></g><circle cx="' + f(x) + '" cy="' + f(y) + '" r="7.5" fill="#c63a5c" stroke="#ffe39a" stroke-width="3"/><circle cx="' + f(x - 2) + '" cy="' + f(y - 2.5) + '" r="2" fill="#fff" opacity=".8"/>';
+  }
+  var bridges = stem('M' + pol(500, 500, 350, 3 * Q + .3) + 'Q' + pol(500, 500, 322, 3 * Q + .1) + ' ' + pol(500, 500, 262, 3 * Q + .01), E[0], E[1], -45) + stem('M' + pol(500, 500, 350, 5 * Q - .32) + 'Q' + pol(500, 500, 335, 5 * Q - .12) + ' ' + pol(500, 500, 300, 5 * Q - .01), T[0], T[1], 45);
+  // the lotus on the centre opens through the last day of the year
+  var PET = '<path d="M500 500C484 484 480 462 500 438 520 462 516 484 500 500Z" fill="url(#petal)" stroke="#6b3f0a" stroke-width="1.1"/><path d="M500 494V452" stroke="#fff6d0" stroke-width="1" opacity=".7"/>';
+  var lotus = [[8, 22.5], [8, 0], [6, 30]].map(function (r, i) { var o = '<g data-l="' + i + '">'; for (var k = 0; k < r[0]; k++) o += '<g transform="rotate(' + (r[1] + k * 360 / r[0]) + ' 500 500)">' + PET + '</g>'; return o + '</g>'; }).join('') + '<circle cx="500" cy="500" r="9" fill="url(#pearl)" stroke="url(#g1)" stroke-width="3"/>';
+  var spin = function (name, x, y, body) { return '<div class="hand" data-m="' + name + '" style="transform-origin:' + f(x / 10) + '% ' + f(y / 10) + '%">' + svg(body) + '</div>'; };
+  var needle = '<path d="M496 500L498.4 74h3.2L504 500Z" fill="#fffdf6"/><path d="M500 74h1.6L504 500H500Z" fill="#d3c3a6"/><path d="M498.4 74h3.2l.6 76h-4.4z" fill="#d9849a"/><path d="M497 500h6l2 84h-10z" fill="url(#g1)"/><path d="M500 640C480 622 480 600 500 580 520 600 520 622 500 640Z" fill="url(#g1)" stroke="#5b3f13"/>';
 
-  W.innerHTML = svg(crown()) + metal(500, 500, 492, 0) + metal(500, 500, 461, 180) + svg(dial()) +
-    metal(500, 500, 97, 40) + svg('<circle cx="500" cy="500" r="89" fill="url(#pit)"/><g clip-path="url(#hole)">' + wheels.map(function (w, i) { return '<g data-w="' + i + '">' + gear(w[1], w[2], w[3], w[4], { f: 'url(#br)', s: w[5], h: 7 }) + '</g>'; }).join('') + spring + '<g id="bal">' + bal + '</g><path d="M400 566Q450 520 500 500T606 470" fill="none" stroke="#6b4c1c" stroke-width="19" stroke-linecap="round"/><path d="M400 565Q450 519 500 499T606 469" fill="none" stroke="url(#br)" stroke-width="15" stroke-linecap="round"/><circle cx="500" cy="500" r="9" fill="#b4546a" stroke="#f3dc9e" stroke-width="3"/></g><circle cx="500" cy="500" r="87" fill="none" stroke="#000a" stroke-width="4"/>') +
+  W.innerHTML = svg(crown()) + metal(500, 500, 492, 0) + metal(500, 500, 461, 180) +
+    svg('<circle cx="500" cy="500" r="446" fill="url(#grain)"/><circle cx="500" cy="500" r="118" fill="#071027"/>' + ring(118, 3, '#c98a2a')) +
+    spin('third', T[0], T[1], third) + spin('fourth', 500, 500, fourth) + svg('<circle cx="500" cy="500" r="104" fill="#071027" stroke="#c98a2a" stroke-width="3"/>') + spin('escape', E[0], E[1], escape) + spin('lever', P[0], P[1], lever) +
+    svg(spring) + spin('balance', 500, 500, bal) + svg(bridges) + svg(dial()) +
     metal(292, 500, 106, 20) + metal(708, 500, 106, 70) + metal(500, 708, 106, 120) + svg(sub(292, 500, 7, 1, 'DAYS', 28) + sub(708, 500, 24, 6, 'HOURS', 24) + sub(500, 708, 60, 15, 'MINUTES', 60)) +
     [[292, 500], [708, 500], [500, 708]].map(function (p, i) {
       var h = hand(p[0], p[1], 78, 8);
@@ -101,7 +150,7 @@
     }).join('') +
     '<div style="transform:translate(.7%,1.1%);opacity:.4"><div class="hand" data-s="3" style="width:100%;height:100%">' + svg(needle.replace(/fill="[^"]*"/g, 'fill="#02060f"').replace(/stroke="[^"]*"/g, '')) + '</div></div>' +
     '<div class="hand" data-h="3">' + svg(needle) + '</div>' +
-    svg('<circle cx="500" cy="500" r="17" fill="url(#g1)" stroke="#4d3510" stroke-width="2"/><circle cx="500" cy="500" r="6" fill="#6b4c1c"/><path d="M500 60A440 440 0 0 0 92 336 700 700 0 0 1 700 108 440 440 0 0 0 500 60Z" fill="url(#glass)"/>') +
+    svg(lotus) + svg('<path d="M500 60A440 440 0 0 0 92 336 700 700 0 0 1 700 108 440 440 0 0 0 500 60Z" fill="url(#glass)"/>') +
     '<div class="bloom" id="bloom"></div>';
 
   // the great wheels behind the watch
@@ -111,29 +160,42 @@
 
   /* ---------- time ---------- */
   var els = { h: [0, 1, 2, 3].map(function (i) { return W.querySelector('[data-h="' + i + '"]'); }), s: [0, 1, 2, 3].map(function (i) { return W.querySelector('[data-s="' + i + '"]'); }) };
-  var teeth = wheels.map(function (w, i) { return W.querySelector('[data-w="' + i + '"]'); }), balance = $('bal'), born = performance.now(), last = {};
+  var part = {}; ['third', 'fourth', 'escape', 'lever', 'balance'].forEach(function (n) { part[n] = W.querySelector('[data-m="' + n + '"]'); });
+  var petals = [0, 1, 2].map(function (i) { return W.querySelector('[data-l="' + i + '"]'); }), bloomed = -1, born = performance.now(), last = {};
+  function set(n, a) { part[n].style.transform = 'rotate(' + a.toFixed(2) + 'deg)'; }
+  function flower(left) {
+    var o = Math.round((left >= DAY * 1.5 ? .12 : .12 + .88 * Math.pow(1 - left / DAY / 1.5, 1.4)) * 200) / 200; // a bud until December 30 at noon
+    if (o === bloomed) return;
+    bloomed = o;
+    petals.forEach(function (g, i) { g.setAttribute('transform', 'translate(500 500)rotate(' + f((1 - o) * (i - 1) * 14) + ')scale(' + ([.52, .5, .4][i] + [.66, .4, .16][i] * o).toFixed(3) + ')translate(-500 -500)'); });
+  }
   function turn(i, a) {
     if (last[i] === a) return;
     last[i] = a; els.h[i].style.transform = els.s[i].style.transform = 'rotate(' + a + 'deg)';
   }
+  // the train waits, then jumps: five beats a second
+  function step(left) { var b = -left / 200, i = Math.floor(b), k = Math.min(1, (b - i) / .3); return Math.max(0, -(i - 1 + k * k * (3 - 2 * k)) * 200); }
   function hands(now) {
     var left = Math.max(0, MIDNIGHT - now), still = calm.matches;
-    if (!open && left) left = still ? Math.ceil(left / 1e3) * 1e3 : Math.ceil(left / 125) * 125; // eight beats a second
+    if (!open && left) left = still ? Math.ceil(left / 1e3) * 1e3 : step(left);
     if (open) left = 0;
     // on arrival the hands sweep from the top to the time
     var k = still ? 1 : Math.min(1, (performance.now() - born - 250) / 2200); k = k < 0 ? 0 : 1 - Math.pow(1 - k, 4);
     var a = [left / DAY / 7, left / 36e5 % 24 / 24, left / 6e4 % 60 / 60, left / 1e3 % 60 / 60];
     a.forEach(function (v, i) { v = v ? (1 - v % 1) % 1 : 0; turn(i, +(v * 360 * k).toFixed(3)); });
   }
-  function frame(t) {
-    hands(Date.now());
-    if (!calm.matches) {
-      balance.setAttribute('transform', 'rotate(' + f(Math.sin(t / 1e3 * TAU / 1.1) * 140) + ' 500 500)');
-      var beat = Math.floor(t / 550) + Math.min(1, t % 550 / 90);
-      teeth.forEach(function (g, i) { var w = wheels[i]; g.setAttribute('transform', 'rotate(' + f(beat * 6 * w[6] % 360) + ' ' + w[1] + ' ' + w[2] + ')'); });
-      requestAnimationFrame(frame);
-    }
+  function movement(now) {
+    var left = MIDNIGHT - now, s = -step(left > 0 ? left : left % 6e4 + 6e4) / 1e3 % 60, b = -left / 200, i = Math.floor(b), k = Math.min(1, (b - i) / .3);
+    set('fourth', s * 6); set('escape', pinion - s * 60); set('third', mesh(5 * Q, 28) - s * 6 * 100 / 28);
+    set('lever', (i % 2 ? 1 : -1) * (2 * k - 1) * 5);
+    set('balance', Math.sin(b * Math.PI) * 125);
   }
+  function frame() {
+    var now = Date.now();
+    hands(now); flower(open ? 0 : Math.max(0, MIDNIGHT - now));
+    if (!calm.matches) { movement(now); requestAnimationFrame(frame); }
+  }
+  movement(MIDNIGHT - 6e4);
 
   /* ---------- words ---------- */
   var open = false, phase = '', me = '', dest = '/', spoken = '';
@@ -198,7 +260,7 @@
   }
   Promise.all([door.who().then(function (w) { me = w; }), Promise.race([check(), new Promise(function (r) { setTimeout(r, 1200); })])]).then(function () {
     sent = false; read();
-    (function tick() { read(); if (calm.matches) hands(Date.now()); setTimeout(tick, 1003 - Date.now() % 1e3); })();
+    (function tick() { read(); if (calm.matches) { hands(Date.now()); flower(open ? 0 : Math.max(0, MIDNIGHT - Date.now())); } setTimeout(tick, 1003 - Date.now() % 1e3); })();
   });
   setInterval(function () { if (!open && !document.hidden) check(); }, 3e4);
   document.addEventListener('visibilitychange', function () { if (!open && !document.hidden) check(); });
