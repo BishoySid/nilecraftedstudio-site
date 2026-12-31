@@ -1,6 +1,6 @@
 /* nile-welcome.js · the soft opening on the home page (Dec 30 2026). Styles: nile-welcome.css.
-   1. A one-time invitation to sign the guest book with Apple or Google. It can always be skipped, and nothing is locked behind it.
-   2. A slim band above the footer to share feedback, saved for signed-in guests and sent by email or text for everyone else.
+   1. A one-time invitation to sign in with Apple or Google. It can always be skipped, and nothing is locked behind it.
+   2. A button beside the guest book, above the footer, to share feedback, saved for signed-in guests and sent by email or text for everyone else.
    3. The opening moment for the studio's own host: recognized by sign-in (a private list in Firestore) or by a private link.
    Settings: nile-firebase-config.js. Firebase loads only when it is needed. Everything here retires on the "until" date. */
 (function () {
@@ -100,7 +100,7 @@
 
   function invite() {
     show('<span class="nw-mark">' + LOTUS + '</span><p class="nw-eye">Our soft opening</p><h2 id="nwT">Welcome. You’re one of our first guests.</h2>' +
-      '<p class="nw-lede">Sign the guest book so Randa knows who stopped by, and tell us what you think while we’re putting on the finishing touches.</p>' +
+      '<p class="nw-lede">Sign in so Randa knows who stopped by, and tell us what you think while we’re putting on the finishing touches.</p>' +
       (op.apple === false ? '' : '<button type="button" class="nw-s nw-a" data-in="apple">' + APPLE + 'Continue with Apple</button>') +
       '<button type="button" class="nw-s nw-g" data-in="google">' + GOOGLE + 'Continue with Google</button>' +
       '<p class="nw-msg" role="status"></p><button type="button" class="nw-skip" data-x>Skip and look around</button>' +
@@ -161,10 +161,9 @@
   });
 
   /* ---------- the band above the footer ---------- */
-  function band() {
-    var foot = document.querySelector('footer'); if (!foot) return;
-    var b = el('<aside class="nw-band" aria-label="Soft opening"><span class="nw-mark">' + LOTUS + '</span><p><b>We’re in our soft opening.</b> Tell us what you love and what we can make clearer.</p><button type="button" class="nw-go" data-fb>Share your thoughts</button></aside>');
-    foot.parentNode.insertBefore(b, foot);
+  function band() { // feedback joins the guest book's band while the soft opening lasts
+    var b = document.getElementById('gbBand'); if (!b) return;
+    b.appendChild(el('<button type="button" class="gb-more" data-fb>Or tell us what we can improve</button>'));
   }
 
   /* ---------- begin ---------- */
