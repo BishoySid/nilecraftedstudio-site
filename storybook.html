@@ -200,6 +200,15 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media (prefers-reduced-motion:reduce){.tilt,.book,.leaf{transition-duration:.01s}.hint,.tilt,.cover h1,.medal::after{animation:none!important}.pg>*,.plate>*{transition:none!important}}
 
+/* chapters II to IV are sealed until a guest signs in; their words and pictures come from the database (storybook.js) */
+.frame.seal svg{width:34cqw;fill:#efdcb5;stroke:var(--gold-deep);stroke-width:.7}
+.pg .pg-key{all:unset;box-sizing:border-box;cursor:pointer;align-self:flex-start;font-family:var(--caps);font-size:max(3.4cqw,12px);letter-spacing:.1em;line-height:1.3;color:var(--paper);background:linear-gradient(180deg,#6b2740,var(--leather-2));padding:0 5cqw;min-height:44px;display:flex;align-items:center;border-radius:999px;box-shadow:0 0 0 .5cqw var(--gold)}
+.pg .pg-key:focus-visible{outline:2px solid var(--gold-deep);outline-offset:5px}
+.pg .pg-key[hidden]{display:none}
+.pg.fresh>*{animation:fresh 1.1s ease both}
+@keyframes fresh{from{opacity:0;filter:blur(4px)}}
+@media (prefers-reduced-motion:reduce){.pg.fresh>*{animation:none}}
+
 /* sign-in gate */
 .gate{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px));background:rgba(12,8,16,.62);opacity:0;transition:opacity .3s}
 .gate[hidden]{display:none}
@@ -284,7 +293,7 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
           </div><span class="folio">1</span></div>
           <div class="face back page"><div class="pg">
             <p class="chap">I</p>
-            <div class="frame"><img src="cat-apparel.jpg" alt="Cream sweatshirt embroidered with MAMA and a heart"></div>
+            <div class="frame"><img src="cat-apparel.jpg?v=20261231m" alt="Cream sweatshirt embroidered with MAMA and a heart"></div>
             <p class="caption">Embroidered by hand, for a new mama</p>
           </div><span class="folio">2</span></div>
         </div>
@@ -299,55 +308,58 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
             <p>Tees and pajamas follow the same story: matching sets for a family trip, robes for getting-ready photos, a shirt with your child’s name for their birthday.</p>
             <a class="pg-order" href="./#apparel">Start a piece like this <span aria-hidden="true">&rarr;</span></a>
           </div><span class="folio">3</span></div>
-          <div class="face back page"><div class="pg">
+          <div class="face back page"><div class="pg" data-photo="gifts">
             <p class="chap">II</p>
-            <div class="frame"><img src="cat-gifts.jpg" alt="Monogrammed mug beside a ribbon-tied gift box"></div>
-            <p class="caption">A monogram in gold, ribbon tied</p>
+            <div class="frame empty seal"><div><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></div></div>
+            <p class="caption">Saved for our guests</p>
           </div><span class="folio">4</span></div>
         </div>
 
         <!-- leaf 3 -->
         <div class="leaf" data-i="3">
-          <div class="face front page"><div class="pg">
+          <div class="face front page"><div class="pg" data-text="gifts">
             <p class="eyebrow">Chapter II</p>
             <h2>Gifts &amp; Keepsakes</h2>
             <div class="rule"></div>
-            <p class="drop">A mug wears the gold N among painted blossoms, and a blush box waits beside it with its ribbon tied.</p>
-            <p>Gifts made to be kept: for parents, for bridesmaids, for anyone who helped make the day, finished with care from color to ribbon.</p>
+            <p data-line>The rest of this chapter is for our guests. Sign in once with Apple or Google, and the page fills in.</p>
+            <p data-more hidden></p>
+            <button type="button" class="pg-key" data-key>Sign in to keep reading</button>
             <a class="pg-order" href="./#gift-order">Start a piece like this <span aria-hidden="true">&rarr;</span></a>
           </div><span class="folio">5</span></div>
-          <div class="face back page"><div class="pg">
+          <div class="face back page"><div class="pg" data-photo="events">
             <p class="chap">III</p>
-            <div class="frame"><img src="cat-events.jpg" alt="Acrylic table number sign among candles and peonies"></div>
-            <p class="caption">Table three, by candlelight</p>
+            <div class="frame empty seal"><div><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></div></div>
+            <p class="caption">Saved for our guests</p>
           </div><span class="folio">6</span></div>
         </div>
 
         <!-- leaf 4 -->
         <div class="leaf" data-i="4">
-          <div class="face front page"><div class="pg">
+          <div class="face front page"><div class="pg" data-text="events">
             <p class="eyebrow">Chapter III</p>
             <h2>Events &amp; Celebrations</h2>
             <div class="rule"></div>
-            <p class="drop">Candles, peonies and a clear acrylic sign that tells each guest where they belong.</p>
-            <p>Table numbers, signs and party touches for showers, birthdays and weddings, all designed around your names, your colors and your date.</p>
+            <p data-line>The rest of this chapter is for our guests. Sign in once with Apple or Google, and the page fills in.</p>
+            <p data-more hidden></p>
+            <button type="button" class="pg-key" data-key>Sign in to keep reading</button>
             <a class="pg-order" href="./#event-order">Start a piece like this <span aria-hidden="true">&rarr;</span></a>
           </div><span class="folio">7</span></div>
-          <div class="face back page"><div class="pg">
+          <div class="face back page"><div class="pg" data-photo="business">
             <p class="chap">IV</p>
-            <div class="frame"><img src="cat-business.jpg" alt="Folded apparel embroidered with the Nile Crafted Studio logo"></div>
-            <p class="caption">A logo, stitched and folded</p>
+            <div class="frame empty seal"><div><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></div></div>
+            <p class="caption">Saved for our guests</p>
           </div><span class="folio">8</span></div>
         </div>
 
         <!-- leaf 5 -->
         <div class="leaf" data-i="5">
-          <div class="face front page"><div class="pg">
+          <div class="face front page"><div class="pg" data-text="business">
             <p class="eyebrow">Chapter IV</p>
             <h2>Business &amp; Group Orders</h2>
             <div class="rule"></div>
-            <p class="drop">The same care, multiplied. A logo embroidered and folded, ready for a whole team.</p>
-            <p>Branded apparel for a business, matching sets for a bridal party, pieces for every guest. Tell Randa how many, and she plans the rest with you.</p>
+            <p data-line>The rest of this chapter is for our guests. Sign in once with Apple or Google, and the page fills in.</p>
+            <p data-more hidden></p>
+            <button type="button" class="pg-key" data-key>Sign in to keep reading</button>
             <a class="pg-order" href="./#business-order">Start a piece like this <span aria-hidden="true">&rarr;</span></a>
           </div><span class="folio">9</span></div>
           <div class="face back page"><div class="pg">
@@ -391,21 +403,21 @@ body{margin:0;background:var(--night);color:var(--gold-2);font-family:var(--text
 <div class="gate" id="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle">
   <div class="gate-card">
     <p class="g-eyebrow">Crafted Tales</p>
-    <h2 id="gateTitle">Sign the guest book?</h2>
-    <p class="g-lede">You’re one of our first guests. Sign in so Randa knows you stopped by, or skip straight to the story.</p>
+    <h2 id="gateTitle">Sign in to keep reading</h2>
+    <p class="g-lede">The first chapter is open to everyone. The rest is for our guests: it’s free, and this browser will remember you.</p>
     <button type="button" class="sbtn apple" id="signApple"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.06 10.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.65.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.36-3.55zM11.88 4.16c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>Continue with Apple</button>
     <button type="button" class="sbtn google" id="signGoogle"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button>
     <p class="g-msg" id="gateMsg" role="status" aria-live="polite"></p>
     <p class="g-fine">We save your name and email so Randa knows who visited and can follow up if you’d like a piece of your own. No mailing list without asking. <a href="privacy.html">Privacy note</a></p>
-    <button type="button" class="g-link" id="gateClose">Skip and open the book</button>
+    <button type="button" class="g-link" id="gateClose">Not now</button>
   </div>
 </div>
 <canvas id="dust" aria-hidden="true"></canvas>
 
 
-<script src="nile-firebase-config.js?v=20261230" defer></script>
-<script type="module" src="nile-auth.js?v=20261230"></script>
-<script src="storybook.js?v=20261230" defer></script>
+<script src="nile-firebase-config.js?v=20261231m" defer></script>
+<script type="module" src="nile-auth.js?v=20261231m"></script>
+<script src="storybook.js?v=20261231m" defer></script>
 <script src="nile-count.js?v=20261230" defer></script>
 </body>
 </html>

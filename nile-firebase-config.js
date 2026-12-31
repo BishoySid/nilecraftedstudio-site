@@ -9,7 +9,8 @@ window.NILE_FIREBASE = {
   projectId: "nile-crafted-studio",
   appId: "PASTE appId HERE"
 };
-/* The soft opening (nile-welcome.js). Signing in is always optional. */
+/* The soft opening (nile-welcome.js). The home page, shop and order forms never need a sign-in. The storybook's later chapters
+   (storybook.js) and the wedding date planner (nile-members.js) do, for as long as the two values above are filled in. */
 window.NILE_OPENING = {
   until: "2027-02-01T00:00:00-05:00",   // after this, the invitation and the feedback band retire on their own
   apple: true,                          // false hides the Apple button (while only Google is switched on)
