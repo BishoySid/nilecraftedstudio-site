@@ -31,8 +31,7 @@ h1{font:italic 500 clamp(32px,4.2vw,58px)/1.06 "Cormorant Garamond",Georgia,seri
 a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 :focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
 .makes{font-size:16px;line-height:1.45;color:var(--gold);text-wrap:balance}.makes small{display:block;font-size:14px;color:var(--soft)}
-.notify{margin:4px 0}.notify .btn{box-shadow:0 6px 16px #0006}.notify .by-text{display:none}
-@media (hover:none),(pointer:coarse){.notify .by-text{display:inline-flex}.notify .by-email{display:none}} /* phones text, computers email */
+.notify{margin:4px 0}.notify .btn{box-shadow:0 6px 16px #0006}
 .enter:not([hidden])~.notify{display:none}
 .enter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .enter[hidden],.left[hidden]{display:none}
