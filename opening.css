@@ -21,6 +21,9 @@ body:not([data-phase=open]) .hand.clock{display:none}
 .light-wheel,.light-rim{border-radius:50%}
 .light-wheel{background:conic-gradient(from 22deg,#fff0 0,#fff7dcb8 5%,#fff0 13%,#1c12004d 25%,#fff0 35%,#fff7dc80 46%,#fff0 55%,#1c120066 71%,#fff0 81%,#fff7dc70 90%,#fff0)}
 .light-wheel{-webkit-mask:radial-gradient(closest-side,#0000 40.3%,#000 40.7% 42.4%,#0000 43%);mask:radial-gradient(closest-side,#0000 40.3%,#000 40.7% 42.4%,#0000 43%)}
+.push{z-index:0}body[data-phase=open] .push{pointer-events:auto;cursor:pointer}.push{transition:transform .12s}.push.r.in{transform:translate(-.36em,.7em)}.push.l.in{transform:translate(.36em,.7em)}
+#scale .fresh{animation:fresh .45s both}@keyframes fresh{from{opacity:0}}
+.turned .print{animation:over .5s cubic-bezier(.3,.7,.3,1) both}.turned .print:nth-child(2){animation-delay:.06s}.turned .print:nth-child(3){animation-delay:.12s}@keyframes over{from{transform:scaleX(0)}}
 .light-rim{background:conic-gradient(from calc(-58deg + var(--x,0)*34deg + var(--y,0)*20deg),#fff0 0,#fffdf0d0 3%,#fff0 7%,#fff0 47%,#fff6d690 50%,#fff0 54%,#fff0);-webkit-mask:radial-gradient(closest-side,#0000 91.5%,#000 93% 95%,#0000 96.6%);mask:radial-gradient(closest-side,#0000 91.5%,#000 93% 95%,#0000 96.6%)}
 .body>.glass{translate:calc(var(--x,0)*-1.3em) calc(var(--y,0)*-1.3em)}
 .sound{position:absolute;z-index:2;right:88%;bottom:3%;pointer-events:auto;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 0 12px;border-radius:999px;border:1px solid #f0c56699;background:#0b1836d9;color:var(--gold);font:500 15px Jost,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
@@ -51,7 +54,7 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* charms on fine chains, hung from the top of the page */
 .charms{position:absolute;z-index:1;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none;--c:min(17vw,72px);--l:12px}
-.charm{width:var(--c);transform-origin:50% 0;will-change:transform}
+.charm{position:relative;width:var(--c);transform-origin:50% 0;will-change:transform}
 .chain{display:block;width:8px;height:var(--l);margin:0 auto}
 .disc{position:relative;display:block;width:var(--c);height:var(--c);padding:0;border:0;background:none;border-radius:50%;box-shadow:0 10px 22px #0009;pointer-events:auto}
 .disc .rim{position:absolute;left:-5%;top:-10.24%;width:110%;height:115.24%;max-width:none;z-index:1;pointer-events:none}
@@ -62,7 +65,7 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 .locket .disc{cursor:pointer;perspective:500px}
 .locket .face{background:url(/founder-locket.webp?v=20261231) 50%/cover}
 .locket .disc>.lid{inset:0;z-index:2;box-shadow:none;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,.8,.3,1);backface-visibility:visible}
-.locket [aria-expanded=true] .lid{transform:rotateX(158deg)}
+.locket [aria-expanded=true] .lid{transform:rotateX(91deg)}
 @media (max-height:560px){.charms{display:none}}
 .works{position:fixed;inset:0;overflow:hidden;opacity:.13}
 .works svg{position:absolute;overflow:visible;animation:turn var(--t) linear infinite}
@@ -99,3 +102,17 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
  body[data-phase=count] .words:has(.enter[hidden]) .sub,.words .name{display:none}.words{gap:8px}
 }
 @media (max-height:480px) and (min-aspect-ratio:11/10){.makes{font-size:14px}.makes small{display:none}.notify .btn{min-height:44px}}
+/* the chronograph's buttons and reading */
+.chrono{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.chrono[hidden]{display:none}
+.chrono .btn{min-width:88px;min-height:44px;justify-content:center;padding:0 18px;color:var(--cream)}.chrono .btn:hover:not(:disabled){background:#f0cd7222}.chrono .btn:disabled{opacity:.45;cursor:default}
+.run{font:500 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--gold);min-width:4.1em;white-space:nowrap}.run small{font-size:.7em}
+@media (max-width:699px) and (max-aspect-ratio:11/10){.chrono{justify-content:center}.run{font-size:28px}}
+/* in the home page's frame: the watch, the time and the chronograph */
+.face,.face body{background:none}.face .works,.face .charms,.face .name,.face .makes,.face .enter,.face .notify,.face .reach,.face .trim{display:none!important}
+.face .words{gap:14px}.face .watch::before{box-shadow:0 calc(var(--d)*.02) calc(var(--d)*.05) #000b}
+@media (max-width:699px){.face main{align-content:start;padding-top:4px;gap:26px}.face .watch{--d:min(80vw,340px)}}
+@media (max-height:1000px) and (min-aspect-ratio:11/10){body[data-phase=open] .words .name{display:none}}
+@media (max-height:720px) and (min-aspect-ratio:11/10){body[data-phase=open] .makes{display:none}}
+.tag{position:absolute;top:calc(var(--l) + var(--c)*1.09);left:50%;translate:-50% 0;font:500 14px/1.2 Jost,system-ui,sans-serif;color:var(--gold);white-space:nowrap;text-shadow:0 1px 3px #000a}
+.locket .disc:hover{filter:brightness(1.07)}
+@media (max-height:720px){.tag{display:none}}
