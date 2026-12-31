@@ -1,43 +1,42 @@
 /* The sound of the timepiece (opening.html), December 31, 2026. No recordings: every sound is worked out here.
  *
  * One beat of a lever watch is three tiny knocks: a tooth unlocks, the tooth pushes the pallet stone, and the next tooth
- * drops onto the other stone, which is the loudest. Their spacing follows from how fast the balance is swinging as it
- * passes the lever (opening-physics.js). The two stones sound slightly different, which makes the tick and the tock.
- * Five beats bring the long hand onto its next mark, and it lands there with a small, bright clink.
- * Browsers only allow sound after a tap, so the page is silent until someone asks for it.
+ * drops onto the other stone. Their spacing follows from how fast the balance is swinging as it passes the lever
+ * (opening-physics.js). The two stones sound slightly different, which makes the tick and the tock.
+ * Five beats bring the long hand onto its next mark, and it lands there with the faintest chime: one tine of the studio's
+ * music box (nile-musicbox.js), high D in its key of G, with the same overtones and the same soft top.
+ * Everything is kept very quiet, like a pocket watch held near the ear. The page is silent until someone asks for it.
  */
 (function (root) {
   'use strict';
   var TAU = 2 * Math.PI, W0 = TAU * 2.5, SWING = 266, LIFT = Math.asin(26 / SWING) / W0, LOCK = Math.asin(18 / SWING) / W0; // seconds before and after the middle
-  // [frequency, how long it rings in seconds, strength]
-  var TICK = [[1180, .006, .30], [2450, .0075, .55], [3900, .009, .8], [5350, .007, .7], [7600, .005, .45], [10400, .003, .25]];
-  var CASE = [[640, .016, .10], [2140, .03, .07], [3320, .038, .06]]; // the gold case answers softly
-  var CLINK = [[3270, .11, .42], [3292, .10, .30], [5480, .075, .42], [8120, .05, .30], [11300, .03, .16]];
+  // [frequency, how long it rings in seconds, strength]: small, light parts, on the notes of the music box
+  var TICK = [[2349, .0042, .28], [3136, .0040, .50], [4699, .0034, .62], [6272, .0024, .34]];
+  var CASE = [[1568, .012, .05], [3136, .018, .035]]; // the gold case answers softly
+  var CHIME = [[2349.3, .30, 1], [4698.6, .11, .30], [7048, .055, .10]];
   function random(seed) { return function () { seed = seed * 16807 % 2147483647; return seed / 1073741823.5 - 1; }; }
-  function knock(out, rate, at, power, modes, pitch, noise, rnd) {
-    var i0 = Math.round(at * rate), last = 0;
+  function knock(out, rate, at, power, modes, pitch, noise, rnd, soft) {
+    var i0 = Math.round(at * rate), last = 0; soft = soft || .0004;
     modes.forEach(function (m) {
       var w = TAU * m[0] * pitch / rate, ph = rnd() * .6, len = Math.min(out.length - i0, Math.ceil(m[1] * 7 * rate));
       if (m[0] * pitch > rate * .45) return;
-      for (var i = 0; i < len; i++) out[i0 + i] += power * m[2] * Math.min(1, i / (rate * .00025)) * Math.exp(-i / (m[1] * rate)) * Math.sin(w * i + ph);
+      for (var i = 0; i < len; i++) out[i0 + i] += power * m[2] * Math.min(1, i / (rate * soft)) * Math.exp(-i / (m[1] * rate)) * Math.sin(w * i + ph);
     });
     for (var i = 0; i < rate * .004 && i0 + i < out.length; i++) { var n = rnd(); out[i0 + i] += power * noise * (n - last) * Math.exp(-i / (rate * .0007)); last = n; } // the scrape of contact
   }
   // a beat: side 0 is the tick, side 1 the tock; it starts at the unlocking
   function beat(rate, side, seed) {
-    var out = new Float32Array(Math.ceil(rate * .19)), r = random(seed), p = (side ? .93 : 1) * (1 + r() * .006), v = 1 + r() * .07;
-    knock(out, rate, 0, .20 * v, TICK, p * 1.06, .35, r);
-    knock(out, rate, LIFT - LOCK, .13 * v, TICK, p * .9, .5, r);
-    knock(out, rate, 2 * LIFT, (side ? .42 : .47) * v, TICK, p, .4, r);
-    knock(out, rate, 2 * LIFT + .0004, .5, CASE, p, 0, r);
-    knock(out, rate, 2 * LIFT + .021 + r() * .002, .030, TICK, p * .78, .5, r); // the wheels behind take up their play
-    knock(out, rate, 2 * LIFT + .034 + r() * .003, .014, TICK, p * .7, .5, r);
+    var out = new Float32Array(Math.ceil(rate * .19)), r = random(seed), p = (side ? .94 : 1) * (1 + r() * .006), v = 1 + r() * .07;
+    knock(out, rate, 0, .026 * v, TICK, p * 1.06, .10, r);
+    knock(out, rate, LIFT - LOCK, .014 * v, TICK, p * .9, .16, r);
+    knock(out, rate, 2 * LIFT, (side ? .066 : .074) * v, TICK, p, .12, r);
+    knock(out, rate, 2 * LIFT + .0004, .07, CASE, p, 0, r);
+    knock(out, rate, 2 * LIFT + .021 + r() * .002, .005, TICK, p * .8, .2, r); // the wheels behind take up their play
     return out;
   }
   function clink(rate, seed) {
-    var out = new Float32Array(Math.ceil(rate * .7)), r = random(seed);
-    knock(out, rate, 0, .20, CLINK, 1 + r() * .002, .45, r);
-    knock(out, rate, .0135, .05, CLINK, 1.01, .2, r); // the tip rebounds once
+    var out = new Float32Array(Math.ceil(rate * 1.6));
+    knock(out, rate, 0, .017, CHIME, 1, 0, random(seed), .003);
     return out;
   }
   var kit = { beat: beat, clink: clink, before: LIFT, after: LIFT };
@@ -47,7 +46,9 @@
   if (!AC || !w) return;
   var ctx, out, beats, clinks, on = false, off = null, next = 0, timer, rest;
   function prepare() {
-    ctx = new AC(); out = ctx.createGain(); out.gain.value = 0; out.connect(ctx.destination);
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // as the music box does: heard on an iPhone set to silent
+    ctx = new AC(); out = ctx.createGain(); out.gain.value = 0;
+    var tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 7500; out.connect(tone); tone.connect(ctx.destination); // as the music box has
     var keep = function (data) { var b = ctx.createBuffer(1, data.length, ctx.sampleRate); b.getChannelData(0).set(data); return b; };
     beats = [0, 1].map(function (side) { return [1, 2, 3, 4].map(function (k) { return keep(beat(ctx.sampleRate, side, 911 * k + side * 77)); }); });
     clinks = [1, 2, 3].map(function (k) { return keep(clink(ctx.sampleRate, 503 * k)); });
@@ -72,7 +73,7 @@
     if (want && !ctx) prepare();
     on = want; clearInterval(timer); clearTimeout(rest);
     b.classList.toggle('on', on); b.lastChild.textContent = on ? 'Mute the watch' : 'Hear it tick';
-    out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(on ? .9 : 0, ctx.currentTime, .03);
+    out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(on ? 1 : 0, ctx.currentTime, on ? .5 : .12);
     off = null;
     if (on) { ctx.resume().then(ahead, function () {}); timer = setInterval(ahead, 150); } else rest = setTimeout(function () { ctx.suspend(); }, 800);
   }
