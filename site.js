@@ -58,14 +58,20 @@
     var loadWatch = function () {
       if (!watch) return;
       var w = watch; watch = null;
-      window.removeEventListener('scroll', loadWatch);
+      window.removeEventListener('scroll', scrolled);
       if (near) near.disconnect();
       w.src = w.getAttribute('data-src'); w.removeAttribute('data-src');
     };
-    if ('IntersectionObserver' in window) {
+    var scrolled = function () { if (window.scrollY > 40) loadWatch(); };
+    var look = function () {
+      if (!watch) return;
       near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) loadWatch(); }, { rootMargin: '600px 0px' });
       near.observe(watch);
-      window.addEventListener('scroll', loadWatch, { passive: true });
+    };
+    if ('IntersectionObserver' in window) {
+      window.addEventListener('scroll', scrolled, { passive: true });
+      // look for it once everything above has settled into place, or it can seem nearer than it is
+      if (document.readyState === 'complete') look(); else window.addEventListener('load', look);
     } else loadWatch();
   }
 
