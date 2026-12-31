@@ -1,6 +1,6 @@
 /* nile-welcome.js · the soft opening on the home page (Dec 30 2026). Styles: nile-welcome.css.
    1. A one-time invitation to sign in with Apple or Google. It can always be skipped, and nothing is locked behind it.
-   2. A button beside the guest book, above the footer, to share feedback, saved for signed-in guests and sent by email or text for everyone else.
+   2. Suggestions, opened from the section above the footer: private, no sign-in, with email or text if they can't be sent.
    3. The opening moment for the studio's own host: recognized by sign-in (a private list in Firestore) or by a private link.
    Settings: nile-firebase-config.js. Firebase loads only when it is needed. Everything here retires on the "until" date. */
 (function () {
@@ -115,15 +115,12 @@
     dlg.querySelector('h2').textContent = n ? 'Thank you, ' + n + '.' : 'Thank you.';
   }
   function feedback() {
-    var saved = !!user;
-    show('<p class="nw-eye">Soft opening</p><h2 id="nwT">How was your visit?</h2>' +
-      '<form class="nw-f" novalidate><fieldset><legend>Tap a lotus, from one to five</legend><div class="nw-stars">' +
+    show('<p class="nw-eye">Suggestions</p><h2 id="nwT">Help us get better</h2>' +
+      '<form class="nw-f" novalidate><fieldset><legend>How was your visit? Tap a lotus, from one to five.</legend><div class="nw-stars">' +
       [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" name="stars" id="nw' + n + '" value="' + n + '"><label for="nw' + n + '" title="' + n + ' of 5">' + LOTUS + '<span>' + n + ' of 5</span></label>'; }).join('') + '</div></fieldset>' +
-      '<label class="nw-l" for="nwText">What did you love? What was confusing?</label><textarea id="nwText" name="text" rows="4" maxlength="1500"></textarea>' +
-      '<p class="nw-msg" role="status"></p>' +
-      (saved ? '<button type="submit" class="nw-go" data-via="save">Send to the studio</button>' : '<div class="nw-two"><button type="submit" class="nw-go" data-via="email">Send by email</button><button type="submit" class="nw-go" data-via="text">Send by text</button></div>') +
-      '</form>' + (!saved && configured ? '<button type="button" class="nw-skip" data-sign>Sign in instead, and send it from here</button>' : ''), 'nwT');
-    if (!saved && configured && get(K) === 'in') auth().then(function (u) { if (u && dlg.open && dlg.querySelector('form') && !dlg.querySelector('textarea').value) feedback(); }, function () {});
+      '<label class="nw-l" for="nwText">What did you love, and what could be better?</label><textarea id="nwText" name="text" rows="4" maxlength="1500"></textarea>' +
+      '<label class="nw-l" for="nwC">Email or phone, only if you’d like a reply</label><input class="nw-i" id="nwC" name="contact" maxlength="120" autocomplete="email">' +
+      '<p class="nw-msg" role="status"></p><button type="submit" class="nw-go" data-via="save">Send to the studio</button><p class="nw-fine">Only the studio reads this. It never appears on the website.</p></form>', 'nwT');
   }
   function compose(via, stars, text) {
     var body = 'My visit to nilecraftedstudio.com' + (stars ? ': ' + stars + ' of 5' : '') + '\n\n' + text;
@@ -133,16 +130,16 @@
   document.addEventListener('submit', function (e) {
     var f = e.target; if (!f.classList || !f.classList.contains('nw-f')) return;
     e.preventDefault();
-    var via = (e.submitter && e.submitter.getAttribute('data-via')) || (user ? 'save' : 'email');
-    var s = f.querySelector('input:checked'), stars = s ? +s.value : 0, text = f.elements.text.value.trim();
+    var via = (e.submitter && e.submitter.getAttribute('data-via')) || 'save';
+    var s = f.querySelector('input:checked'), stars = s ? +s.value : 0, text = f.elements.text.value.trim(), contact = f.elements.contact.value.trim();
     if (!stars && !text) { say('Tap a lotus or write a few words first.'); f.elements.text.focus(); return; }
     if (via !== 'save') { compose(via, stars, text); say('Your ' + (via === 'email' ? 'email' : 'messages') + ' app has it filled in. Press send there to finish.'); return; }
-    var b = e.submitter || f.querySelector('.nw-go'); b.disabled = true; say('Sending…');
-    NileAuth.feedback(user, { stars: stars, text: text }).then(function () {
+    var b = f.querySelector('.nw-go'), id = f.dataset.id || (f.dataset.id = NileGuestbook.id()); b.disabled = true; say('Sending…');
+    NileGuestbook.suggest(id, { stars: stars, text: text, contact: contact }).then(function () {
       show('<span class="nw-mark">' + LOTUS + '</span><h2 id="nwT">Thank you. We read every word.</h2><p class="nw-lede">Your thoughts are with the studio.</p><button type="button" class="nw-go" data-x>Back to the site</button>', 'nwT');
     }, function () {
-      b.disabled = false; say('That didn’t go through. You can send it by email instead.');
-      if (!f.querySelector('[data-via=email]')) b.insertAdjacentHTML('afterend', '<button type="submit" class="nw-skip" data-via="email">Send by email</button>');
+      b.disabled = false; say('That didn’t go through. Your words are still here. Try again, or send them another way.');
+      if (!f.querySelector('.nw-two')) b.insertAdjacentHTML('afterend', '<div class="nw-two"><button type="submit" class="nw-go" data-via="email">Send by email</button><button type="submit" class="nw-go" data-via="text">Send by text</button></div>');
     });
   });
   document.addEventListener('click', function (e) {
@@ -160,15 +157,8 @@
     });
   });
 
-  /* ---------- the band above the footer ---------- */
-  function band() { // feedback joins the guest book's band while the soft opening lasts
-    var b = document.getElementById('gbBand'); if (!b) return;
-    b.appendChild(el('<button type="button" class="gb-more" data-fb>Or tell us what we can improve</button>'));
-  }
-
   /* ---------- begin ---------- */
   if (get('ncs-cut')) try { signal(get('ncs-cut')); } catch (e) {} // the last try didn't get through
-  if (open) band();
   window.addEventListener('hashchange', link);
   link().then(function (host) {
     if (host || !open) return;

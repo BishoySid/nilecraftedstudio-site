@@ -26,8 +26,9 @@
     return fetch((local ? 'http://127.0.0.1:' + cfg.testDb : 'https://firestore.googleapis.com') + '/v1/' + root + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: c.signal })
       .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
   }
-  function save(id, m) {
-    return api(':commit', { writes: [{ update: { name: root + '/guestbook/' + id, fields: { name: { stringValue: m.name }, message: { stringValue: m.text }, shown: { booleanValue: false } } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } }] });
+  function save(id, m) { return send('guestbook/' + id, { name: { stringValue: m.name }, message: { stringValue: m.text }, shown: { booleanValue: false } }); }
+  function send(path, fields) {
+    return api(':commit', { writes: [{ update: { name: root + '/' + path, fields: fields }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } }] });
   }
   function load() { // only messages the studio has chosen to show; ids start with a falling number, so the newest come first
     if (cfg.demoNotes) return Promise.resolve(cfg.demoNotes);
@@ -134,7 +135,9 @@
   }
   function draft() { var f = $('.gb-f'); return f && f.elements.text.value.trim(); }
 
-  window.NileGuestbook = { open: open };
+  window.NileGuestbook = { open: open, suggest: function (id, f) { // private: the website can never read these back
+    return send('suggestions/' + id, { stars: { integerValue: String(f.stars) }, text: { stringValue: f.text }, contact: { stringValue: f.contact } });
+  }, id: newId };
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-guestbook]'); if (t) { e.preventDefault(); open(); } });
   function hash() { if (location.hash === '#guestbook' && !window.NileDoorShut) open(); }
   window.addEventListener('hashchange', hash);

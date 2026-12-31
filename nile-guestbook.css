@@ -91,5 +91,17 @@
 @keyframes gb-rise{from{transform:translateY(40px) rotateX(14deg);opacity:0}}
 @media (max-height:640px) and (min-width:820px){.gb-pg{padding-block:26px 20px}.gb-f textarea{min-height:102px;height:102px}.gb-room{padding-top:40px}}
 @media (prefers-reduced-motion:reduce){.gb *,.gb::backdrop,.gb-book::before{animation:none!important;transition:none!important}.gb-done .gb-t span{opacity:1}.gb-done .gb-n{-webkit-mask:none;mask:none}}
-/* the band above the footer */
-.nw-band .gb-more{border:0;background:none;min-height:44px;padding:0 6px;color:#6d5140;font:italic 500 18px/1.2 var(--serif);text-decoration:underline;text-decoration-color:#c6a65a;text-underline-offset:4px;cursor:pointer}
+/* above the footer: the guest book and suggestions, side by side */
+.gb-row{display:grid;grid-template-columns:1fr 1fr;padding:34px max(4vw,18px);background:#fbf4e8;border-top:1px solid #d9c497}
+.gb-side{display:grid;justify-items:center;align-content:start;gap:8px;padding:4px clamp(12px,4vw,56px);text-align:center}
+.gb-side+.gb-side{border-left:1px solid #d9c497}
+.gb-side h2{margin:0;font:500 clamp(25px,2.4vw,30px)/1.15 var(--serif);color:#2e2017}
+.gb-side p{margin:0 0 6px;max-width:36ch;font:400 18px/1.4 var(--serif);color:#4a3728;text-wrap:balance}
+.gb-side .nw-mark svg{width:36px}
+.gb-side .nw-mark path[fill=none]{stroke:#a5604f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gb-side .nw-go{width:auto;min-width:236px}
+.gb-ghost{background:transparent!important;color:#7a4238!important}
+.gb-ghost:hover{background:#8f5145!important;color:#fff8ee!important}
+.gb-side :focus-visible{outline:2px solid #7f6323;outline-offset:3px}
+@media (max-width:699px){.gb-row{grid-template-columns:1fr;padding-block:28px}.gb-side+.gb-side{border-left:0;border-top:1px solid #d9c497;margin-top:26px;padding-top:26px}}
+.nw-f .nw-i{width:100%;box-sizing:border-box;min-height:48px;padding:0 14px;border:1px solid #b99b57;border-radius:12px;background:#fffdf9;color:#2e2017;font:400 16px/1.4 var(--sans)}
