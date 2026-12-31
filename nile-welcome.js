@@ -27,7 +27,7 @@
       var ok = function () { try { NileAuth.init(cfg); res(NileAuth.ready().then(function (u) { user = u; return u; })); } catch (e) { rej(e); } };
       if (window.NileAuth) { ok(); return; }
       window.addEventListener('nile-auth-ready', ok, { once: true });
-      var s = document.createElement('script'); s.type = 'module'; s.src = 'nile-auth.js?v=20261230'; s.onerror = function () { rej(new Error('load')); };
+      var s = document.createElement('script'); s.type = 'module'; s.src = 'nile-auth.js?v=20261231'; s.onerror = function () { rej(new Error('load')); };
       document.head.appendChild(s);
       setTimeout(function () { rej(new Error('slow')); }, 12000);
     });
@@ -120,7 +120,7 @@
       [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" name="stars" id="nw' + n + '" value="' + n + '"><label for="nw' + n + '" title="' + n + ' of 5">' + LOTUS + '<span>' + n + ' of 5</span></label>'; }).join('') + '</div></fieldset>' +
       '<label class="nw-l" for="nwText">What did you love, and what could be better?</label><textarea id="nwText" name="text" rows="4" maxlength="1500"></textarea>' +
       '<label class="nw-l" for="nwC">Email or phone, only if you’d like a reply</label><input class="nw-i" id="nwC" name="contact" maxlength="120" autocomplete="email">' +
-      '<p class="nw-msg" role="status"></p><button type="submit" class="nw-go" data-via="save">Send to the studio</button><p class="nw-fine">Only the studio reads this. It never appears on the website.</p></form>', 'nwT');
+      '<p class="nw-msg" role="status"></p><button type="submit" class="nw-go" data-via="save">Send to the studio</button><p class="nw-fine">Only the studio reads this. It never appears on the website. Checked for spam by reCAPTCHA: Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p></form>', 'nwT');
   }
   function compose(via, stars, text) {
     var body = 'My visit to nilecraftedstudio.com' + (stars ? ': ' + stars + ' of 5' : '') + '\n\n' + text;

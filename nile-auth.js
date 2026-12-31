@@ -1,7 +1,7 @@
 // nile-auth.js · Apple / Google sign-in, the visitor list and feedback (home page and storybook).
 // Firebase itself loads from Google's CDN (www.gstatic.com); this file only wires it up.
 // What each signed-in visitor may read and write is decided by the Firestore rules, not by this file.
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
+import { app as start, ready as checked } from './nile-fire.js?v=20261231';
 import {
   getAuth, GoogleAuthProvider, OAuthProvider, signInWithPopup, onAuthStateChanged, signOut, connectAuthEmulator
 } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
@@ -18,6 +18,7 @@ function providerName(user) {
 
 async function record(user, appleName) {
   if (!db) return;
+  await checked();
   const ref = doc(db, 'visitors', user.uid);
   const name = (user.displayName || appleName || '').slice(0, 120);
   try {
@@ -31,7 +32,7 @@ async function record(user, appleName) {
 
 window.NileAuth = {
   init(config) {
-    const app = initializeApp(config);
+    const app = start();
     auth = getAuth(app);
     db = getFirestore(app);
     // only for tests on this computer; the live site never has these two settings
@@ -71,10 +72,12 @@ window.NileAuth = {
   // true when this person is on the studio's private list of hosts
   async isHost(user) {
     if (!db || !user || !user.email) return false;
+    await checked();
     try { const s = await getDoc(doc(db, 'hosts', user.email.toLowerCase())); return s.exists() && s.data().ribbon === true; } catch (e) { return false; }
   },
   // throws if it could not be saved, so the form can offer email instead
   async feedback(user, f) {
+    await checked();
     await addDoc(collection(db, 'feedback'), { uid: user.uid, email: user.email || '', name: (f.name || user.displayName || '').slice(0, 120), stars: f.stars, text: f.text.slice(0, 2000), page: location.pathname.slice(0, 80), at: serverTimestamp() });
   },
   signOut() { return signOut(auth); }

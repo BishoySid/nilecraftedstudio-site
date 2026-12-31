@@ -34,6 +34,16 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
+    speed();
+  }
+
+  // How fast pages load, with Firebase Performance Monitoring (free). It reports the address including "#", where private links
+  // live, so a page with one is never measured. It keeps a random id in the browser, so not in Europe.
+  function speed() {
+    var fb = window.NILE_FIREBASE;
+    if (!fb || !fb.appId || location.hash || inEurope()) return;
+    var go = function () { setTimeout(function () { if (!location.hash) import('/nile-fire.js?v=20261231').then(function (m) { return m.speed(); }).catch(function () {}); }, 3000); };
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
   }
 
   // The door (nile-door.js) may still be deciding, or about to send this visitor to the opening page.
