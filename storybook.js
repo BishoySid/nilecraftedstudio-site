@@ -71,14 +71,19 @@
   function pose(rx,rz,ry,ty,quick){tilt.style.transition=quick?'transform .6s ease-out':'';tilt.style.setProperty('--rx',rx+'deg');tilt.style.setProperty('--rz',rz+'deg');tilt.style.setProperty('--ry',ry+'deg');tilt.style.setProperty('--ty',(ty||0)+'px')}
   pose(34,-7,0,10);
 
+  /* Chapters II to IV (spreads 3 to 5) stay sealed until the guest signs in. While sealed, one of them is enough:
+     turning on from it goes to the last chapter, and a phone goes straight to the half with the button. */
+  var sealed=true;
+  function sealedAt(n){ return sealed && n>=3 && n<=5; }
+  function step(d){ turnTo(sealedAt(s) ? (d>0?6:2) : (sealed && s===6 && d<0) ? 3 : s+d); }
   function turnTo(n){
     n=Math.max(1,Math.min(MAX,n)); if(n===s) return;
     var dir=n>s?1:-1;
-    s=n; focusL = dir>0; layout();
+    s=n; focusL = dir>0 && !sealedAt(n); layout();
     if(!RM) edgeDust(dir);
   }
-  function next(){ if(!open) return; if(narrow&&focusL){focusL=false;layout();return;} if(s<MAX){turnTo(s+1)} }
-  function prev(){ if(!open) return; if(narrow&&!focusL){focusL=true;layout();return;} if(s>1){turnTo(s-1); if(narrow){focusL=false;layout();}} }
+  function next(){ if(!open) return; if(narrow&&focusL){focusL=false;layout();return;} if(s<MAX) step(1); }
+  function prev(){ if(!open) return; if(narrow&&!focusL&&!sealedAt(s)){focusL=true;layout();return;} if(s>1){step(-1); if(narrow){focusL=false;layout();}} }
 
   function openBook(x,y){
     if(open||busy) return; busy=true; scene.classList.add('opening');
@@ -107,7 +112,7 @@
 
   /* ---------- sign-in gate ---------- */
   var gate=document.getElementById('gate'), gateMsg=document.getElementById('gateMsg'), who=document.getElementById('who');
-  var user=null, authOk=false, pendingAt=null;
+  var user=null, authOk=false;
   function showWho(){
     if(!user){ who.hidden=true; return; }
     document.getElementById('whoName').textContent = user.displayName || user.email || 'you';
@@ -115,36 +120,54 @@
   }
   var cfg=window.NILE_FIREBASE||{};
   var op=window.NILE_OPENING||{};
-  var configured = Date.now() < Date.parse(op.until||0) && !!(cfg.apiKey && !/^PASTE/.test(cfg.apiKey) && cfg.appId && !/^PASTE/.test(cfg.appId));
+  var configured = !!(cfg.apiKey && !/^PASTE/.test(cfg.apiKey) && cfg.appId && !/^PASTE/.test(cfg.appId));
   function initAuth(){
     if(authOk || !configured || !window.NileAuth) return;
     try{
       NileAuth.init(cfg); authOk=true;
-      NileAuth.ready().then(function(u){ user=u; showWho(); if(u) NileAuth.visit(u); });
+      NileAuth.ready().then(function(u){ user=u; showWho(); if(u){ NileAuth.visit(u); unseal(); } });
     }catch(e){ authOk=false; }
   }
+  function each(sel,fn){ [].forEach.call(book.querySelectorAll(sel),fn); }
+  function sealText(t,label){ each('[data-text] [data-line]',function(p){ p.textContent=t; }); each('[data-key]',function(b){ b.hidden=!label; if(label) b.textContent=label; }); }
+  if(!configured) sealText('This chapter opens soon. Until then, tell us about the piece you have in mind.','');
+  // the database hands these pages only to someone who has signed in; everything it sends is set as text, never as HTML
+  function unseal(){
+    if(!sealed) return Promise.resolve();
+    sealText('Turning the pages for you…','');
+    return NileAuth.member('storybook').then(function(d){
+      JSON.parse(d.data).forEach(function(c){
+        var t=book.querySelector('[data-text="'+c.key+'"]'), p=book.querySelector('[data-photo="'+c.key+'"]'); if(!t||!p) return;
+        var line=t.querySelector('[data-line]'), more=t.querySelector('[data-more]'), im=document.createElement('img');
+        line.textContent=c.line; line.className='drop'; more.textContent=c.more; more.hidden=false; t.querySelector('[data-key]').remove();
+        if(/^(data:image\/(jpeg|webp|png);base64,|[a-z0-9-]+\.(jpg|webp)(\?v=\w+)?$)/.test(c.photo)){ im.src=c.photo; im.alt=c.alt; var f=p.querySelector('.frame'); f.className='frame'; f.replaceChildren(im); p.querySelector('.caption').textContent=c.caption; }
+        t.classList.add('fresh'); p.classList.add('fresh');
+      });
+      sealed=false; layout();
+    }).catch(function(){ sealText('These pages didn’t open. Check your connection and try again.','Try again'); layout(); });
+  }
+  book.addEventListener('click',function(e){
+    var k=e.target.closest('[data-key]'); if(!k) return;
+    if(user) unseal(); else openGate(e.clientX||innerWidth/2,e.clientY||innerHeight/2);
+  });
   if(window.NileAuth) initAuth(); else window.addEventListener('nile-auth-ready',initAuth,{once:true});
   function openGate(x,y){
-    pendingAt=[x,y]; gateMsg.textContent=''; gate.hidden=false;
+    gateMsg.textContent=''; gate.hidden=false;
     requestAnimationFrame(function(){ gate.classList.add('in'); });
     if(!RM) burst(x,y,24);
     setTimeout(function(){ document.getElementById(op.apple===false?'signGoogle':'signApple').focus({preventScroll:true}); },60);
   }
-  // signing in is optional: skipping opens the book just the same, and is remembered so nobody is asked twice
-  function skipped(){ try{ return localStorage.getItem('ncs-guest')==='later'; }catch(e){ return false; } }
   function remember(v){ try{ localStorage.setItem('ncs-guest',v); }catch(e){} }
-  function skip(){ remember('later'); closeGate(); var at=pendingAt||[innerWidth/2,innerHeight/2]; setTimeout(function(){ openBook(at[0],at[1]); },250); }
   if(op.apple===false) document.getElementById('signApple').hidden=true;
   function closeGate(){
     gate.classList.remove('in'); setTimeout(function(){ gate.hidden=true; },300);
-    document.getElementById('openBtn').focus({preventScroll:true});
+    nextB.focus({preventScroll:true});
   }
   function signIn(which){
     if(!authOk){ gateMsg.textContent = configured ? 'Sign-in couldn’t load. Check your connection and try again.' : 'Sign-in is not switched on yet. Please check back soon.'; return; }
     gate.classList.add('busy'); gateMsg.textContent='Opening '+(which==='apple'?'Apple':'Google')+' sign-in…';
     NileAuth.signIn(which).then(function(u){
-      user=u; remember('in'); showWho(); gate.classList.remove('busy'); closeGate();
-      var at=pendingAt||[innerWidth/2,innerHeight/2]; setTimeout(function(){ openBook(at[0],at[1]); },250);
+      user=u; remember('in'); showWho(); gate.classList.remove('busy'); closeGate(); if(!RM) swirl(); unseal();
     },function(err){
       gate.classList.remove('busy');
       var c=(err&&err.code)||'';
@@ -158,30 +181,21 @@
   }
   document.getElementById('signApple').addEventListener('click',function(){ signIn('apple'); });
   document.getElementById('signGoogle').addEventListener('click',function(){ signIn('google'); });
-  document.getElementById('gateClose').addEventListener('click',skip);
+  document.getElementById('gateClose').addEventListener('click',closeGate);
   gate.addEventListener('click',function(e){ if(e.target===gate) closeGate(); });
   gate.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.stopPropagation(); closeGate(); } });
   document.getElementById('signOut').addEventListener('click',function(){
-    NileAuth.signOut().then(function(){ user=null; remember('later'); showWho(); closeBook(); });
+    NileAuth.signOut().then(function(){ remember('later'); location.reload(); });   // a fresh page, with the chapters sealed again
   });
 
   document.getElementById('openBtn').addEventListener('click',function(e){
-    var r=book.getBoundingClientRect(), x=e.clientX||r.left+r.width*.75, y=e.clientY||r.top+r.height/2;
-    // Until the Firebase settings are pasted in, the book opens without sign-in.
-    if(user || !configured || skipped()) openBook(x,y); else openGate(x,y);
+    var r=book.getBoundingClientRect();
+    openBook(e.clientX||r.left+r.width*.75, e.clientY||r.top+r.height/2);
   });
   // arriving from the book on the home page (storybook.html#open): carry on opening it
   if(location.hash==='#open'){
     try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
-    var autoOpen=function(){
-      var r=book.getBoundingClientRect(), x=r.left+r.width*.75, y=r.top+r.height/2;
-      if(!configured || skipped()){ openBook(x,y); return; }
-      var done=false, decide=function(u){ if(done) return; done=true; if(u){ user=u; showWho(); openBook(x,y); } else openGate(x,y); };
-      var ask=function(){ if(authOk) NileAuth.ready().then(decide,function(){ decide(null); }); };
-      if(authOk) ask(); else window.addEventListener('nile-auth-ready',function(){ setTimeout(ask,0); },{once:true});
-      setTimeout(function(){ decide(user); },4000);
-    };
-    setTimeout(autoOpen, RM?0:450);
+    setTimeout(function(){ var r=book.getBoundingClientRect(); openBook(r.left+r.width*.75, r.top+r.height/2); }, RM?0:450);
   }
   nextB.addEventListener('click',next); prevB.addEventListener('click',prev);
   // last page: share the storybook (share sheet on phones, else copy the link)
@@ -231,7 +245,7 @@
     var l=leaves[d.i]; l.style.transition=''; l.classList.remove('dragging');
     if(!d.moved) return;
     suppress=true; setTimeout(function(){suppress=false},60);
-    if(Math.abs(d.a)>55){ if(d.right) turnTo(s+1); else turnTo(s-1); }
+    if(Math.abs(d.a)>55){ step(d.right?1:-1); }
     else l.style.transform=leafT(d.i,!d.right);
   });
   // the page edge lifts a little when the pointer comes near it
