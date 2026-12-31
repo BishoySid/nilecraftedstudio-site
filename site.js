@@ -50,6 +50,25 @@
     }
   }
 
+  // The working watch (about 900 KB of pictures) waits until the visitor starts to scroll or comes near it,
+  // so it never holds up the first screen
+  var watch = document.querySelector('.nile-watch iframe[data-src]');
+  if (watch) {
+    var near = null;
+    var loadWatch = function () {
+      if (!watch) return;
+      var w = watch; watch = null;
+      window.removeEventListener('scroll', loadWatch);
+      if (near) near.disconnect();
+      w.src = w.getAttribute('data-src'); w.removeAttribute('data-src');
+    };
+    if ('IntersectionObserver' in window) {
+      near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) loadWatch(); }, { rootMargin: '600px 0px' });
+      near.observe(watch);
+      window.addEventListener('scroll', loadWatch, { passive: true });
+    } else loadWatch();
+  }
+
   // FAQ: only one answer open at a time
   var faqs = document.querySelectorAll('.faq details');
   faqs.forEach(function (d) {

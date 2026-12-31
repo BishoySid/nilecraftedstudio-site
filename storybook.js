@@ -130,6 +130,9 @@
   }
   function each(sel,fn){ [].forEach.call(book.querySelectorAll(sel),fn); }
   function sealText(t,label){ each('[data-text] [data-line]',function(p){ p.textContent=t; }); each('[data-key]',function(b){ b.hidden=!label; if(label) b.textContent=label; }); }
+  // the contents page says the same as the chapters: not open yet, or waiting for the guest to sign in
+  function note(t){ document.getElementById('tocNote').textContent=t; }
+  note(configured ? 'Chapters II to IV are for our guests. Sign in to read them.' : 'Chapters II to IV open soon');
   if(!configured) sealText('This chapter opens soon. Until then, tell us about the piece you have in mind.','');
   // the database hands these pages only to someone who has signed in; everything it sends is set as text, never as HTML
   function unseal(){
@@ -143,7 +146,7 @@
         if(/^(data:image\/(jpeg|webp|png);base64,|[a-z0-9-]+\.(jpg|webp)(\?v=\w+)?$)/.test(c.photo)){ im.src=c.photo; im.alt=c.alt; var f=p.querySelector('.frame'); f.className='frame'; f.replaceChildren(im); p.querySelector('.caption').textContent=c.caption; }
         t.classList.add('fresh'); p.classList.add('fresh');
       });
-      sealed=false; layout();
+      sealed=false; note(''); layout();
     }).catch(function(){ sealText('These pages didn’t open. Check your connection and try again.','Try again'); layout(); });
   }
   book.addEventListener('click',function(e){

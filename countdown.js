@@ -30,7 +30,7 @@ const WREATH=(()=>{let s='<svg class="wreath" viewBox="0 0 100 100" aria-hidden=
  return s+'<path d="M50 84l-16 8 4-14zM50 84l16 8-4-14z" fill="#c21d33"/><path d="M50 84C40 74 28 76 30 86s14 2 20-2zM50 84c10-10 22-8 20 2s-14 2-20-2z" fill="#d6283f"/><circle cx="50" cy="84" r="4" fill="#a3142a"/></svg>'})();
 
 const LAUNCH=Date.parse('2026-12-31T00:00:00-05:00'),BASE=Date.parse('2026-11-30T00:00:00-05:00'),DAY=864e5;
-const MIDNIGHT=Date.parse('2027-01-01T00:00:00-05:00');
+const MIDNIGHT=Date.parse('2027-01-01T00:00:00-05:00'),BLOOM=MIDNIGHT+7*DAY; // January 8: the New Year greeting is over, the lotus stays
 const NY=window.NileNewYear||{render(){},burst(){}};
 const at=d=>Date.parse(`2026-12-${String(d).padStart(2,'0')}T00:00:00-05:00`);
 const fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'});
@@ -47,7 +47,9 @@ function render(){
  if(live)for(const g of G)if((!g.enter||t>=MIDNIGHT)&&!opened.includes(g.day))opened.push(g.day);
  const last=G.length-1,seen=opened.includes(G[last].day);
  if(live&&seen&&cur===null)cur=last;
- el('title').textContent=!live?'Something magical opens on New Year’s Eve':t<MIDNIGHT?'We’re open! Count down to midnight with us':'We’re open! Happy New Year';
+ el('title').textContent=!live?'Something magical opens on New Year’s Eve':t<MIDNIGHT?'We’re open! Count down to midnight with us':t<BLOOM?'We’re open! Happy New Year':'The New Year lotus is in full bloom';
+ document.title=(t<MIDNIGHT?'Countdown to New Year’s Eve':t<BLOOM?'Happy New Year 2027':'The New Year Lotus')+' | Nile Crafted Studio';
+ if(t>=MIDNIGHT)el('share').textContent='Share this page';
  el('clock').hidden=el('clockSay').hidden=t>=MIDNIGHT;el('dl').parentNode.hidden=live;el('cta').hidden=live;
  NY.render(t,live&&seen);
  el('sub').textContent=live?'From Staten Island to the Nile: thank you for counting down with us.':'From Staten Island to the Nile: our last door opens December 31, and at midnight the New Year begins.';
@@ -90,8 +92,8 @@ el('midnight').addEventListener('click',()=>{off=null;all=false;cur=null;night=D
 el('again').addEventListener('click',()=>{try{['ncs-doors2','ncs-petals','ncs-wish'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()});
 
 // share the countdown
-el('share').addEventListener('click',async()=>{const b=el('share'),url='https://www.nilecraftedstudio.com/countdown.html',text='Something magical opens on New Year’s Eve: Nile Crafted Studio’s countdown.';
- try{if(navigator.share){await navigator.share({title:'Nile Crafted Studio countdown',text,url});return}await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent='Share the countdown',2200)}catch(e){}});
+el('share').addEventListener('click',async()=>{const b=el('share'),url='https://www.nilecraftedstudio.com/countdown.html',ny=now()>=MIDNIGHT,label=ny?'Share this page':'Share the countdown',text=ny?'The New Year lotus from Nile Crafted Studio: seven petals, each with a small surprise.':'Something magical opens on New Year’s Eve: Nile Crafted Studio’s countdown.';
+ try{if(navigator.share){await navigator.share({title:ny?'The New Year lotus':'Nile Crafted Studio countdown',text,url});return}await navigator.clipboard.writeText(url);b.textContent='Link copied';setTimeout(()=>b.textContent=label,2200)}catch(e){}});
 
 // garland with twinkling bulbs
 {const cols=['#ff4d5e','#ffd166','#5fd38d','#7cc4ff','#fff3d6'];const P='M0 12 Q112 62 225 22 T450 22 T675 22 T900 12';
