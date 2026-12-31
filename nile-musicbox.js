@@ -74,7 +74,6 @@
     tone.connect(dry);
     dry.connect(comp); comp.connect(master); master.connect(ctx.destination);
     master._in = tone;
-    loadViolin();
   }
   // one music-box tine: bright metallic strike that rings and fades
   var PARTIALS = [[1, 1, 1.9], [2, 0.32, 0.7], [3, 0.12, 0.35], [5.4, 0.07, 0.1], [8.9, 0.035, 0.05]];
@@ -99,6 +98,13 @@
   var VIOLIN_LEVEL = 3.0, vlnBufs = {};
   // The same recordings are kept as FLAC (lossless: sample-for-sample identical, about half the download).
   // A browser that can't decode FLAC falls back to the original WAV.
+  // Downloaded once the music starts, and not before the page itself has loaded: the violin's first note comes
+  // 16 beats (about 12 seconds) into the tune, and a visitor who keeps the music off never downloads it.
+  var violinAsked = false;
+  function wantViolin() {
+    if (violinAsked) return; violinAsked = true;
+    if (document.readyState === 'complete') loadViolin(); else window.addEventListener('load', loadViolin);
+  }
   function loadViolin() {
     Object.keys(VLN).forEach(function (k) {
       function get(ext, next) {
@@ -159,7 +165,7 @@
     return ctx.resume().then(function () {
       if (ctx.state !== 'running') { setUI(false); return false; }
       if (!playing) {
-        playing = true; startAt = ctx.currentTime + 0.15; nextIdx = 0; loopN = 0;
+        playing = true; startAt = ctx.currentTime + 0.15; nextIdx = 0; loopN = 0; wantViolin();
         clearInterval(timer); timer = setInterval(schedule, 120); schedule();
       }
       fade(VOLUME, 3); setUI(true); hint(); return true;
