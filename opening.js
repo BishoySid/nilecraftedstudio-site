@@ -256,6 +256,7 @@
       $('sub').textContent = next === 'open' ? 'Come in, and see what we can make for your story.' : next === 'new' ? 'Our doors are about to open. Stay close.' : 'Our doors open with the New Year.';
       if (watched && !calm.matches) { $('bloom').classList.remove('on'); void $('bloom').offsetWidth; $('bloom').classList.add('on'); }
       buttons();
+      if (next === 'new') setTimeout(check, 6000); // a moment for the greeting, then the doors open
     }
     if (clock) {
       var t = newYork(now), hm = t.toLocaleTimeString('en-US', { timeZone: 'UTC', hour: 'numeric', minute: '2-digit' });
