@@ -3,13 +3,19 @@
    - Counts only on nilecraftedstudio.com, never on copies or previews.
    - Counts nothing while the door is closed, and never the studio's own browsers (they hold a door key).
    - Never sends the part of an address after "#", or unknown "?" parameters: private links live there.
-   - No advertising features. In Europe and the UK it stores no cookies. */
+   - No advertising features. On a European time zone it stores no cookies. */
 (function () {
   'use strict';
   var ID = 'G-YSGMH8YSYP';
   if (!/^G-[A-Z0-9]{6,}$/.test(ID) || !/^(www\.)?nilecraftedstudio\.com$/.test(location.hostname)) return;
 
   function keyHolder() { try { return !!localStorage.getItem('ncs-door'); } catch (e) { return false; } }
+
+  // By time zone: Google's own per-country consent setting refused cookies everywhere when tested.
+  function inEurope() {
+    var z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    return /^(Europe\/|Arctic\/|Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta)/.test(z);
+  }
 
   function start() {
     if (keyHolder()) return;
@@ -19,15 +25,11 @@
 
     window.dataLayer = window.dataLayer || [];
     function gtag() { window.dataLayer.push(arguments); }
-    var no = { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
-    gtag('consent', 'default', Object.assign({ analytics_storage: 'granted' }, no));
-    gtag('consent', 'default', Object.assign({ analytics_storage: 'denied', region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'] }, no));
+    // Set before anything else, or the first page view carries the full address.
+    gtag('set', { page_location: location.origin + location.pathname + (query ? '?' + query : '') });
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: inEurope() ? 'denied' : 'granted' });
     gtag('js', new Date());
-    gtag('config', ID, {
-      page_location: location.origin + location.pathname + (query ? '?' + query : ''),
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false
-    });
+    gtag('config', ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
     var s = document.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
