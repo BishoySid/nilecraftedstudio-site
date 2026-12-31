@@ -50,7 +50,7 @@
   page.style.visibility = 'hidden';
   window.NileDoorShut = true;
   who(link ? link[2] : get(IN)).then(function (name) {
-    if (!name) return NileDoor.everyone(false);
+    if (!name) return NileDoor.everyone(true);
     if (link) {
       if (name === 'owner' || !get(IN)) put(IN, link[2]);
       if (link[1] === 'enter') history.replaceState(null, '', location.pathname);
