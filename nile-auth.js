@@ -31,7 +31,6 @@ async function record(user, appleName) {
 
 window.NileAuth = {
   init(config) {
-    if (auth) return;   // the home page has two callers
     const app = initializeApp(config);
     auth = getAuth(app);
     db = getFirestore(app);
@@ -73,12 +72,6 @@ window.NileAuth = {
   async isHost(user) {
     if (!db || !user || !user.email) return false;
     try { const s = await getDoc(doc(db, 'hosts', user.email.toLowerCase())); return s.exists() && s.data().ribbon === true; } catch (e) { return false; }
-  },
-  // a page kept for signed-in guests; the Firestore rules refuse everyone else
-  async member(name) {
-    const s = await getDoc(doc(db, 'members', name));
-    if (!s.exists()) throw new Error('empty');
-    return s.data();
   },
   // throws if it could not be saved, so the form can offer email instead
   async feedback(user, f) {
