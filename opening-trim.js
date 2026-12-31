@@ -13,10 +13,11 @@
     Promise.all(['line', 'knot', 'l', 'r', 'side', 'light'].map(function (n) { return new Promise(function (r) { var i = new Image(); i.onload = i.onerror = r; i.src = '/trim-' + n + '.webp?v=20261230'; }); })).then(function () { ready = true; look(); });
   }
   function look() {
-    var on = Date.now() >= SHOW && /new|count/.test(document.body.dataset.phase);
+    var on = Date.now() >= SHOW && document.body.dataset.phase !== 'open';
+    document.body.classList.toggle('trimmed', on); // keep the room from the first moment, so nothing jumps when the pictures arrive
     if (on && !t) build();
     if (!t || (on && !ready)) return;
-    document.body.classList.toggle('trimmed', on); fit(); t.classList.toggle('on', on);
+    fit(); t.classList.toggle('on', on);
   }
   look(); setInterval(look, 500);
 })();

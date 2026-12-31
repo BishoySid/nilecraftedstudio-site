@@ -1,0 +1,9 @@
+/* The studio's clock in the header: a small sister of the timepiece on opening.html, December 31, 2026 */
+.nile-clock{display:flex;align-items:center;gap:9px;flex:none;color:var(--ink,#3b2a1e);text-decoration:none;border-radius:10px}
+.nile-clock svg{display:block;width:44px;height:55px;overflow:visible;filter:drop-shadow(0 2px 3px #4a332455)}
+.nile-clock span{display:grid;font:500 12px/1.3 Jost,"Helvetica Neue",Arial,sans-serif;color:#6e5644;white-space:nowrap}
+.nile-clock b{font:600 18px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink,#3b2a1e)}
+.nile-clock:hover b{color:#7f6323}
+@media (max-width:1180px){.nile-clock span{display:none}}
+@media (max-width:699px){.nile-clock{margin-right:2px}.nile-clock svg{width:36px;height:45px}.nile-clock{min-width:40px;min-height:44px;justify-content:center}}
+@media (max-width:339px){.nile-clock{display:none}}
