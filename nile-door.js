@@ -10,7 +10,7 @@
 (function () {
   'use strict';
   var D = {
-    latest: Date.parse('2027-01-02T00:00:00-05:00'), // open for everyone from here on, whatever else happens
+    latest: Date.parse('2027-01-01T00:00:00-05:00'), // open for everyone from here on, whatever else happens
     signal: 'https://firestore.googleapis.com/v1/projects/nile-crafted-studio/databases/(default)/documents/site/door',
     keys: { '75f44c0c806bb939215ad4df68bca62b702cd5306aa845f54b3f89d44efdf6cc': 'guest', '50c26ac08532ec01c926f5ac806605c66e582142237cec043678d46055a5543d': 'owner' }
   };
