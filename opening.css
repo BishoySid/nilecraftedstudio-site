@@ -1,18 +1,31 @@
 /* The timepiece (opening.html, opening.js), December 30, 2026 */
-:root{color-scheme:dark;--gold:#f0c566;--cream:#fbf3e0;--soft:#c8d0e4}
+:root{color-scheme:dark;--gold:#f0cd72;--cream:#fbf3e0;--soft:#c8d0e4}
 *{box-sizing:border-box;min-width:0;margin:0}
 html{background:#070f26}
 body{min-height:100vh;min-height:100svh;overflow-x:clip;background:radial-gradient(90% 80% at 50% 34%,#1a3164 0,#0f1f47 45%,#070f26 100%) fixed;color:var(--cream);font:17px/1.5 Jost,system-ui,sans-serif}
 main{position:relative;overflow:clip;z-index:1;min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-content:center;gap:clamp(16px,3vh,34px);padding:max(16px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
 .watch{pointer-events:none;--d:min(90vw,58svh,620px);position:relative;width:var(--d);height:var(--d);margin-top:calc(var(--d)*.2)}
-.watch>svg,.watch>div{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.watch::before{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 calc(var(--d)*.05) calc(var(--d)*.13) #000c,0 0 calc(var(--d)*.3) #e3bf6e1f}
-.watch>.metal{inset:auto;border-radius:50%;background:conic-gradient(from var(--a),#fff6cf,#f6c65e 5%,#b8741a 13%,#6e3f0a 19%,#c98a2a 25%,#ffe39a 31%,#fffbe6 34%,#e9ad45 40%,#96590f 48%,#5e3407 54%,#b8741a 60%,#ffd97f 67%,#fff6cf 70%,#d9982f 77%,#7d4a0c 85%,#d9982f 92%,#ffe9a6 97%,#fff6cf)}
-.watch .hand{will-change:transform}
+.watch{font-size:calc(var(--d)/100)} /* 1em: a hundredth of the watch */
+.watch>.body{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;transform:perspective(170em) rotateX(calc(var(--y,0)*-3.4deg)) rotateY(calc(var(--x,0)*3.4deg))}
+.watch.ready>.body{opacity:1}
+.body svg,.body>div,.body>img{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.body>img,.body>.hand,.body>.lotus,#scale img{position:absolute;inset:auto;max-width:none}
+.body>img,.body>div{translate:calc(var(--x,0)*var(--z,0)*1em) calc(var(--y,0)*var(--z,0)*1em)}
+.watch::before{content:"";position:absolute;inset:2%;border-radius:50%;background:radial-gradient(closest-side,#0a1536 93%,#8a6a24);box-shadow:0 calc(var(--d)*.05) calc(var(--d)*.13) #000c,0 0 calc(var(--d)*.3) #e8c66a1c}
+.watch .hand{will-change:transform;background-size:100% 100%;background-repeat:no-repeat}
+.hand i{position:absolute;inset:0;background-repeat:no-repeat}.hand i+i{will-change:opacity}
+.body>.cast{opacity:.5;translate:calc((var(--x,0)*var(--z,0) + var(--s)*.55)*1em) calc((var(--y,0)*var(--z,0) + var(--s)*.85)*1em)}
 body:not([data-phase=open]) .hand.clock{display:none}
-/* light on turning wheels, and a sunray finish on the blue ring */
-.light-wheel{border-radius:50%;background:conic-gradient(from 20deg,#fff0 0,#fff8 5%,#fff0 12%,#0003 24%,#fff0 34%,#fff5 46%,#fff0 54%,#0004 70%,#fff0 80%,#fff4 90%,#fff0);-webkit-mask:radial-gradient(closest-side,#0000 14.9%,#000 15.2% 17.6%,#0000 17.9% 40%,#000 40.6% 45%,#0000 45.6%);mask:radial-gradient(closest-side,#0000 14.9%,#000 15.2% 17.6%,#0000 17.9% 40%,#000 40.6% 45%,#0000 45.6%)}
-.light-sun{border-radius:50%;background:conic-gradient(from -52deg,#bcd2ff52 0,#bcd2ff00 9%,#0002 22%,#bcd2ff14 31%,#0000 38%,#bcd2ff3a 50%,#0000 60%,#0003 74%,#bcd2ff12 84%,#0000 90%,#bcd2ff52);-webkit-mask:radial-gradient(closest-side,#0000 71.4%,#000 71.6% 91%,#0000 91.2%);mask:radial-gradient(closest-side,#0000 71.4%,#000 71.6% 91%,#0000 91.2%)}
+.lotus{will-change:transform}.lotus img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(.25em .4em .3em #1a0f02b0)}.lotus .pistil{inset:35.7%;width:28.6%;height:28.6%;transform:scale(.62);filter:none}
+/* light that stays put while the metal turns, and a gleam that travels round the rim */
+.light-wheel,.light-rim{border-radius:50%}
+.light-wheel{background:conic-gradient(from 22deg,#fff0 0,#fff7dcb8 5%,#fff0 13%,#1c12004d 25%,#fff0 35%,#fff7dc80 46%,#fff0 55%,#1c120066 71%,#fff0 81%,#fff7dc70 90%,#fff0)}
+.light-wheel{-webkit-mask:radial-gradient(closest-side,#0000 40.3%,#000 40.7% 42.4%,#0000 43%);mask:radial-gradient(closest-side,#0000 40.3%,#000 40.7% 42.4%,#0000 43%)}
+.push{z-index:0}body[data-phase=open] .push{pointer-events:auto;cursor:pointer}.push{transition:transform .12s}.push.r.in{transform:translate(-.36em,.7em)}.push.l.in{transform:translate(.36em,.7em)}
+#scale .fresh{animation:fresh .45s both}@keyframes fresh{from{opacity:0}}
+.turned .print{animation:over .5s cubic-bezier(.3,.7,.3,1) both}.turned .print:nth-child(2){animation-delay:.06s}.turned .print:nth-child(3){animation-delay:.12s}@keyframes over{from{transform:scaleX(0)}}
+.light-rim{background:conic-gradient(from calc(-58deg + var(--x,0)*34deg + var(--y,0)*20deg),#fff0 0,#fffdf0d0 3%,#fff0 7%,#fff0 47%,#fff6d690 50%,#fff0 54%,#fff0);-webkit-mask:radial-gradient(closest-side,#0000 91.5%,#000 93% 95%,#0000 96.6%);mask:radial-gradient(closest-side,#0000 91.5%,#000 93% 95%,#0000 96.6%)}
+.body>.glass{translate:calc(var(--x,0)*-1.3em) calc(var(--y,0)*-1.3em)}
 .sound{position:absolute;z-index:2;right:88%;bottom:3%;pointer-events:auto;min-width:44px;height:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 16px 0 12px;border-radius:999px;border:1px solid #f0c56699;background:#0b1836d9;color:var(--gold);font:500 15px Jost,system-ui,sans-serif;white-space:nowrap;cursor:pointer}
 .sound:hover{border-color:var(--gold)}.sound svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}.sound svg path:first-child{stroke:none}
 .sound .waves,.sound.on .cross{display:none}.sound.on .waves{display:inline}
@@ -37,23 +50,22 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 .enter{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .enter[hidden],.left[hidden]{display:none}
 .btn{min-height:48px;display:inline-flex;align-items:center;padding:0 26px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold);font:500 16px Jost,system-ui,sans-serif;text-decoration:none;cursor:pointer}
-.btn.gold{background:linear-gradient(#ffe7a3,#e2a640 55%,#c98a2a);color:#2c1d08}
+.btn.gold{background:linear-gradient(#fff0b8,#f3d379 30%,#e0b44c 62%,#c4942f);color:#2c1d08}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* charms on fine chains, hung from the top of the page */
 .charms{position:absolute;z-index:1;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none;--c:min(17vw,72px);--l:12px}
-.charm{width:var(--c);transform-origin:50% 0;will-change:transform}
+.charm{position:relative;width:var(--c);transform-origin:50% 0;will-change:transform}
 .chain{display:block;width:8px;height:var(--l);margin:0 auto}
 .disc{position:relative;display:block;width:var(--c);height:var(--c);padding:0;border:0;background:none;border-radius:50%;box-shadow:0 10px 22px #0009;pointer-events:auto}
-.disc .metal{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from var(--a),#fff6cf,#f6c65e 5%,#b8741a 13%,#6e3f0a 19%,#c98a2a 25%,#ffe39a 31%,#fffbe6 34%,#e9ad45 40%,#96590f 48%,#5e3407 54%,#b8741a 60%,#ffd97f 67%,#fff6cf 70%,#d9982f 77%,#7d4a0c 85%,#d9982f 92%,#ffe9a6 97%,#fff6cf)}
-.disc>span{position:absolute;inset:6%;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 2px 7px #0007}
+.disc .rim{position:absolute;left:-5%;top:-10.24%;width:110%;height:115.24%;max-width:none;z-index:1;pointer-events:none}
+.disc>span{position:absolute;inset:3.5%;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 2px 7px #0007}
 .wed .disc>span{background:radial-gradient(circle at 40% 30%,#6a4047,#3a2227)}.wed img{width:74%;height:auto;margin-top:-2%}
 .shop .disc>span{background:radial-gradient(circle at 40% 30%,#fffdf8,#efe3cc)}.shop img{width:88%;height:auto}
 .locket{display:none}
 .locket .disc{cursor:pointer;perspective:500px}
-.locket .face{background:url(/founder-portrait.webp?v=20261230) 65% 13%/235% auto}
-.locket .disc>.lid{inset:0;box-shadow:none;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,.8,.3,1);backface-visibility:visible}
-.lid svg{position:absolute;inset:0}
-.locket [aria-expanded=true] .lid{transform:rotateX(158deg)}
+.locket .face{background:url(/founder-locket.webp?v=20261231) 50%/cover}
+.locket .disc>.lid{inset:0;z-index:2;box-shadow:none;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,.8,.3,1);backface-visibility:visible}
+.locket [aria-expanded=true] .lid{transform:rotateX(91deg)}
 @media (max-height:560px){.charms{display:none}}
 .works{position:fixed;inset:0;overflow:hidden;opacity:.13}
 .works svg{position:absolute;overflow:visible;animation:turn var(--t) linear infinite}
@@ -90,3 +102,17 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
  body[data-phase=count] .words:has(.enter[hidden]) .sub,.words .name{display:none}.words{gap:8px}
 }
 @media (max-height:480px) and (min-aspect-ratio:11/10){.makes{font-size:14px}.makes small{display:none}.notify .btn{min-height:44px}}
+/* the chronograph's buttons and reading */
+.chrono{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.chrono[hidden]{display:none}
+.chrono .btn{min-width:88px;min-height:44px;justify-content:center;padding:0 18px;color:var(--cream)}.chrono .btn:hover:not(:disabled){background:#f0cd7222}.chrono .btn:disabled{opacity:.45;cursor:default}
+.run{font:500 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--gold);min-width:4.1em;white-space:nowrap}.run small{font-size:.7em}
+@media (max-width:699px) and (max-aspect-ratio:11/10){.chrono{justify-content:center}.run{font-size:28px}}
+/* in the home page's frame: the watch, the time and the chronograph */
+.face,.face body{background:none}.face .works,.face .charms,.face .name,.face .makes,.face .enter,.face .notify,.face .reach,.face .trim{display:none!important}
+.face .words{gap:14px}.face .watch::before{box-shadow:0 calc(var(--d)*.02) calc(var(--d)*.05) #000b}
+@media (max-width:699px){.face main{align-content:start;padding-top:4px;gap:26px}.face .watch{--d:min(80vw,340px)}}
+@media (max-height:1000px) and (min-aspect-ratio:11/10){body[data-phase=open] .words .name{display:none}}
+@media (max-height:720px) and (min-aspect-ratio:11/10){body[data-phase=open] .makes{display:none}}
+.tag{position:absolute;top:calc(var(--l) + var(--c)*1.09);left:50%;translate:-50% 0;font:500 14px/1.2 Jost,system-ui,sans-serif;color:var(--gold);white-space:nowrap;text-shadow:0 1px 3px #000a}
+.locket .disc:hover{filter:brightness(1.07)}
+@media (max-height:720px){.tag{display:none}}

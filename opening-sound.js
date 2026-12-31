@@ -4,25 +4,25 @@
  * drops onto the other stone. Their spacing follows from how fast the balance is swinging as it passes the lever
  * (opening-physics.js). The two stones sound slightly different, which makes the tick and the tock.
  * Five beats bring the long hand onto its next mark, and it lands there with the faintest chime: one tine of the studio's
- * music box (nile-musicbox.js), high D in its key of G, with the same overtones and the same soft top.
+ * music box (nile-musicbox.js), high D in its key of G, with the same overtones and a softer top.
  * Everything is kept very quiet, like a pocket watch held near the ear. The page is silent until someone asks for it.
  */
 (function (root) {
   'use strict';
   var TAU = 2 * Math.PI, W0 = TAU * 2.5, SWING = 266, LIFT = Math.asin(26 / SWING) / W0, LOCK = Math.asin(18 / SWING) / W0; // seconds before and after the middle
   // [frequency, how long it rings in seconds, strength]: small, light parts, on the notes of the music box
-  var TICK = [[2349, .0042, .28], [3136, .0040, .50], [4699, .0034, .62], [6272, .0024, .34]];
-  var CASE = [[1568, .012, .05], [3136, .018, .035]]; // the gold case answers softly
+  var TICK = [[1175, .0062, .34], [1568, .0058, .50], [2349, .0044, .34], [3136, .0030, .10]];
+  var CASE = [[784, .014, .05], [1568, .018, .035]]; // the gold case answers softly
   var CHIME = [[2349.3, .30, 1], [4698.6, .11, .30], [7048, .055, .10]];
   function random(seed) { return function () { seed = seed * 16807 % 2147483647; return seed / 1073741823.5 - 1; }; }
   function knock(out, rate, at, power, modes, pitch, noise, rnd, soft) {
-    var i0 = Math.round(at * rate), last = 0; soft = soft || .0004;
+    var i0 = Math.round(at * rate), last = 0; soft = soft || .0021; // a rounded start: nothing in the sound is sharp
     modes.forEach(function (m) {
       var w = TAU * m[0] * pitch / rate, ph = rnd() * .6, len = Math.min(out.length - i0, Math.ceil(m[1] * 7 * rate));
       if (m[0] * pitch > rate * .45) return;
       for (var i = 0; i < len; i++) out[i0 + i] += power * m[2] * Math.min(1, i / (rate * soft)) * Math.exp(-i / (m[1] * rate)) * Math.sin(w * i + ph);
     });
-    for (var i = 0; i < rate * .004 && i0 + i < out.length; i++) { var n = rnd(); out[i0 + i] += power * noise * (n - last) * Math.exp(-i / (rate * .0007)); last = n; } // the scrape of contact
+    for (var i = 0; i < rate * .004 && i0 + i < out.length; i++) { var n = rnd(); out[i0 + i] += power * noise * .12 * (n - last) * Math.min(1, i / (rate * .001)) * Math.exp(-i / (rate * .0007)); last = n; } // the scrape of contact
   }
   // a beat: side 0 is the tick, side 1 the tock; it starts at the unlocking
   function beat(rate, side, seed) {
@@ -39,18 +39,24 @@
     knock(out, rate, 0, .017, CHIME, 1, 0, random(seed), .003);
     return out;
   }
+  function click(rate) { // a pusher going down and coming back
+    var out = new Float32Array(Math.ceil(rate * .3)), r = random(4711);
+    knock(out, rate, 0, .05, TICK, .62, .2, r); knock(out, rate, 0, .05, CASE, .8, 0, r); knock(out, rate, .11, .024, TICK, .8, .2, r);
+    return out;
+  }
   var kit = { beat: beat, clink: clink, before: LIFT, after: LIFT };
   if (typeof module === 'object') { module.exports = kit; return; }
 
   var MIDNIGHT = Date.parse('2027-01-01T00:00:00-05:00'), AC = root.AudioContext || root.webkitAudioContext, w = document.getElementById('watch');
   if (!AC || !w) return;
-  var ctx, out, beats, clinks, on = false, off = null, next = 0, timer, rest;
+  var ctx, out, beats, clinks, pressed, on = false, off = null, next = 0, timer, rest;
   function prepare() {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // as the music box does: heard on an iPhone set to silent
     ctx = new AC(); out = ctx.createGain(); out.gain.value = 0;
-    var tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 7500; out.connect(tone); tone.connect(ctx.destination); // as the music box has
+    var tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 3800; tone.Q.value = .5; out.connect(tone); tone.connect(ctx.destination); // as the music box has
     var keep = function (data) { var b = ctx.createBuffer(1, data.length, ctx.sampleRate); b.getChannelData(0).set(data); return b; };
     beats = [0, 1].map(function (side) { return [1, 2, 3, 4].map(function (k) { return keep(beat(ctx.sampleRate, side, 911 * k + side * 77)); }); });
+    pressed = keep(click(ctx.sampleRate));
     clinks = [1, 2, 3].map(function (k) { return keep(clink(ctx.sampleRate, 503 * k)); });
   }
   function play(buffer, at, level) {
@@ -65,10 +71,11 @@
     else off += (seen - off) * .04; // follow the clock gently, so the ticks stay even
     for (; next / 5 < now + .7; next++) {
       var at = next / 5 + off - (ctx.outputLatency || ctx.baseLatency || 0), odd = Math.abs(next % 2), k = Math.abs(Math.imul(next, 40503) >> 4);
-      play(beats[odd][k % 4], at - LIFT, .94 + k % 7 * .02);
-      if (next % 5 === 0 && (next <= 0 || document.body.dataset.phase === 'open')) play(clinks[k % 3], at + LIFT, 1); // from midnight until the doors open, the long hand rests at the top
+      play(beats[odd][k % 4], at - LIFT, .62 + k % 7 * .015);
+      if (next % 5 === 0 && (next <= 0 || document.body.dataset.phase === 'open')) play(clinks[k % 3], at + LIFT, .6); // from midnight until the doors open, the long hand rests at the top
     }
   }
+  root.NileTick = { press: function () { if (on && ctx.state === 'running') play(pressed, 0, .7); } };
   function set(want) {
     if (want && !ctx) prepare();
     on = want; clearInterval(timer); clearTimeout(rest);
