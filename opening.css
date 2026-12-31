@@ -60,7 +60,7 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 .shop .disc>span{background:radial-gradient(circle at 40% 30%,#fffdf8,#efe3cc)}.shop img{width:88%;height:auto}
 .locket{display:none}
 .locket .disc{cursor:pointer;perspective:500px}
-.locket .face{background:url(/founder-portrait.webp?v=20261230) 65% 13%/235% auto}
+.locket .face{background:url(/founder-locket.webp?v=20261231) 50%/cover}
 .locket .disc>.lid{inset:0;z-index:2;box-shadow:none;transform-origin:50% 0;transition:transform .9s cubic-bezier(.3,.8,.3,1);backface-visibility:visible}
 .locket [aria-expanded=true] .lid{transform:rotateX(158deg)}
 @media (max-height:560px){.charms{display:none}}
