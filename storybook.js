@@ -136,11 +136,11 @@
     if(!sealed) return Promise.resolve();
     sealText('Turning the pages for you…','');
     return NileAuth.member('storybook').then(function(d){
-      d.chapters.forEach(function(c){
+      JSON.parse(d.data).forEach(function(c){
         var t=book.querySelector('[data-text="'+c.key+'"]'), p=book.querySelector('[data-photo="'+c.key+'"]'); if(!t||!p) return;
         var line=t.querySelector('[data-line]'), more=t.querySelector('[data-more]'), im=document.createElement('img');
         line.textContent=c.line; line.className='drop'; more.textContent=c.more; more.hidden=false; t.querySelector('[data-key]').remove();
-        if(/^data:image\/(jpeg|webp|png);base64,/.test(c.photo)){ im.src=c.photo; im.alt=c.alt; var f=p.querySelector('.frame'); f.className='frame'; f.replaceChildren(im); p.querySelector('.caption').textContent=c.caption; }
+        if(/^(data:image\/(jpeg|webp|png);base64,|[a-z0-9-]+\.(jpg|webp)(\?v=\w+)?$)/.test(c.photo)){ im.src=c.photo; im.alt=c.alt; var f=p.querySelector('.frame'); f.className='frame'; f.replaceChildren(im); p.querySelector('.caption').textContent=c.caption; }
         t.classList.add('fresh'); p.classList.add('fresh');
       });
       sealed=false; layout();
