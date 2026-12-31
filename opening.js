@@ -267,6 +267,8 @@
   movement();
 
   /* ---------- words ---------- */
+  // some computers have no app for texts, so the number shows once the button is pressed there
+  $('text').addEventListener('click', function () { if (matchMedia('(hover:hover) and (pointer:fine)').matches) $('reach').textContent = 'No text window? Text us at (862) 414-0499.'; });
   var open = false, phase = '', me = '', dest = '/', spoken = '', clock = false;
   var NUMS = ['day', 'hour', 'minute', 'second'];
   $('nums').innerHTML = NUMS.map(function () { return '<span><b></b><small></small></span>'; }).join('');
