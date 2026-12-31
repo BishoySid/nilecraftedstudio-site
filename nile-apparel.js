@@ -335,6 +335,8 @@
   var furthest = 0, swiped = false;
 
   function go(n) {
+    clearTimeout(pending); pending = null;
+    n = Math.max(0, Math.min(STEPS.length - 1, n));
     if (n > S.step) { for (var i = S.step; i < n; i++) { if (!validate(i)) { S.step = i; render(); focusErr(); return; } } }
     if (n >= STEPS.length - 1 || n < S.step) returnTo = null;
     errs = {}; S.step = n; furthest = Math.max(furthest, n); save(); render(true);
@@ -391,11 +393,11 @@
     if (target.matches('.nca-nav')) {
       var last = S.step === STEPS.length - 1;
       // editing from the review screen: once the step is complete, go straight back to the review
-      if (returnTo != null && stepOk(S.step)) { setTimeout(forward, reduceMotion ? 0 : 380); return; }
+      if (returnTo != null && stepOk(S.step)) { pending = setTimeout(forward, reduceMotion ? 0 : 380); return; }
       // an optional note was passed over: show it (it sits just above the Next button)
       if (skippedOptional) { scrollTo(skippedOptional); pulse(skippedOptional); return; }
       // step finished: open the next one
-      if (!last && stepOk(S.step)) { setTimeout(forward, reduceMotion ? 0 : 380); return; }
+      if (!last && stepOk(S.step)) { pending = setTimeout(forward, reduceMotion ? 0 : 380); return; }
       scrollTo(target); pulse(target.querySelector('.nca-send') || target.querySelector('.nca-btn:last-child') || target);
       return;
     }
