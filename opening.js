@@ -300,7 +300,7 @@
     var box = $('enter'); box.textContent = ''; box.hidden = !(open || me);
     if (box.hidden) return;
     var a = el('a', 'btn gold', clock ? 'Visit the studio' : open ? 'Come in' : 'Enter the studio'); a.href = dest; box.append(a);
-    if (me === 'owner' && !open) box.append(el('button', 'btn', 'Open it to everyone', ask));
+    if (me === 'owner' && !open && window.top === window.self) box.append(el('button', 'btn', 'Open it to everyone', ask));
   }
   function ask() {
     var box = $('enter'); box.textContent = '';
