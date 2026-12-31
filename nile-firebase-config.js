@@ -12,7 +12,7 @@ window.NILE_FIREBASE = {
 /* The soft opening (nile-welcome.js). Signing in is always optional. */
 window.NILE_OPENING = {
   until: "2027-02-01T00:00:00-05:00",   // after this, the invitation and the feedback band retire on their own
-  apple: false,                         // only Google is switched on; Apple needs a paid Apple developer account
+  apple: true,                          // false hides the Apple button (Apple sign-in needs the paid Apple developer membership)
   from: "2027-01-01T00:00:00-05:00",
   door: "2026-12-31T18:00:00-05:00",    // from this moment the real cut opens the site to everyone; earlier ones are rehearsals
   key: "75f44c0c806bb939215ad4df68bca62b702cd5306aa845f54b3f89d44efdf6cc"
