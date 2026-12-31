@@ -14,7 +14,8 @@
     sms: '+18624140499',
     phoneLabel: '(862) 414-0499',
     categories: ['Bridal & Bridal Party Gifts', 'Personalized Apparel', 'Gifts & Keepsakes', 'Events & Celebrations', 'Business & Group Orders', 'Something else'],
-    // same families as the apparel form; keep the quick start list in index.html in step
+    // same families as the apparel form; keep the quick start list in index.html in step.
+    // nile-occasions.js leaves out dated ones that have passed and adds the ones coming up
     occasions: ['Wedding', 'Engagement', 'Bridal Shower', 'Bachelorette', 'Baby Shower', 'New Baby', 'Baptism / Communion', 'Birthday', 'Anniversary', 'Valentine\'s Day', 'Graduation', 'Eid', 'Holiday', 'Memorial', 'Corporate Event', 'Just Because', 'Other'],
     // same choices as nile-apparel.js; delivery is worded shorter to fit half a phone's width
     budgets: ['Under $50', '$50\u2013$100', '$100\u2013$200', '$200\u2013$400', '$400+', 'Please provide a quote'],
@@ -106,6 +107,7 @@
     // Personalize it: live preview card (sticks to the top of the form while its fields are on screen, keyboard open or not)
     '.ncq-pz{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:2px}',
     '.ncq-pz-h{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:500;margin:0}',
+    '.ncq-pz-h:focus{outline:none!important}',
     '.ncq-pz-h small{font-family:"Jost",system-ui,sans-serif;font-size:13px;color:var(--muted);font-weight:400}',
     '.ncq-pv{position:sticky;top:-24px;z-index:2;margin:-6px -20px 0;padding:8px 20px 12px;background:var(--cream);box-shadow:0 10px 14px -12px rgba(59,42,30,.35)}',
     '@media(min-width:640px){.ncq-pv{top:-32px;margin:-6px -32px 0;padding:8px 32px 12px}}',
@@ -205,7 +207,8 @@
   function personalizeHTML() {
     var c = CONFIG;
     return '<div class="ncq-pz ncq-full" role="group" aria-labelledby="ncq-pz-h">' +
-      '<h3 class="ncq-pz-h" id="ncq-pz-h">Personalize it <small>(optional)</small></h3>' +
+      '<p class="ncq-note" data-ncq-chosen style="margin:0" hidden><span data-ncq-chosensay></span> <button type="button" class="ncq-link" data-ncq-change>Change</button></p>' +
+      '<h3 class="ncq-pz-h" id="ncq-pz-h" tabindex="-1">Personalize it <small>(optional)</small></h3>' +
       '<div class="ncq-pv"><div class="ncq-pv-top"><span class="ncq-pv-lbl" id="ncq-pv-lbl">Live preview</span>' +
       '<div class="ncq-pv-prod" role="group" aria-label="Show the preview on">' + c.products.map(function (p, i) {
         return '<button type="button" data-ncq-prod="' + p.id + '" aria-pressed="' + (i === 0) + '">' + p.id + '</button>';
@@ -344,6 +347,7 @@
     form.querySelector('[data-ncq-wherelabel]').textContent = /Shipping/.test(v) ? 'ZIP code, or city and country' : 'Neighborhood or ZIP code';
   }
   function freshForm() {
+    form.querySelector('[data-ncq-chosen]').hidden = true;
     form.reset(); clearDraft(); ref = ''; productPicked = false; wasSent = false;
     overlay.querySelector('[data-ncq-kept]').hidden = true;
     sync();
@@ -368,7 +372,7 @@
       ' <form novalidate>' +
       '  <div class="ncq-grid">' +
       '   <fieldset class="ncq-chips ncq-full"><legend>What’s the occasion?</legend>' +
-            CONFIG.occasions.map(function (o) { return '<label class="ncq-chip"><input type="radio" name="occasion" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</fieldset>' +
+            (window.NileOccasions ? NileOccasions.offer(CONFIG.occasions) : CONFIG.occasions).map(function (o) { return '<label class="ncq-chip"><input type="radio" name="occasion" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</fieldset>' +
       '   <div class="ncq-f ncq-full"><label for="ncq-cat">What are you looking for?</label><select id="ncq-cat" name="category" required><option value="">Choose one</option>' +
             CONFIG.categories.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
             '<p class="ncq-note" data-ncq-app hidden>Several sizes, or pajamas? Our apparel form goes size by size. <button type="button" class="ncq-link" data-ncq-toapp>Use it instead</button></p></div>' +
@@ -435,6 +439,10 @@
     overlay.querySelector('[data-ncq-fresh]').addEventListener('click', function () {
       freshForm(); setProduct(productFor('')); form.querySelector('#ncq-cat').focus();
     });
+    overlay.querySelector('[data-ncq-change]').addEventListener('click', function () {
+      form.querySelector('[data-ncq-chosen]').hidden = true;
+      dialog.scrollTop = 0; form.querySelector('#ncq-cat').focus({ preventScroll: true });
+    });
     overlay.querySelector('[data-ncq-toapp]').addEventListener('click', function () {
       var from = { occasion: val('occasion'), date: val('date'), place: 'order form' };
       lastFocus = null; close();
@@ -499,7 +507,15 @@
     document.documentElement.classList.add('ncq-open');
     requestAnimationFrame(function () { overlay.classList.add('is-in'); preview(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(preview);
-    setTimeout(function () { form.querySelector(date ? '#ncq-notes' : '#ncq-cat').focus(); }, 60);
+    // the quick start bar already asked the first questions: say what we have and go on from there
+    var ready = !!(date && sel.value), chosen = form.querySelector('[data-ncq-chosen]');
+    chosen.hidden = !ready;
+    if (ready) form.querySelector('[data-ncq-chosensay]').textContent = [val('occasion'), sel.value, new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' \u00b7 ');
+    setTimeout(function () {
+      if (!ready) { form.querySelector('#ncq-cat').focus(); return; }
+      form.querySelector('#ncq-pz-h').focus({ preventScroll: true });
+      dialog.scrollTop += form.querySelector('.ncq-pz').getBoundingClientRect().top - dialog.getBoundingClientRect().top;
+    }, 60);
   }
 
   function isOpen() { return overlay && !overlay.hidden && overlay.classList.contains('is-in'); }

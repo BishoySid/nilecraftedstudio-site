@@ -19,7 +19,7 @@
   var OCCASIONS = [
     ['Birthdays', ['Kids Birthday Party', "Baby's First Birthday", 'Adult Birthday Party', 'Sweet 16 / Quinceañera', 'Character-Themed Birthday', 'Princess / Fairytale Party', 'Superhero-Themed Party']],
     ['Weddings & love', ['Wedding / Bridal Shower', 'Bachelorette / Bachelor Party', 'Engagement Party', 'Anniversary', "Valentine's Day"]],
-    ['Holidays', ['Christmas', 'Halloween', 'Easter', 'Thanksgiving', "New Year's Celebration", 'Hanukkah', 'Eid', 'Diwali']],
+    ['Holidays', ['Christmas', 'Halloween', 'Easter', "Mother's Day", "Father's Day", 'Thanksgiving', "New Year's Celebration", 'Hanukkah', 'Eid', 'Diwali']],
     ['Family & faith', ['Family Reunion', 'Mommy & Me / Daddy & Me', 'Baby Shower / Gender Reveal', 'Baptism / Christening', 'First Communion / Confirmation', 'Memorial / Celebration of Life']],
     ['Trips', ['Theme Park Vacation / Matching Family Outfits', 'Family Vacation / Cruise', 'Summer Camp']],
     ['School, teams & work', ['Graduation / School Celebration', 'School Spirit / PTA / Class Trip', 'Sports / Dance Team', 'Corporate / Business Logo Shirts', 'Fundraiser / Charity Event']],
@@ -690,7 +690,7 @@
   var FROM_QUICK = {
     'Wedding': 'Wedding / Bridal Shower', 'Bridal Shower': 'Wedding / Bridal Shower', 'Engagement': 'Engagement Party',
     'Bachelorette': 'Bachelorette / Bachelor Party', 'Baby Shower': 'Baby Shower / Gender Reveal', 'Baptism / Communion': 'Baptism / Christening',
-    'Anniversary': 'Anniversary', "Valentine's Day": "Valentine's Day", 'Graduation': 'Graduation / School Celebration', 'Eid': 'Eid',
+    'Anniversary': 'Anniversary', "Valentine's Day": "Valentine's Day", 'Easter': 'Easter', "Mother's Day": "Mother's Day", "Father's Day": "Father's Day", 'Graduation': 'Graduation / School Celebration', 'Eid': 'Eid',
     'Memorial': 'Memorial / Celebration of Life', 'Corporate Event': 'Corporate / Business Logo Shirts', 'Just Because': 'Custom Gift / Just Because'
   };
   var RING = { 'Birthday': 0, 'Holiday': 2, 'New Baby': 3 };   // several apparel occasions fit: turn the ring there and let them pick
