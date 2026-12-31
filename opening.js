@@ -111,14 +111,18 @@
       '<div class="charm shop">' + link() + '<div class="disc">' + gold + '<span><img src="/logo-shop-name.webp" width="560" height="275" alt="Nile Crafted Studio Shop"></span></div></div>' +
       '<div class="charm locket">' + link() + '<button type="button" class="disc" aria-expanded="false" aria-label="Open the locket">' + gold + '<span class="face" role="img" aria-label="Portrait of the studio’s founder"></span><span class="lid"><img class="rim" alt="" src="' + pic('lid') + '"></span></button><small class="tag" aria-hidden="true"></small></div>';
     Array.prototype.forEach.call(box.children, function (el, i) { charms.push({ el: el, p: new NilePhysics.Charm([1.5, 1.9, 1.35][i], i + 1) }); });
-    // the locket opens by itself soon after the page appears and stays open; a press closes or opens it
+    // soon after someone arrives the locket opens by itself, shows the portrait for two seconds and closes; a press takes over from then on
     var lock = box.querySelector('button'), tag = box.querySelector('.tag');
     function swing(on) {
       lock.setAttribute('aria-expanded', on); lock.setAttribute('aria-label', on ? 'Close the locket' : 'Open the locket');
       tag.textContent = on ? 'Our founder' : 'Press to open'; charms[2].p.v += on ? .3 : -.2;
     }
-    lock.addEventListener('click', function () { swing(this.getAttribute('aria-expanded') !== 'true'); });
-    setTimeout(function () { swing(true); }, calm.matches ? 0 : 1800);
+    var show;
+    lock.addEventListener('click', function () { clearTimeout(show); swing(this.getAttribute('aria-expanded') !== 'true'); });
+    (function greet() {
+      if (document.hidden) { document.addEventListener('visibilitychange', greet, { once: true }); return; } // wait until the page is looked at
+      show = setTimeout(function () { swing(true); show = setTimeout(function () { swing(false); }, 2900); }, 1800); // .9 s to swing open, then two seconds in view
+    })();
   })();
 
   // the great wheels behind the watch
