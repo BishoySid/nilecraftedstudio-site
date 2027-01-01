@@ -1,6 +1,6 @@
 /* nile-welcome.js · the soft opening on the home page (Dec 30 2026). Styles: nile-welcome.css.
    1. A one-time invitation to sign in with Apple or Google. It can always be skipped.
-   2. Suggestions, opened from the section above the footer: private, no sign-in, with email or text if they can't be sent.
+   2. Suggestions, opened from the open book near the top and from the footer: private, no sign-in, with email or text if they can't be sent.
    3. The opening moment for the studio's own host: recognized by sign-in (a private list in Firestore) or by a private link.
    Settings: nile-firebase-config.js. Firebase loads only when it is needed. Everything here retires on the "until" date. */
 (function () {
@@ -115,13 +115,14 @@
       '<button type="button" class="nw-go" data-x>Look around</button><button type="button" class="nw-skip" data-fb>Share your thoughts now</button>', 'nwT');
     dlg.querySelector('h2').textContent = n ? 'Thank you, ' + n + '.' : 'Thank you.';
   }
-  function feedback() {
+  function feedback(stars) {
     show('<p class="nw-eye">Suggestions</p><h2 id="nwT">Help us get better</h2>' +
       '<form class="nw-f" novalidate><fieldset><legend>How was your visit? Tap a lotus, from one to five.</legend><div class="nw-stars">' +
       [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" name="stars" id="nw' + n + '" value="' + n + '"><label for="nw' + n + '" title="' + n + ' of 5">' + LOTUS + '<span>' + n + ' of 5</span></label>'; }).join('') + '</div></fieldset>' +
       '<label class="nw-l" for="nwText">What did you love, and what could be better?</label><textarea id="nwText" name="text" rows="4" maxlength="1500"></textarea>' +
       '<label class="nw-l" for="nwC">Email or phone, only if you’d like a reply</label><input class="nw-i" id="nwC" name="contact" maxlength="120" autocomplete="email">' +
       '<p class="nw-msg" role="status"></p><button type="submit" class="nw-go" data-via="save">Send to the studio</button><p class="nw-fine">Only the studio reads this. It never appears on the website. Checked for spam by reCAPTCHA: Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p></form>', 'nwT');
+    var pick = stars && dlg.querySelector('#nw' + stars); if (pick) pick.checked = true; // a lotus tapped in the open book near the top
   }
   function compose(via, stars, text) {
     var body = 'My visit to nilecraftedstudio.com' + (stars ? ': ' + stars + ' of 5' : '') + '\n\n' + text;
@@ -145,7 +146,7 @@
   });
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-in],[data-fb],[data-sign]'); if (!t) return;
-    if (t.hasAttribute('data-fb')) { e.preventDefault(); feedback(); return; }
+    if (t.hasAttribute('data-fb')) { e.preventDefault(); feedback(t.getAttribute('data-fb')); return; }
     if (t.hasAttribute('data-sign')) { invite(); return; }
     if (!window.NileAuth || !loading) { say('One moment, sign-in is still loading. Please tap again.'); auth().catch(function () {}); return; }
     var which = t.getAttribute('data-in'), box = dlg.querySelector('.nw-in');
