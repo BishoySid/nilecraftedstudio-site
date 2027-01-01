@@ -9,7 +9,7 @@
     city.formatToParts(now).forEach(function (x) { p[x.type] = +x.value; });
     var m = p.minute + s / 60, h = p.hour % 12 + m / 60, text = read.format(now);
     [h * 30, m * 6, calm.matches ? 0 : s * 6].forEach(function (d, i) { turns[i].setAttribute('transform', 'rotate(' + d.toFixed(1) + ' 50 72)'); });
-    if (text !== said) { said = text; a.querySelector('b').textContent = text; a.setAttribute('aria-label', 'Studio time: ' + text + ' in New York. See the watch'); }
+    if (text !== said) { said = text; a.querySelector('b').textContent = text; a.setAttribute('aria-label', text + ' New York, studio time. See the watch'); }
     setTimeout(tick, 1003 - Date.now() % 1e3);
   }
   tick();

@@ -291,7 +291,7 @@
   function val(name) { var el = form.querySelector('[name="' + name + '"]' + (form.querySelector('input[type=radio][name="' + name + '"]') ? ':checked' : '')); return el ? el.value.trim() : ''; }
 
   // ---------- one menu per category ----------
-  var ANY = 'Something else', menu = null, pieceId = '', piecePicked = false, inkPicked = false, colorPicked = false, logo = null, logoRaw = null, mock = null, mockState = '';
+  var ANY = 'Something else', menu = null, pieceId = '', piecePicked = false, inkPicked = false, colorPicked = false, placePicked = false, logo = null, logoRaw = null, mock = null, mockState = '';
   function menuFor(category) { return NileMenus.menus[category] ? category : ANY; }
   function piece() { return NileMenus.piece(menu, pieceId); }
   function $(q) { return form.querySelector(q); }
@@ -332,7 +332,7 @@
       $('[data-ncq-look]').innerHTML =
         (p.colors.length ? swatches('itemcolor', p.colorAsk || 'Color of the ' + p.one, p.colors, has(p.colors.map(function (k) { return k[0]; }), colorPicked ? was.itemcolor : '')) : '') +
         (p.style ? plain('style', p.style[0], p.style[1], has(p.style[1], was.style)) : '') +
-        (p.place ? plain('place', 'Where should it go?', p.place, has(p.place, was.place)) : '');
+        (p.place ? plain('place', 'Where should it go?', p.place, has(p.place, placePicked ? was.place : '')) : '');
       $('[data-ncq-l1]').textContent = p.l1[0]; $('#ncq-l1').placeholder = p.l1[1];
       $('[data-ncq-l2]').textContent = p.l2[0]; $('#ncq-l2').placeholder = p.l2[1];
       $('[data-ncq-inkask]').textContent = p.inkAsk || 'Lettering color';
@@ -508,7 +508,7 @@
   // did the visitor add anything, beyond what the card filled in for them?
   function typed(k, v, category, occasion) { return !!v && TYPED.test(k) && !(k === 'category' && v === category) && !(k === 'occasion' && v === occasion); }
   function saveDraft() {
-    var s = readStore(), d = { t: Date.now(), from: from, piece: pieceId, ink: inkPicked, tint: colorPicked, ref: ref, sent: sent }, any = piecePicked || colorPicked;
+    var s = readStore(), d = { t: Date.now(), from: from, piece: pieceId, ink: inkPicked, tint: colorPicked, spot: placePicked, ref: ref, sent: sent }, any = piecePicked || colorPicked || placePicked;
     FIELDS.forEach(function (k) { d[k] = val(k); if (typed(k, d[k], asked.category, from)) any = true; });
     if (any) { s.drafts[journey] = d; s.last = journey; } else delete s.drafts[journey];
     writeStore(s);
@@ -527,7 +527,7 @@
     form.reset();
     form.querySelector('[data-ncq-chosen]').hidden = true;
     form.querySelector('#ncq-cat').value = to;
-    journey = to; from = ''; displaced = null; ref = ''; wasSent = false; inkPicked = colorPicked = false; menu = null; dropLogoQuiet();
+    journey = to; from = ''; displaced = null; ref = ''; wasSent = false; inkPicked = colorPicked = placePicked = false; menu = null; dropLogoQuiet();
     overlay.querySelector('[data-ncq-kept]').hidden = true;
     setMenu(to); sync();
   }
@@ -550,6 +550,7 @@
     if (typeof d.piece === 'string') setMenu(journey, d.piece); // the piece first: it brings its own questions
     inkPicked = d.ink === true || (d.ink === undefined && !!d.colour);
     colorPicked = d.tint === true;
+    placePicked = d.spot === true;
     FIELDS.forEach(function (k) {
       var v = d[k];
       if (typeof v !== 'string' || !v) return;
@@ -651,6 +652,7 @@
       if (n === 'piece') { piecePicked = true; setPiece(e.target.value); say(); track('order_piece', { piece: e.target.value, category: menu }); }
       if (n === 'colour') inkPicked = true;
       if (n === 'itemcolor') colorPicked = true;
+      if (n === 'place') placePicked = true; // a robe starts on the back; a shirt chosen after it still starts on the front
       if (n === 'accent' && logo && !/photo/.test(e.target.value)) dropLogo();
       if (/^(font|colour|accent|itemcolor|style|place)$/.test(n)) { preview(); say(); }
       if (e.target.hasAttribute('data-ncq-file')) takeLogo(e.target.files[0]);
@@ -719,7 +721,8 @@
     });
     if (!list.length) return;
     var first = list[0], last = list[list.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    // the title takes focus when the form opens; it sits before the first button, so going back from it wraps round too
+    if (e.shiftKey && (document.activeElement === first || document.activeElement.id === 'ncq-title')) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
