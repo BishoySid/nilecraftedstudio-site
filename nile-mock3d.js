@@ -642,7 +642,7 @@
   function inFrame(sh) { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', 'if (vUv.x < 0. || vUv.x > 1. || vUv.y < 0. || vUv.y > 1.) discard;\n#include <map_fragment>'); }
   function light(hex) { var n = parseInt((hex || '#ffffff').slice(1), 16); return (n >> 16 & 255) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 120; }
   function drawArt(c, z, s, iconImg) {
-    if (/wreath/.test(s.style) && !z.inner) {
+    if (/^A .*wreath/.test(s.style) && !z.inner) {
       var o = c.getContext('2d'), w0 = z.px[0], h0 = z.px[1], sub = document.createElement('canvas'), keep = seedN, R = Math.min(w0, h0) * .4, red = /holly/.test(s.style); sub.width = Math.round(R * 1.56); sub.height = Math.round(R * 1.0);
       drawArt(sub, Object.assign({}, z, { px: [sub.width, sub.height], inner: 1 }), Object.assign({}, s, { guide: false }), iconImg);
       o.clearRect(0, 0, w0, h0); o.save(); seedN = 11; var p = pen(o, w0, h0, R), i, a, leafy = function (x, y, r, t, hex) { o.save(); o.translate(x * R, y * R); o.rotate(t); o.fillStyle = hex; o.beginPath(); o.moveTo(0, r * R); o.quadraticCurveTo(r * R * .5, 0, 0, -r * R); o.quadraticCurveTo(-r * R * .5, 0, 0, r * R); o.fill(); o.strokeStyle = 'rgba(255,255,255,.35)'; o.lineWidth = R * .006; o.beginPath(); o.moveTo(0, r * R * .8); o.lineTo(0, -r * R * .8); o.stroke(); o.restore(); };
