@@ -218,3 +218,11 @@ circle.wg-ink{fill:#fff}
 .wc-hint,.wn-halo,#shop .cats.ncs-fun .cat img,.wg-lid,.wg-conf b{animation:none!important}
 .wc-cimg .aura{animation-duration:5.5s}
 #weddings p,.ncs-wed-crest~p{text-wrap:balance}
+
+/* Real pieces from the studio, each in a gold trim */
+:root{--gold-trim:linear-gradient(135deg,#8f6c27,#f3dc9f 28%,#b8923e 52%,#f0d793 76%,#8f6c27)}
+.wl-grid img{aspect-ratio:3/2}
+.ncs-work img,.wl-grid img,.gallery-grid .gal-tile{border:3px solid transparent;background:var(--gold-trim) border-box}
+.gallery-grid .gal-tile{border-radius:8px}
+.gallery-grid .gal-tile img{border-radius:5px}
+@media (min-width:700px){.ncs-work img{border-width:4px;border-radius:3px}}
