@@ -55,6 +55,7 @@
   setUI(false);   // silent until the visitor turns it on
   // stopped from outside the page (a phone call, headphones, the lock screen): show it as off
   tune.addEventListener('pause', function () { if (wanted && !document.hidden) stop(); });
+  tune.addEventListener('error', function () { if (wanted) stop(); });   // the download broke off: the next press tries again
   document.addEventListener('visibilitychange', function () {
     if (!wanted) return;
     if (document.hidden) tune.pause(); else play();
