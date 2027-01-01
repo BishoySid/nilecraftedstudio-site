@@ -190,6 +190,7 @@
     '.ncq-logo .ncq-file:focus-within{outline:2px solid var(--gold);outline-offset:2px}',
     '.ncq-logo-on{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}.ncq-logo-on[hidden]{display:none}',
     '.ncq-logo-on label{display:inline-flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}.ncq-logo-on input{width:20px;height:20px;min-height:0;accent-color:#3b2a1e}',
+    '.ncq-logo .ncq-logoerr{color:#a12d2d}.ncq-logoerr:empty{display:none}',
     '.ncq-logofirst .ncq-logo{order:-1}',
     '.ncq-chip[hidden]{display:none}.ncq-chips.sm legend span{min-height:0;padding:0;font-size:inherit}',
     '.ncq-details{display:grid;gap:16px;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}',
@@ -273,7 +274,7 @@
       '<div class="ncq-logo" data-ncq-logo hidden><b id="ncq-logo-h">See your logo or photo on it</b><p>It stays on your device. Attach it to your email or text before you press send, or reply with it later.</p>' +
       '<label class="ncq-file"><span data-ncq-filesay>Choose a picture</span><input type="file" accept="image/*" data-ncq-file aria-describedby="ncq-logo-h"></label>' +
       '<div class="ncq-logo-on" data-ncq-logoon hidden><label><input type="checkbox" data-ncq-clearbg> Hide the white background</label><button type="button" class="ncq-link" data-ncq-nologo>Remove picture</button></div>' +
-      '<p class="ncq-err" data-ncq-logoerr role="alert"></p></div>' +
+      '<p class="ncq-logoerr" data-ncq-logoerr role="alert"></p></div>' +
       '</div></div>';
   }
   function swatches(name, legend, list, checked) { return chipGroup(name, legend, list.map(function (k) { return { id: k[0], hex: k[1] }; }), checked, '', function (k) { return '<i style="background:' + k.hex + '"></i>' + esc(k.id); }); }
