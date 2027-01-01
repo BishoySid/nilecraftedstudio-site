@@ -28,7 +28,7 @@
       var ok = function () { try { NileAuth.init(cfg); res(NileAuth.ready().then(function (u) { user = u; return u; })); } catch (e) { rej(e); } };
       if (window.NileAuth) { ok(); return; }
       window.addEventListener('nile-auth-ready', ok, { once: true });
-      var s = document.createElement('script'); s.type = 'module'; s.src = 'nile-auth.js?v=20270101m'; s.onerror = function () { rej(new Error('load')); };
+      var s = document.createElement('script'); s.type = 'module'; s.src = 'nile-auth.js?v=20270101n'; s.onerror = function () { rej(new Error('load')); };
       document.head.appendChild(s);
       setTimeout(function () { rej(new Error('slow')); }, 12000);
     });
