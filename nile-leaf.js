@@ -28,7 +28,7 @@
     else cx.drawImage(sheet, (f % COLS) * FW, sheet.height / Math.ceil(N / COLS) * Math.floor(f / COLS), FW, FH - 1, 0, 0, W, H);
   }
   function turn() {
-    if (busy || !sheet || window.NileRibbonOn || book.classList.contains('wn-go')) return;
+    if (busy || !sheet || window.NileRibbonOn || book.classList.contains('wn-go')) return false;
     busy = true; clearTimeout(timer);
     var from = side, t0 = 0, was = -1;
     requestAnimationFrame(function step(now) {
@@ -37,9 +37,12 @@
       if (i !== was && sheet) { was = i; draw(from ? N - 1 - i : i); }
       if (i < N - 1) requestAnimationFrame(step); else { side = from ? 0 : 1; busy = false; next(7000); }
     });
+    return true;
   }
   // it turns by itself a few times while it is watched, then only for a pointer
-  function next(ms) { clearTimeout(timer); if (seen && auto > 0) timer = setTimeout(function () { auto--; turn(); }, ms); }
+  function next(ms) { clearTimeout(timer); if (seen && auto > 0) timer = setTimeout(function () {
+    if (turn()) auto--; else if (kind) next(2000);   // pictures still on their way: try again shortly
+  }, ms); }
   book.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') load(turn); });
   book.addEventListener('focus', function () { if (book.matches(':focus-visible')) load(turn); });
   window.addEventListener('resize', function () { if (kind && want() !== kind) load(); });
