@@ -21,6 +21,8 @@
     budgets: ['Under $50', '$50\u2013$100', '$100\u2013$200', '$200\u2013$400', '$400+', 'Please provide a quote'],
     delivery: ['Local pickup', 'Local delivery', 'Shipping'],
     found: ['Instagram', 'Friend or family', 'Google or web search', 'Wedding vendor or venue', 'Market or event', 'I’ve ordered before', 'Somewhere else'],
+    // the occasion that goes with a collection when the card or link names none (same pills as the home page cards)
+    occasionFor: { 'Bridal & Bridal Party Gifts': 'Wedding', 'Gifts & Keepsakes': 'Just Because', 'Events & Celebrations': 'Birthday', 'Business & Group Orders': 'Corporate Event' },
     draftKey: 'ncs-order-draft',
     draftDays: 14,
     // Personalization (Dec 16 2026). Line lengths are kept short so the words stay inside the real stitch / print / engrave area.
@@ -56,13 +58,19 @@
 
   var CSS = [
     '.ncq-open{overflow:hidden}',
-    '.ncq-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(42,31,26,.55);opacity:0;transition:opacity .2s ease}',
+    '.ncq-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;overflow:clip;background:rgba(42,31,26,0);transition:background-color .25s ease}',
     '.ncq-overlay[hidden]{display:none}',
-    '.ncq-overlay.is-in{opacity:1}',
+    '.ncq-overlay.is-in{background:rgba(42,31,26,.55)}',
     '@media(min-width:640px){.ncq-overlay{align-items:center;padding:24px}}',
-    '.ncq-dialog{--ink:#3b2a1e;--muted:#6e5644;--gold:#7f6323;--cream:#fbf7f2;--line:#e3d5c6;background:var(--cream);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(24px);transition:transform .25s ease;font-family:"Jost",system-ui,sans-serif}',
+    '.ncq-dialog{--ink:#3b2a1e;--muted:#6e5644;--gold:#7f6323;--cream:#fbf7f2;--line:#e3d5c6;background:var(--cream);color:var(--ink);width:100%;max-width:520px;max-height:92vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(calc(100% + 40px));transition:transform .28s cubic-bezier(.2,.7,.3,1);font-family:"Jost",system-ui,sans-serif}',
     '.ncq-overlay.is-in .ncq-dialog{transform:none}',
-    '@media(min-width:640px){.ncq-dialog{border-radius:20px;padding:32px}}',
+    // the window itself never scrolls or fades: it slides in solid, and only this inner part scrolls
+    '.ncq-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}',
+    '.ncq-scroll::-webkit-scrollbar{width:12px}',
+    '.ncq-scroll::-webkit-scrollbar-track{background:transparent;margin:18px 0}',
+    '.ncq-scroll::-webkit-scrollbar-thumb{background:#d6c3ae;background-clip:content-box;border:4px solid transparent;border-radius:999px}',
+    '@supports not selector(::-webkit-scrollbar){.ncq-scroll{scrollbar-width:thin;scrollbar-color:#d6c3ae transparent}}',
+    '@media(min-width:640px){.ncq-dialog{border-radius:20px;transform:translateY(calc(50vh + 50% + 40px))}.ncq-scroll{padding:32px}}',
     '.ncq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}',
     '.ncq-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}',
     '.ncq-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.15;font-weight:500}',
@@ -281,7 +289,7 @@
     }, 900);
   }
 
-  var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false, ref = '', sent = false, wasSent = false;
+  var overlay, dialog, scroller, form, done, lastFocus, hideTimer, fromHash = false, ref = '', sent = false, wasSent = false;
 
   function pick(id, name, list) {
     return '<select id="' + id + '" name="' + name + '"><option value="">Choose one</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('') + '</select>';
@@ -291,41 +299,88 @@
   // Tells the optional visitor statistics (nile-events.js) what happened. Never carries anything the visitor typed.
   function track(name, params) { try { document.dispatchEvent(new CustomEvent('ncs:track', { detail: { name: name, params: params || {} } })); } catch (e) {} }
 
-  // ---- Unfinished request, kept in this browser only ----
+  // ---- Unfinished requests, kept in this browser only ----
+  // One draft per collection, so a wedding order never shows up inside a business order:
+  // { v: 2, last: 'Gifts & Keepsakes', drafts: { 'Gifts & Keepsakes': { t, from, product, ref, sent, ...fields } } }
   var FIELDS = ['occasion', 'category', 'sizes', 'date', 'qty', 'line1', 'line2', 'font', 'colour', 'accent', 'notes', 'budget', 'delivery', 'where', 'name', 'contact', 'found'];
   var TYPED = /^(occasion|category|sizes|date|qty|line1|line2|accent|notes|budget|delivery|where|name|contact)$/;
-  function saveDraft() {
-    var d = { t: Date.now(), product: productPicked ? product : '', ref: ref, sent: sent }, any = false;
-    FIELDS.forEach(function (k) { d[k] = val(k); if (d[k] && TYPED.test(k)) any = true; });
-    try { if (any) localStorage.setItem(CONFIG.draftKey, JSON.stringify(d)); else localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
+  var journey = null;                          // the collection whose draft is on the form ('' = none picked yet)
+  var from = '';                               // the occasion the card or link asked for, to tell it from one the visitor picked
+  var asked = { category: '', occasion: '' };  // what the last card or button named, for "Start fresh"
+  var displaced = null;                        // a draft covered up while the visitor changes the collection by hand
+  function readStore() {
+    var s = null, out = { v: 2, last: '', drafts: {} };
+    try { s = JSON.parse(localStorage.getItem(CONFIG.draftKey) || 'null'); } catch (e) {}
+    if (!s || typeof s !== 'object') return out;
+    // before Jan 1 2027 there was a single draft for everything: file it under its own collection
+    if (s.v !== 2) { var d = {}; d[typeof s.category === 'string' ? s.category : ''] = s; s = { last: s.category, drafts: d }; }
+    [''].concat(CONFIG.categories).forEach(function (k) {
+      var d = s.drafts && s.drafts[k];
+      if (d && typeof d === 'object' && Date.now() - d.t < CONFIG.draftDays * 864e5) out.drafts[k] = d;
+    });
+    if (out.drafts[s.last]) out.last = s.last;
+    return out;
   }
-  function clearDraft() { try { localStorage.removeItem(CONFIG.draftKey); } catch (e) {} }
-  // trusted field by field: only text, only known choices, never a past date; returns true if something worth keeping came back
+  function writeStore(s) {
+    try { if (Object.keys(s.drafts).length) localStorage.setItem(CONFIG.draftKey, JSON.stringify(s)); else localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
+  }
+  // did the visitor add anything, beyond what the card filled in for them?
+  function typed(k, v, category, occasion) { return !!v && TYPED.test(k) && !(k === 'category' && v === category) && !(k === 'occasion' && v === occasion); }
+  function saveDraft() {
+    var s = readStore(), d = { t: Date.now(), from: from, product: productPicked ? product : '', ref: ref, sent: sent }, any = false;
+    FIELDS.forEach(function (k) { d[k] = val(k); if (typed(k, d[k], asked.category, from)) any = true; });
+    if (any) { s.drafts[journey] = d; s.last = journey; } else delete s.drafts[journey];
+    writeStore(s);
+  }
+  // the visitor chose another collection on the form itself: the same order carries on under its new name,
+  // and a draft already waiting there is put back if they move on again
+  function moveDraft(to) {
+    var s = readStore();
+    if (to === journey) return;
+    if (displaced) s.drafts[journey] = displaced; else delete s.drafts[journey];
+    displaced = s.drafts[to] || null;
+    journey = to;
+    writeStore(s);
+  }
+  function resetForm(to) {
+    form.reset();
+    form.querySelector('[data-ncq-chosen]').hidden = true;
+    form.querySelector('#ncq-cat').value = to;
+    journey = to; from = ''; displaced = null; ref = ''; wasSent = false; productPicked = false;
+    overlay.querySelector('[data-ncq-kept]').hidden = true;
+    sync(); setProduct(productFor(to));
+  }
+  // throw this order away and begin a new one
+  function freshForm(to) {
+    var s = readStore(); delete s.drafts[journey]; writeStore(s);
+    resetForm(to || '');
+  }
+  // put a collection's own draft on the form, or a clean form if it has none
+  function enter(to) {
+    if (to !== journey) { resetForm(to); loadDraft(); }
+    var d = readStore().drafts[to];
+    overlay.querySelector('[data-ncq-keptsay]').textContent = wasSent ? 'This is your last request, ' + ref + '. Change it and send again, or start a new one.' : 'We kept what you filled in last time.';
+    overlay.querySelector('[data-ncq-kept]').hidden = !(d && FIELDS.some(function (k) { return typed(k, val(k), to, d.from || CONFIG.occasionFor[to]); }));
+  }
+  // trusted field by field: only text, only known choices, never a past date
   function loadDraft() {
-    var d = null, any = false;
-    try { d = JSON.parse(localStorage.getItem(CONFIG.draftKey) || 'null'); } catch (e) {}
-    if (!d || typeof d !== 'object' || !(Date.now() - d.t < CONFIG.draftDays * 864e5)) { clearDraft(); return false; }
+    var d = readStore().drafts[journey];
+    if (!d) return;
     FIELDS.forEach(function (k) {
       var v = d[k];
       if (typeof v !== 'string' || !v) return;
       if (k === 'date' && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today())) return;
-      var radios = form.querySelectorAll('input[type=radio][name="' + k + '"]'), hit = false;
-      if (radios.length) Array.prototype.forEach.call(radios, function (r) { if (r.value === v) { r.checked = true; hit = true; } });
+      var radios = form.querySelectorAll('input[type=radio][name="' + k + '"]');
+      if (radios.length) Array.prototype.forEach.call(radios, function (r) { if (r.value === v) r.checked = true; });
       else {
         var el = form.querySelector('[name="' + k + '"]');
         el.value = el.maxLength > 0 ? v.slice(0, el.maxLength) : v;
-        hit = !!el.value;
       }
-      if (hit && TYPED.test(k)) any = true;
     });
+    if (typeof d.from === 'string') from = d.from;
     if (CONFIG.products.some(function (p) { return p.id === d.product; })) { product = d.product; productPicked = true; }
     // already handed to their email or messages app once: say so, and keep its reference if they send it again
-    if (any && /^NCS-\d{4}-[A-Z2-9]{4}$/.test(d.ref)) {
-      ref = d.ref;
-      wasSent = d.sent === true;
-      if (wasSent) overlay.querySelector('[data-ncq-keptsay]').textContent = 'This is your last request, ' + ref + '. Change it and send again, or start a new one.';
-    }
-    return any;
+    if (/^NCS-\d{4}-[A-Z2-9]{4}$/.test(d.ref)) { ref = d.ref; wasSent = d.sent === true; }
   }
   // everything on the form that follows from another answer
   function sync() {
@@ -346,13 +401,6 @@
     box.hidden = !v || /pickup/i.test(v);
     form.querySelector('[data-ncq-wherelabel]').textContent = /Shipping/.test(v) ? 'ZIP code, or city and country' : 'Neighborhood or ZIP code';
   }
-  function freshForm() {
-    form.querySelector('[data-ncq-chosen]').hidden = true;
-    form.reset(); clearDraft(); ref = ''; productPicked = false; wasSent = false;
-    overlay.querySelector('[data-ncq-kept]').hidden = true;
-    sync();
-  }
-
   function build() {
     var style = document.createElement('style');
     style.textContent = CSS;
@@ -364,7 +412,7 @@
     overlay.className = 'ncq-overlay';
     overlay.hidden = true;
     overlay.innerHTML =
-      '<div class="ncq-dialog" role="dialog" aria-modal="true" aria-labelledby="ncq-title">' +
+      '<div class="ncq-dialog" role="dialog" aria-modal="true" aria-labelledby="ncq-title"><div class="ncq-scroll">' +
       ' <div class="ncq-head"><div><p class="ncq-eyebrow">Custom order</p><h2 class="ncq-title" id="ncq-title">Start a custom order</h2></div>' +
       '  <button type="button" class="ncq-x" data-ncq-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       ' <p class="ncq-sub">Tell us a little about your piece and we’ll reply with a design preview and price.</p>' +
@@ -395,10 +443,11 @@
       '  <div class="ncq-actions"><button type="submit" class="ncq-btn" data-via="email">Send by email</button><button type="submit" class="ncq-btn alt" data-via="sms">Send by text</button></div>' +
       '  <p class="ncq-fine">Opens your email or messages app with everything filled in, ready to send.<br>Nothing is made until you approve your design. If it arrives damaged or incorrect, send photos and we’ll make it right.<br>We accept Venmo and Zelle<sup>\u00ae</sup>.</p>' +
       ' </form>' +
-      '</div>';
+      '</div></div>';
     document.body.appendChild(overlay);
 
     dialog = overlay.querySelector('.ncq-dialog');
+    scroller = overlay.querySelector('.ncq-scroll');
     form = overlay.querySelector('form');
 
     overlay.addEventListener('click', function (e) {
@@ -411,6 +460,7 @@
     form.addEventListener('submit', onSubmit);
     form.addEventListener('change', function (e) {
       if (/^(occasion|category|date|delivery)$/.test(e.target.name)) sync();
+      if (e.target.name === 'category') moveDraft(e.target.value);
       if (e.target.name === 'category' && !productPicked) setProduct(productFor(e.target.value));
       if (/^(font|colour|accent)$/.test(e.target.name)) { preview(); say(); }
       saveDraft();
@@ -422,7 +472,6 @@
       if (ok.checked) ok.checked = false; // wording changed: confirm the new spelling again
       preview(); say();
     });
-    form.addEventListener('reset', function () { setTimeout(function () { sync(); productPicked = false; setProduct(productFor(form.querySelector('#ncq-cat').value)); }, 0); });
     form.addEventListener('click', function (e) {
       var b = e.target.closest('[data-ncq-prod]');
       if (b) { productPicked = true; setProduct(b.getAttribute('data-ncq-prod')); saveDraft(); }
@@ -437,20 +486,21 @@
       if (r && r === accWas) { r.checked = false; accWas = null; preview(); say(); saveDraft(); }
     });
     overlay.querySelector('[data-ncq-fresh]').addEventListener('click', function () {
-      freshForm(); setProduct(productFor('')); form.querySelector('#ncq-cat').focus();
+      // start this card's order over: its own collection and occasion stay picked
+      freshForm(asked.category);
+      if (asked.occasion) setOccasion(asked.occasion);
+      from = asked.occasion;
+      sync(); form.querySelector('#ncq-cat').focus();
     });
     overlay.querySelector('[data-ncq-change]').addEventListener('click', function () {
       form.querySelector('[data-ncq-chosen]').hidden = true;
-      dialog.scrollTop = 0; form.querySelector('#ncq-cat').focus({ preventScroll: true });
+      scroller.scrollTop = 0; form.querySelector('#ncq-cat').focus({ preventScroll: true });
     });
     overlay.querySelector('[data-ncq-toapp]').addEventListener('click', function () {
       var from = { occasion: val('occasion'), date: val('date'), place: 'order form' };
       lastFocus = null; close();
       window.NileApparel.start(from);
     });
-    if (loadDraft()) overlay.querySelector('[data-ncq-kept]').hidden = false;
-    sync();
-    setProduct(product);
     window.addEventListener('resize', function () { if (isOpen()) preview(); });
     if (window.visualViewport) visualViewport.addEventListener('resize', function () {
       dialog.classList.toggle('ncq-kb', visualViewport.height < window.innerHeight * 0.75);
@@ -480,30 +530,44 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
-  function open(category, date, occasion) {
+  function offered(v) { return Array.prototype.some.call(form.querySelectorAll('input[name=occasion]'), function (r) { return r.value === v; }); }
+
+  // category, occasion: what the card or link stands for. chosen: the visitor picked the occasion themselves (quick start bar)
+  function open(category, date, occasion, chosen) {
     if (!overlay) build();
     if (done) { done.remove(); done = null; form.hidden = overlay.querySelector('.ncq-sub').hidden = false; }
+    if (CONFIG.categories.indexOf(category) < 0) category = '';
+    if (occasion && !offered(occasion)) occasion = CONFIG.occasionFor[category] || ''; // its season has passed
     if (sent) { sent = false; freshForm(); } // the last request was handed to their email or messages app: start clean
+    // a plain "Start an order" button names nothing: carry on with what is there, or with the latest draft
+    enter(category || (journey == null ? readStore().last : journey));
     // back after sending one request, and now tapping something in particular: that's a new order, not a change to the old one
-    if (wasSent && category) freshForm();
+    if (wasSent && category) freshForm(category);
+    asked = { category: category || '', occasion: occasion || '' };
     form.querySelector('#ncq-date').min = today(); // the page may have been left open overnight
     form.querySelector('.ncq-err').textContent = '';
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
-    var sel = form.querySelector('#ncq-cat'), was = sel.value;
-    if (category) {
-      Array.prototype.forEach.call(sel.options, function (o) { if (o.text === category) sel.value = o.text; });
-    }
-    // keep a mockup the buyer picked by hand when a draft is reopened; a different category starts from its own default
-    if (sel.value !== was) productPicked = false;
+    var sel = form.querySelector('#ncq-cat');
+    // keep a mockup the buyer picked by hand when a draft is reopened
     setProduct(productPicked ? product : productFor(sel.value));
     if (date) form.querySelector('#ncq-date').value = date;
-    // a plain "Start an order" button names neither: keep what was already chosen
-    if (occasion || (category && occasion != null)) setOccasion(occasion);
+    // the same card again keeps the occasion the visitor picked; a card for another occasion sets its own
+    if (occasion) {
+      if (chosen || !val('occasion') || occasion !== (from || CONFIG.occasionFor[category])) setOccasion(occasion);
+      from = occasion;
+    }
     sync();
     track('order_form_open', { category: sel.value || 'none' });
-    if (overlay.hidden) lastFocus = document.activeElement;
+    if (overlay.hidden) {
+      lastFocus = document.activeElement;
+      // a link inside the gift box: that box closes now, so come back to the button that opened it
+      var box = lastFocus && lastFocus.closest && lastFocus.closest('dialog[id]');
+      if (box) lastFocus = document.querySelector('[aria-controls="' + box.id + '"]') || lastFocus;
+    }
+    var opening = overlay.hidden;
     clearTimeout(hideTimer);
     overlay.hidden = false;
+    if (opening) scroller.scrollTop = 0; // works only once it is shown
     document.documentElement.classList.add('ncq-open');
     requestAnimationFrame(function () { overlay.classList.add('is-in'); preview(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(preview);
@@ -512,9 +576,14 @@
     chosen.hidden = !ready;
     if (ready) form.querySelector('[data-ncq-chosensay]').textContent = [val('occasion'), sel.value, new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' \u00b7 ');
     setTimeout(function () {
-      if (!ready) { form.querySelector('#ncq-cat').focus(); return; }
+      if (!ready) {
+        // the window is still sliding in: focus without letting the browser scroll it, then bring the field into view ourselves
+        var cat = form.querySelector('#ncq-cat'); cat.focus({ preventScroll: true });
+        scroller.scrollTop += Math.max(0, cat.getBoundingClientRect().bottom + 16 - scroller.getBoundingClientRect().bottom);
+        return;
+      }
       form.querySelector('#ncq-pz-h').focus({ preventScroll: true });
-      dialog.scrollTop += form.querySelector('.ncq-pz').getBoundingClientRect().top - dialog.getBoundingClientRect().top;
+      scroller.scrollTop += form.querySelector('.ncq-pz').getBoundingClientRect().top - scroller.getBoundingClientRect().top;
     }, 60);
   }
 
@@ -525,7 +594,7 @@
     overlay.classList.remove('is-in');
     document.documentElement.classList.remove('ncq-open');
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () { overlay.hidden = true; }, 200);
+    hideTimer = setTimeout(function () { overlay.hidden = true; }, 280);
     if (location.hash === '#quote') history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
@@ -615,7 +684,7 @@
       '<p class="ncq-sub ncq-next">Planning with family or friends? <button type="button" class="ncq-share" data-ncq-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-edit>Change something</button></div>' +
       '<p class="ncq-sub" style="margin:14px 0 0"><button type="button" class="ncq-link" data-ncq-close>Close</button></p>';
-    dialog.appendChild(done);
+    scroller.appendChild(done);
     // the submit button just disappeared with the form: move focus into the confirmation so Esc and Tab keep working
     var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
     var sh = done.querySelector('[data-ncq-share]');
@@ -644,7 +713,8 @@
     var a = e.target.closest('[data-quote]');
     if (!a) return;
     e.preventDefault();
-    open(a.getAttribute('data-category'), null, a.getAttribute('data-occasion') || '');
+    var c = a.getAttribute('data-category');
+    open(c, null, a.getAttribute('data-occasion') || CONFIG.occasionFor[c] || '');
   });
 
   // Quick start bar under the hero: carries the chosen category and date into the form
@@ -659,7 +729,7 @@
       if (window.NileApparel) window.NileApparel.start({ occasion: o && o.value, date: d && d.value, place: 'quick start' });
       return;
     }
-    open(c && c.value, d && d.value, o && o.value);
+    open(c && c.value, d && d.value, o && o.value, true);
   });
 
   // #quote opens the form; going Back past #quote closes it again instead of leaving it open over the page
