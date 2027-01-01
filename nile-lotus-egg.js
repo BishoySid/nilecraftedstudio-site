@@ -50,7 +50,7 @@
   // ---------------------------------------------------------------------------------------------
   function pixieDust() {
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var PAD_L = 230, PAD_T = 250, PAD_R = 14, PAD_B = 14;     // how far the dust may travel around the egg
+    var PAD_L = 14, PAD_T = 250, PAD_R = 230, PAD_B = 14, side = 1;     // how far the dust may travel around the egg
     var cv = document.createElement('canvas');
     cv.className = 'lotus-dust'; cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv);
@@ -59,6 +59,8 @@
     function place() {
       var r = btn.getBoundingClientRect();
       bw = r.width; bh = r.height;
+      side = r.left + bw / 2 < innerWidth / 2 ? 1 : -1;        // the dust spreads toward the middle of the page
+      PAD_L = side > 0 ? 14 : 230; PAD_R = side > 0 ? 230 : 14;
       W = Math.round(bw + PAD_L + PAD_R); H = Math.round(bh + PAD_T + PAD_B);
       cv.style.left = Math.round(r.left - PAD_L) + 'px'; cv.style.top = Math.round(r.top - PAD_T) + 'px';
       cv.style.width = W + 'px'; cv.style.height = H + 'px';
@@ -105,7 +107,7 @@
       }
     }
     function startComet() {
-      // spirals in from the upper left, circles the egg twice, then bursts over it
+      // spirals in from the page side, circles the egg twice, then bursts over it
       comet = { t: 0, dur: 3.2 };
     }
     function stepComet(dt) {
@@ -114,7 +116,7 @@
       var turns = 2.15, ang = -2.4 + e * turns * 6.283;
       var rad = (1 - e) * 170 + e * bw * .42;
       var cx = eggX(), cy = eggY() + bh * .08;
-      var x = cx + Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad * .62 - (1 - e) * 40;
+      var x = cx - side * Math.cos(ang) * rad, y = cy + Math.sin(ang) * rad * .62 - (1 - e) * 40;
       for (var i = 0; i < 3; i++) add(x + (Math.random() - .5) * 6, y + (Math.random() - .5) * 6,
         (Math.random() - .5) * 18, 8 + Math.random() * 16, .9 + Math.random() * 1, 9 + Math.random() * 10);
       add(x, y, 0, 0, .14, 34, PALE);                    // the bright head of the comet

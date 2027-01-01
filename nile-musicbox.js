@@ -2,8 +2,7 @@
  * Nile Crafted Studio - music box background tune.
  * Pachelbel's Canon in D (public domain), arranged for a music box with a soft solo violin,
  * played live in the browser with Web Audio. Violin notes: VSCO 2 Community Edition (CC0).
- * Starts as soon as the browser allows: right away where permitted, otherwise on the visitor's
- * first tap, click or key press. Turning it off with #musicBtn keeps it off for the rest of the visit.
+ * Plays only when the visitor turns it on with #musicBtn (Bishop's choice, Jan 1, 2027); every page opens silently.
  */
 (function () {
   'use strict';
@@ -18,10 +17,6 @@
   var TRANSPOSE = 5;         // semitones up from D major (plays in G major, brighter)
   var BEAT = 60 / TEMPO;
   var VOLUME = 0.35;         // master level once faded in: low and subtle (about -32 dBFS), less than half of what it was before Jan 1, 2027
-  var OFF_KEY = 'ncs-music-off';   // set for this visit only when the visitor turns the music off
-  try { localStorage.removeItem('ncs-music'); } catch (e) {}   // old preference, no longer used
-  function save(v) { try { if (v === 'off') sessionStorage.setItem(OFF_KEY, '1'); else sessionStorage.removeItem(OFF_KEY); } catch (e) {} }
-  function turnedOff() { try { return sessionStorage.getItem(OFF_KEY) === '1'; } catch (e) { return false; } }
 
   // ---- score: [beat, midi note, velocity] ----
   var N = { 'F#3': 54, 'G3': 55, 'A3': 57, 'B3': 59, 'C#4': 61, 'D4': 62, 'E4': 64, 'F#4': 66, 'G4': 67, 'A4': 69, 'B4': 71, 'C#5': 73, 'D5': 74, 'E5': 76, 'F#5': 78, 'G5': 79, 'A5': 81, 'B5': 83, 'C#6': 85, 'D6': 86 };
@@ -184,14 +179,14 @@
 
   // turning it off also quiets the site in any other window or tab
   var others = null;
-  try { others = new BroadcastChannel('ncs-music'); others.onmessage = function (e) { if (e.data === 'off') { save('off'); removeFirstTouch(); stop(); } }; } catch (e) {}
+  try { others = new BroadcastChannel('ncs-music'); others.onmessage = function (e) { if (e.data === 'off') stop(); }; } catch (e) {}
 
   var lastPress = -1000;
   btn.addEventListener('click', function (e) {
-    e.stopPropagation(); removeFirstTouch();
+    e.stopPropagation();
     if (e.timeStamp - lastPress < 450) return;     // a double-click counts as one press, or it would turn straight back on
     lastPress = e.timeStamp;
-    if (btn.classList.contains('on')) { save('off'); stop(); if (others) others.postMessage('off'); } else { save('on'); play(); }
+    if (btn.classList.contains('on')) { stop(); if (others) others.postMessage('off'); } else play();
   });
   // a gold arc circles the button for a few seconds when the music starts, so visitors see where to turn it off
   var hinted = false;
@@ -201,28 +196,7 @@
     setTimeout(function () { btn.classList.remove('hint'); }, 7000);
   }
 
-  // Start right away where the browser allows sound; otherwise on the first tap, click or key press anywhere.
-  var EVENTS = ['pointerdown', 'touchend', 'keydown', 'click'];
-  function firstTouch(e) {
-    if (btn.contains(e.target)) return;           // the button handles itself
-    if (turnedOff() || btn.classList.contains('on')) { removeFirstTouch(); return; }
-    // some phones only allow sound from certain touch events, so keep listening until it actually starts
-    play().then(function (ok) { if (ok) removeFirstTouch(); });
-  }
-  function removeFirstTouch() {
-    EVENTS.forEach(function (t) { document.removeEventListener(t, firstTouch, true); });
-  }
-  setUI(false);
-  if (!turnedOff()) {
-    EVENTS.forEach(function (t) { document.addEventListener(t, firstTouch, { capture: true, passive: true }); });
-    build();
-    // a busy page can take a while to get its sound running, so start whenever that happens
-    var begin = function () {
-      if (ctx && ctx.state === 'running' && !btn.classList.contains('on') && !turnedOff()) { ctx.onstatechange = null; removeFirstTouch(); play(); }
-    };
-    ctx.onstatechange = begin;
-    ctx.resume().then(begin).catch(function () {});
-  }
+  setUI(false);   // silent until the visitor turns it on
   document.addEventListener('visibilitychange', function () {
     if (!ctx || !playing) return;
     if (document.hidden) ctx.suspend(); else if (btn.classList.contains('on')) ctx.resume();
