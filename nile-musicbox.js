@@ -1,154 +1,24 @@
 /*!
  * Nile Crafted Studio - music box background tune.
- * Pachelbel's Canon in D (public domain), arranged for a music box with a soft solo violin,
- * played live in the browser with Web Audio. Violin notes: VSCO 2 Community Edition (CC0).
+ * Pachelbel's Canon in D (public domain), arranged for a music box with a soft solo violin.
+ * Violin notes: VSCO 2 Community Edition (CC0).
  * Plays only when the visitor turns it on with #musicBtn (Bishop's choice, Jan 1, 2027); every page opens silently.
+ *
+ * The tune is a recording (musicbox-canon.mp3, one minute, looped) in an ordinary audio player. Until Jan 1, 2027 it was worked
+ * out note by note with Web Audio, which iPhones can leave silent: after Safari has been in the background, or with the side
+ * switch on silent. The file is downloaded at the first press, not before.
  */
 (function () {
   'use strict';
   var btn = document.getElementById('musicBtn'), label = document.getElementById('musicLabel');
   if (!btn) return;
-  var AC = window.AudioContext || window.webkitAudioContext;
-  if (!AC) { btn.style.display = 'none'; return; }
-  // iPhone/iPad: let the music play even when the side switch is set to silent, like a video would
-  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  var tune = document.createElement('audio');
+  if (!tune.canPlayType || !tune.canPlayType('audio/mpeg')) { btn.style.display = 'none'; return; }
+  tune.preload = 'none'; tune.loop = true; tune.src = '/musicbox-canon.mp3?v=20270101';
+  // low and subtle on computers; phone speakers are small, so phones play the file as it is (iPhones ignore this setting anyway)
+  tune.volume = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 1 : 0.5;
 
-  var TEMPO = 76;            // beats per minute: light and happy
-  var TRANSPOSE = 5;         // semitones up from D major (plays in G major, brighter)
-  var BEAT = 60 / TEMPO;
-  var VOLUME = 0.35;         // master level once faded in: low and subtle (about -32 dBFS), less than half of what it was before Jan 1, 2027
-
-  // ---- score: [beat, midi note, velocity] ----
-  var N = { 'F#3': 54, 'G3': 55, 'A3': 57, 'B3': 59, 'C#4': 61, 'D4': 62, 'E4': 64, 'F#4': 66, 'G4': 67, 'A4': 69, 'B4': 71, 'C#5': 73, 'D5': 74, 'E5': 76, 'F#5': 78, 'G5': 79, 'A5': 81, 'B5': 83, 'C#6': 85, 'D6': 86 };
-  var BASS = ['D4', 'A3', 'B3', 'F#3', 'G3', 'D4', 'G3', 'A3'];
-  var CHORDS = [['D5', 'F#5', 'A5'], ['C#5', 'E5', 'A5'], ['B4', 'D5', 'F#5'], ['A4', 'C#5', 'F#5'], ['G4', 'B4', 'D5'], ['F#4', 'A4', 'D5'], ['G4', 'B4', 'D5'], ['A4', 'C#5', 'E5']];
-  var VARS = [
-    { step: 2, notes: ['F#5', 'E5', 'D5', 'C#5', 'B4', 'A4', 'B4', 'C#5'] },
-    { step: 1, notes: ['D5', 'F#5', 'A5', 'G5', 'F#5', 'D5', 'F#5', 'E5', 'D5', 'B4', 'D5', 'A5', 'G5', 'B5', 'A5', 'G5'] },
-    { arp: true },
-    { step: 1, notes: ['F#5', 'D5', 'E5', 'C#5', 'D5', 'B4', 'C#5', 'A4', 'B4', 'G4', 'A4', 'F#4', 'G4', 'B4', 'A4', 'C#5'] },
-    { step: 2, notes: ['A5', 'G5', 'F#5', 'E5', 'D5', 'C#5', 'D5', 'E5'] }
-  ];
-  var score = [], cycleBeats = 16;
-  VARS.forEach(function (v, vi) {
-    var base = vi * cycleBeats;
-    BASS.forEach(function (b, i) { score.push([base + i * 2, N[b], 0.55]); });
-    if (v.arp) {
-      CHORDS.forEach(function (c, i) {
-        [c[0], c[1], c[2], c[1]].forEach(function (n, k) { score.push([base + i * 2 + k * 0.5, N[n], k === 0 ? 0.8 : 0.6]); });
-      });
-    } else {
-      v.notes.forEach(function (n, i) { score.push([base + i * v.step, N[n], i % 2 ? 0.7 : 0.85]); });
-    }
-  });
-  var LOOP = VARS.length * cycleBeats;   // beats per full loop
-  // soft violin: sustained canon line under the music box, entering after the first pass
-  var VIOLIN = [null, ['F#4', 'E4', 'D4', 'C#4', 'B3', 'A3', 'B3', 'C#4'], ['D5', 'C#5', 'B4', 'A4', 'G4', 'F#4', 'G4', 'A4'], ['F#4', 'E4', 'D4', 'C#4', 'B3', 'A3', 'B3', 'C#4'], ['A4', 'G4', 'F#4', 'E4', 'D4', 'C#4', 'D4', 'E4']];
-  VIOLIN.forEach(function (line, vi) {
-    if (!line) return;
-    line.forEach(function (n, i) { score.push([vi * cycleBeats + i * 2, N[n], 0.6, 2]); });
-  });
-
-  // ---- audio graph ----
-  var ctx = null, master, comp, wet, timer = null, startAt = 0, nextIdx = 0, loopN = 0, playing = false, wanted = false;
-  function impulse(c) {
-    var len = Math.floor(c.sampleRate * 2.2), buf = c.createBuffer(2, len, c.sampleRate);
-    for (var ch = 0; ch < 2; ch++) {
-      var d = buf.getChannelData(ch);
-      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2);
-    }
-    return buf;
-  }
-  function build() {
-    ctx = new AC();
-    master = ctx.createGain(); master.gain.value = 0;
-    comp = ctx.createDynamicsCompressor();
-    comp.threshold.value = -18; comp.ratio.value = 3; comp.attack.value = 0.003; comp.release.value = 0.25;
-    var dry = ctx.createGain(); dry.gain.value = 1;
-    var tone = ctx.createBiquadFilter(); tone.type = 'lowpass'; tone.frequency.value = 7500;
-    tone.connect(dry);
-    dry.connect(comp); comp.connect(master); master.connect(ctx.destination);
-    master._in = tone;
-  }
-  // one music-box tine: bright metallic strike that rings and fades
-  var PARTIALS = [[1, 1, 1.9], [2, 0.32, 0.7], [3, 0.12, 0.35], [5.4, 0.07, 0.1], [8.9, 0.035, 0.05]];
-  function pluck(t, midi, vel) {
-    var f = 440 * Math.pow(2, (midi - 69) / 12);
-    var detune = (Math.random() - 0.5) * 4;
-    var amp = vel * 0.16 * (midi < 60 ? 0.85 : 1);
-    PARTIALS.forEach(function (p) {
-      if (f * p[0] > 12000) return;
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = 'sine'; o.frequency.value = f * p[0]; o.detune.value = detune;
-      var dec = p[2] * (midi > 80 ? 0.75 : 1);
-      g.gain.setValueAtTime(0, t);
-      g.gain.linearRampToValueAtTime(amp * p[1], t + 0.004);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.004 + dec * 2.4);
-      o.connect(g); g.connect(master._in);
-      o.start(t); o.stop(t + dec * 2.5 + 0.05);
-    });
-  }
-  // soft violin: a real solo violin (VSCO 2 Community Edition, CC0), bowed softly with vibrato
-  var VLN = { A3: [57, 7.526, 3.0], C4: [60, 1.173, 20.8], E4: [64, 1.909, 4.1], G4: [67, 3.473, -4.6], A4: [69, 2.347, -14.3], C5: [72, 0.816, -2.4], E5: [76, 3.246, 5.8] };
-  var VIOLIN_LEVEL = 3.0, vlnBufs = {};
-  // The same recordings are kept as FLAC (lossless: sample-for-sample identical, about half the download).
-  // A browser that can't decode FLAC falls back to the original WAV.
-  // Downloaded once the music starts, and not before the page itself has loaded: the violin's first note comes
-  // 16 beats (about 12 seconds) into the tune, and a visitor who keeps the music off never downloads it.
-  var violinAsked = false;
-  function wantViolin() {
-    if (violinAsked) return; violinAsked = true;
-    if (document.readyState === 'complete') loadViolin(); else window.addEventListener('load', loadViolin);
-  }
-  function loadViolin() {
-    Object.keys(VLN).forEach(function (k) {
-      function get(ext, next) {
-        fetch('violin-' + k + '.' + ext).then(function (r) {
-          if (!r.ok) throw new Error(r.status);
-          return r.arrayBuffer();
-        }).then(function (data) {
-          var pr = (ctx || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100)).decodeAudioData(data, function (buf) { vlnBufs[k] = buf; }, function () { if (next) next(); });
-          if (pr && pr.catch) pr.catch(function () {});
-        }).catch(function () { if (next) next(); });
-      }
-      get('flac', function () { get('wav'); });
-    });
-  }
-  function bow(t, midi, vel, len) {
-    var best = null, dist = 99;
-    Object.keys(vlnBufs).forEach(function (k) { var d = Math.abs(midi - VLN[k][0]); if (d < dist) { dist = d; best = k; } });
-    if (!best || dist > 3) return;
-    var s = VLN[best], end = t + len + 0.3, amp = vel * VIOLIN_LEVEL * s[1];
-    var src = ctx.createBufferSource(), g = ctx.createGain();
-    src.buffer = vlnBufs[best];
-    src.playbackRate.value = Math.pow(2, (midi - s[0]) / 12 - s[2] / 1200);
-    g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(amp, t + 0.3);
-    g.gain.setValueAtTime(amp, Math.max(t + 0.3, end - 0.65));
-    g.gain.linearRampToValueAtTime(0.0001, end);
-    var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 160;
-    src.connect(hp); hp.connect(g); g.connect(master._in);
-    src.start(t); src.stop(end + 0.05);
-  }
-  function schedule() {
-    var horizon = ctx.currentTime + 0.6;
-    while (true) {
-      var ev = score[nextIdx];
-      var t = startAt + (loopN * LOOP + ev[0]) * BEAT + (Math.random() - 0.5) * 0.012;
-      if (t > horizon) break;
-      if (t > ctx.currentTime - 0.05) { if (ev[3]) bow(t, ev[1] + TRANSPOSE, ev[2], ev[3] * BEAT); else pluck(t, ev[1] + TRANSPOSE, ev[2]); }
-      nextIdx++;
-      if (nextIdx >= score.length) { nextIdx = 0; loopN++; }
-    }
-  }
-  function fade(to, secs) {
-    var now = ctx.currentTime;
-    master.gain.cancelScheduledValues(now);
-    master.gain.setValueAtTime(master.gain.value, now);
-    master.gain.linearRampToValueAtTime(to, now + secs);
-  }
-  score.sort(function (a, b) { return a[0] - b[0]; });
-
+  var wanted = false;        // what the visitor asked for; the player itself also rests while the page is out of sight
   function setUI(on) {
     btn.classList.toggle('on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -156,26 +26,12 @@
     if (label) label.textContent = on ? 'Music on' : 'Music off';
   }
   function play() {
-    if (!ctx) build();
-    var c = ctx; wanted = true;
-    return c.resume().then(function () {
-      if (!wanted || c !== ctx) return false;      // turned off while the browser was still starting the sound
-      if (c.state !== 'running') { setUI(false); return false; }
-      if (!playing) {
-        playing = true; startAt = c.currentTime + 0.15; nextIdx = 0; loopN = 0; wantViolin();
-        clearInterval(timer); timer = setInterval(schedule, 120); schedule();
-      }
-      fade(VOLUME, 4); setUI(true); hint(); return true;
-    }).catch(function () { if (c === ctx) setUI(false); return false; });
+    wanted = true; setUI(true); hint();
+    if (tune.error) tune.load();                   // the download failed last time: ask for it again
+    var p = tune.play();
+    if (p && p.catch) p.catch(function (e) { if (wanted && !document.hidden && e.name !== 'AbortError') stop(); });
   }
-  // Off means off: no new notes from this moment, a quarter-second fade so it doesn't click, then the sound is shut down.
-  // Turning it on again starts a fresh one.
-  function stop() {
-    wanted = false; setUI(false); clearInterval(timer); playing = false;
-    if (!ctx) return;
-    var c = ctx; fade(0, 0.25); ctx = null; c.onstatechange = null;
-    setTimeout(function () { c.close().catch(function () {}); }, 300);
-  }
+  function stop() { wanted = false; setUI(false); tune.pause(); }
 
   // turning it off also quiets the site in any other window or tab
   var others = null;
@@ -186,7 +42,7 @@
     e.stopPropagation();
     if (e.timeStamp - lastPress < 450) return;     // a double-click counts as one press, or it would turn straight back on
     lastPress = e.timeStamp;
-    if (btn.classList.contains('on')) { stop(); if (others) others.postMessage('off'); } else play();
+    if (wanted) { stop(); if (others) others.postMessage('off'); } else play();
   });
   // a gold arc circles the button for a few seconds when the music starts, so visitors see where to turn it off
   var hinted = false;
@@ -197,8 +53,11 @@
   }
 
   setUI(false);   // silent until the visitor turns it on
+  // stopped from outside the page (a phone call, headphones, the lock screen): show it as off
+  tune.addEventListener('pause', function () { if (wanted && !document.hidden) stop(); });
+  tune.addEventListener('error', function () { if (wanted) stop(); });   // the download broke off: the next press tries again
   document.addEventListener('visibilitychange', function () {
-    if (!ctx || !playing) return;
-    if (document.hidden) ctx.suspend(); else if (btn.classList.contains('on')) ctx.resume();
+    if (!wanted) return;
+    if (document.hidden) tune.pause(); else play();
   });
 })();
