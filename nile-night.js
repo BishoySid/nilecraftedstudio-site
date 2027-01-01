@@ -87,7 +87,10 @@
     el.style.setProperty('--x', (i % 2 ? 14 : -14) + 'px');
     conf.appendChild(el);
   }
+  // the lookbook's pictures are on the page only while the box is open
+  var grid = dlg.querySelector('.wl-grid'), items = document.getElementById('wnLookItems');
   function open() {
+    if (grid && items && !grid.firstElementChild) grid.appendChild(items.content.cloneNode(true));
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
   gift.addEventListener('click', function () {
@@ -96,7 +99,7 @@
     setTimeout(open, 620);
   });
   var went = false;
-  dlg.addEventListener('close', function () { gift.classList.remove('pop'); if (!went) gift.focus({ preventScroll: true }); went = false; });
+  dlg.addEventListener('close', function () { if (grid && items) grid.textContent = ''; gift.classList.remove('pop'); if (!went) gift.focus({ preventScroll: true }); went = false; });
   dlg.addEventListener('click', function (e) {
     if (e.target === dlg) { dlg.close(); return; }
     var a = e.target.closest && e.target.closest('[data-look]');

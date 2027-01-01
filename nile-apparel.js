@@ -318,7 +318,8 @@
     root.innerHTML =
       '<div class="nca-head"><p class="nca-eyebrow">Personalized T-shirts &amp; Pajamas</p><h2 class="nca-title">Design your custom apparel</h2>' +
       '<ol class="nca-progress" aria-label="Steps">' + STEPS.map(function (n, i) { return '<li class="' + (i < s ? 'done' : i === s ? 'now' : '') + '"' + (i === s ? ' aria-current="step"' : '') + '><button type="button" data-go="' + i + '"' + (i > furthest ? ' disabled' : '') + '><span>' + (i + 1) + '</span><em>' + n + '</em></button></li>'; }).join('') + '</ol></div>' +
-      (back ? '<p class="nca-warn">This is your last order, ' + S.ref + '. Change it and send again, or <button type="button" class="nca-link" data-new>start a new one</button>.</p>' : '') +
+      (back ? '<p class="nca-warn">This is your last order, ' + S.ref + '. Change it and send again, or <button type="button" class="nca-link" data-new>start a new one</button>.' + (kept && !s ? ' <button type="button" class="nca-link" data-resume>Open it</button>' : '') + '</p>'
+        : kept && !s ? '<p class="nca-warn nca-kept"><span>We kept your draft' + (occasionText() ? ': <b>' + esc(occasionText()) + '</b>' : '') + '.</span> <button type="button" class="nca-link" data-resume>Continue draft</button> <button type="button" class="nca-link" data-new>Start fresh</button></p>' : '') +
       '<form class="nca-body" novalidate><h3 class="nca-stepname">' + (s + 1) + '. ' + STEPS[s] + '</h3>' + VIEWS[s]() +
       '<div class="nca-nav">' + (s ? '<button type="button" class="nca-btn ghost" data-back>Back</button>' : '<span></span>') +
       (last ? '<div class="nca-send"><button type="button" class="nca-btn" data-send="email">Send by email</button><button type="button" class="nca-btn alt" data-send="sms">Send by text</button></div>'
@@ -332,13 +333,17 @@
       if (!orbitDrift) startDrift();
     } else stopDrift(false);
   }
-  var furthest = 0, swiped = false;
+  var furthest = 0, swiped = false, kept = false;   // kept: this visit began with a draft, offered on step 1
+  function begun() { var b = blank(); return Object.keys(b).some(function (k) { return k !== 'step' && JSON.stringify(S[k]) !== JSON.stringify(b[k]); }); }
+  // where a draft was left: the first step that still needs an answer, or the review
+  function leftAt() { var i = 0; while (i < STEPS.length - 1 && validate(i)) i++; errs = {}; return i; }
 
   function go(n) {
     clearTimeout(pending); pending = null;
     n = Math.max(0, Math.min(STEPS.length - 1, n));
     if (n > S.step) { for (var i = S.step; i < n; i++) { if (!validate(i)) { S.step = i; render(); focusErr(); return; } } }
     if (n >= STEPS.length - 1 || n < S.step) returnTo = null;
+    if (n) kept = false;
     errs = {}; S.step = n; furthest = Math.max(furthest, n); save(); render(true);
     track('apparel_step', { step: STEPS[n] });
     scrollTo(root.querySelector('.nca-stepname'));
@@ -523,6 +528,7 @@
     }
     if (b.hasAttribute('data-rm')) { delete S.qty[b.getAttribute('data-rm')]; save(); render(); return; }
     if (b.hasAttribute('data-go')) { var to = +b.getAttribute('data-go'); if (b.classList.contains('nca-edit')) { go(to); returnTo = STEPS.length - 1; render(true); } else go(to); return; }
+    if (b.hasAttribute('data-resume')) { var at = leftAt(); if (at) go(at); else { kept = false; render(true); } return; }
     if (b.hasAttribute('data-back')) { returnTo = null; go(S.step - 1); return; }
     if (b.hasAttribute('data-send')) { send(b.getAttribute('data-send')); return; }
     if (b.hasAttribute('data-reopen')) { root.querySelector('.nca-done').hidden = true; root.querySelector('.nca-body').hidden = false; return; }
@@ -533,7 +539,7 @@
     }
     if (b.hasAttribute('data-other')) { resend(/text/.test(b.textContent) ? 'sms' : 'email'); return; }
     if (b.hasAttribute('data-share')) { shareSite(b); return; }
-    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); back = false; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
+    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); back = kept = false; returnTo = null; errs = {}; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
   }
 
   var CSS = [
@@ -576,6 +582,7 @@
     '.nca input:focus,.nca textarea:focus{outline:none;border-color:var(--nca-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--nca-gold) 22%,transparent)}',
     '.nca-hint{margin:0;font-size:13.5px;color:var(--nca-soft)}',
     '.nca-warn{margin:0;padding:10px 14px;border-radius:12px;background:var(--nca-tint);font-size:14px}',
+    '.nca-kept{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}.nca-kept span{flex:1 1 auto}.nca-kept b{font-weight:500}',
     '.nca-err{margin:0;color:#b4473c;font-size:14px}.nca-err:empty{display:none}',
     '.nca-qty{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--nca-tint)}',
     '.nca-qrow{display:grid;grid-template-columns:minmax(64px,1fr) auto auto auto;align-items:center;gap:6px 14px;padding:6px 0;border-bottom:1px solid var(--nca-line)}',
@@ -647,7 +654,9 @@
   function mount(el) {
     if (el.__nca) return; el.__nca = true; root = el; el.classList.add('nca');
     if (!document.getElementById('nca-css')) { var st = document.createElement('style'); st.id = 'nca-css'; st.textContent = CSS; document.head.appendChild(st); }
-    load(); furthest = S.step; back = !!S.ref;
+    load(); back = !!S.ref;
+    // a returning visitor starts at step 1, with their draft one tap away
+    kept = begun(); furthest = kept ? leftAt() : 0; S.step = 0;
     OCCASIONS.forEach(function (g, i) { if (g[1].indexOf(S.occasion) > -1) { orbitIdx = i; orbitRot = i * 360 / OCCASIONS.length; } });
     render();
     var sx = null;
@@ -701,7 +710,7 @@
     if (from.place) track('apparel_open', { place: from.place });
     var occ = FROM_QUICK[from.occasion] || '', ring = RING[from.occasion];
     // the last order was already handed to their email or messages app: this is a new one
-    if (back || !root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); back = false; returnTo = null; furthest = 0; sizeGroup = -1; }
+    if (back || !root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); back = kept = false; returnTo = null; furthest = 0; sizeGroup = -1; }
     if (occ) S.occasion = occ;
     if (from.date) S.eventDate = from.date;
     if (from.items) S.items = ITEMS.filter(function (i) { return from.items.indexOf(i) > -1 || S.items.indexOf(i) > -1; });

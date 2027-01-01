@@ -3,9 +3,9 @@
  * Each one opens the custom order form with the right collection (and occasion) already picked:
  *   nilecraftedstudio.com/#wedding-order   Bridal & Bridal Party Gifts, Wedding
  *   nilecraftedstudio.com/#birthday-order  Gifts & Keepsakes, Birthday
- *   nilecraftedstudio.com/#gift-order      Gifts & Keepsakes
- *   nilecraftedstudio.com/#event-order     Events & Celebrations
- *   nilecraftedstudio.com/#business-order  Business & Group Orders
+ *   nilecraftedstudio.com/#gift-order      Gifts & Keepsakes, Just Because
+ *   nilecraftedstudio.com/#event-order     Events & Celebrations, Birthday
+ *   nilecraftedstudio.com/#business-order  Business & Group Orders, Corporate Event
  *   nilecraftedstudio.com/#gift-box        opens the shop's gift box (used by the New Year lotus)
  * (#quote opens the form as it is, #apparel opens the apparel form.)
  * The address becomes #quote, so closing the form or pressing Back works the same as #quote.
@@ -16,9 +16,9 @@
   var LINKS = {
     'wedding-order': ['Bridal & Bridal Party Gifts', 'Wedding'],
     'birthday-order': ['Gifts & Keepsakes', 'Birthday'],
-    'gift-order': ['Gifts & Keepsakes', ''],
-    'event-order': ['Events & Celebrations', ''],
-    'business-order': ['Business & Group Orders', '']
+    'gift-order': ['Gifts & Keepsakes', 'Just Because'],
+    'event-order': ['Events & Celebrations', 'Birthday'],
+    'business-order': ['Business & Group Orders', 'Corporate Event']
   };
 
   function check() {
