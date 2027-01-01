@@ -3,7 +3,7 @@
  * - From Dec 26, 2026 (New York): the "Holiday 2026 orders / order early for holiday delivery" bar is hidden.
  * - Until midnight on Dec 31 (New York): the bar is the New Year countdown, days to seconds (nile-countdown.css).
  *   It is the same clock as countdown.html, which it links to.
- * - Jan 1-7: it turns into "Happy New Year 2027" and leads to today's petal (nile-newyear.js).
+ * - Jan 1-7: it turns into "Happy New Year 2027", a greeting only: no link (the petal link was removed Jan 1, 2027).
  * - From Jan 8: a slim line again, "We're open! Happy New Year".
  * - From Feb 1, 2027: the countdown bar is hidden too, and the empty bar area with it.
  */
@@ -17,7 +17,7 @@
   if (holiday && t >= NY('2026-12-26')) holiday.hidden = true;
   if (cd && t >= NY('2027-02-01')) cd.hidden = true;
   else if (cd && t >= NY('2026-12-26')) {
-    var slim = cd.innerHTML, phase = '', EVE = NY('2026-12-31'), MIDNIGHT = NY('2027-01-01'), nums = [], units = [], last = '';
+    var slim = cd.innerHTML, href = cd.getAttribute('href'), phase = '', EVE = NY('2026-12-31'), MIDNIGHT = NY('2027-01-01'), nums = [], units = [], last = '';
     var count = function (n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); };
     var show = function (n) {
       var next = n < EVE ? 'soon' : n < MIDNIGHT ? 'eve' : n < NY('2027-01-08') ? 'new' : n < NY('2027-02-01') ? 'slim' : 'over';
@@ -30,12 +30,14 @@
       cd.classList.toggle('nye-turn', phase === 'new' && live);
       if (phase === 'slim') {
         cd.removeAttribute('aria-label');
+        cd.setAttribute('href', href);
         cd.innerHTML = slim;
         cd.querySelector('.cd-full').textContent = 'We\u2019re open! Happy New Year \u00b7 Revisit our countdown and New Year lotus';
         cd.querySelector('.cd-short').textContent = 'We\u2019re open! Happy New Year';
       } else if (phase === 'new') {
-        cd.setAttribute('aria-label', 'Happy New Year 2027. Open today\u2019s petal on our New Year lotus');
-        cd.innerHTML = '<span class="nye-say">Happy New Year</span><span class="nye-year">2027</span><span class="nye-go">Open today\u2019s petal <i>\u2192</i></span>';
+        cd.removeAttribute('aria-label');
+        cd.removeAttribute('href');
+        cd.innerHTML = '<span class="nye-say">Happy New Year</span> <span class="nye-year">2027</span>';
       } else {
         cd.innerHTML = '<span class="nye-say">Counting down to 2027</span><span class="nye-clock" aria-hidden="true">' +
           ['days', 'hours', 'minutes', 'seconds'].map(function (u) { return '<span class="nye-unit"><b></b><small>' + u + '</small></span>'; }).join('') +

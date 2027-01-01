@@ -14,10 +14,12 @@
 .nye .nye-go i{display:inline-block;font-style:normal;transition:transform .25s}
 .nye:focus-visible .nye-go{text-decoration:underline;text-underline-offset:4px}
 @media (hover:hover){.nye:hover .nye-go{text-decoration:underline;text-underline-offset:4px}.nye:hover .nye-go i{transform:translateX(4px)}}
-/* January 1 to 7 */
+/* January 1 to 7: a greeting, not a link */
+.countdown-link.nye-new{grid-template-columns:auto auto;justify-content:center;gap:3px 16px}
+.countdown-link.nye-new:hover{background-color:transparent;text-decoration:none}
 .nye-new .nye-year{font:500 clamp(32px,2.8vw,40px)/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:.06em;color:#e9c46b}
 .nye-turn>span{animation:nye-in 1.6s ease-out both}
-.nye-turn .nye-year{animation-delay:.35s}.nye-turn .nye-go{animation-delay:.9s}
+.nye-turn .nye-year{animation-delay:.35s}
 @keyframes nye-in{from{opacity:0;text-shadow:0 0 26px #ffe9b8}}
 @media (max-width:860px){
   .countdown-link.nye{grid-template-columns:auto;justify-content:center;justify-items:center;gap:5px;padding:9px 12px 8px}
@@ -31,6 +33,6 @@
   .nye:not(.nye-new) .nye-say::after{content:" \2192";font:400 15px/1 Jost,system-ui,sans-serif;color:#e9c46b}
   .nye .nye-go{font-size:13px}
   .countdown-link.nye-new{grid-template-columns:auto auto;gap:3px 12px}
-  .nye-new .nye-say{font-size:22px}.nye-new .nye-year{font-size:28px}.nye-new .nye-go{grid-column:1/-1}
+  .nye-new .nye-say{font-size:22px}.nye-new .nye-year{font-size:28px}
 }
 @media (prefers-reduced-motion:reduce){.nye-turn>span{animation:none}.nye .nye-go i{transition:none}}
