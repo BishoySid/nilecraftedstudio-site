@@ -265,7 +265,8 @@
     if(t>=0) leaves[t].style.transform=leafT(t,t<s,a);
   }
   document.addEventListener('keydown',function(e){
-    if(e.key==='ArrowRight') next(); else if(e.key==='ArrowLeft') prev(); else if(e.key==='Escape' && gate.hidden) closeBook();
+    if(!gate.hidden) return;   // the sign-in card is open: the pages behind it stay still
+    if(e.key==='ArrowRight') next(); else if(e.key==='ArrowLeft') prev(); else if(e.key==='Escape') closeBook();
   });
   var sx=null; stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
   stage.addEventListener('touchend',function(e){ if(sx===null) return; var dx=e.changedTouches[0].clientX-sx; sx=null; if(Math.abs(dx)>45){ suppress=true; setTimeout(function(){suppress=false},350); if(dx<0) next(); else prev(); } },{passive:true});
