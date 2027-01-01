@@ -17,7 +17,7 @@
   var TEMPO = 76;            // beats per minute: light and happy
   var TRANSPOSE = 5;         // semitones up from D major (plays in G major, brighter)
   var BEAT = 60 / TEMPO;
-  var VOLUME = 0.75;         // master level once faded in: soft background level (about -24 dBFS), clearly audible but never startling
+  var VOLUME = 0.35;         // master level once faded in: low and subtle (about -32 dBFS), less than half of what it was before Jan 1, 2027
   var OFF_KEY = 'ncs-music-off';   // set for this visit only when the visitor turns the music off
   try { localStorage.removeItem('ncs-music'); } catch (e) {}   // old preference, no longer used
   function save(v) { try { if (v === 'off') sessionStorage.setItem(OFF_KEY, '1'); else sessionStorage.removeItem(OFF_KEY); } catch (e) {} }
@@ -55,7 +55,7 @@
   });
 
   // ---- audio graph ----
-  var ctx = null, master, comp, wet, timer = null, startAt = 0, nextIdx = 0, loopN = 0, playing = false;
+  var ctx = null, master, comp, wet, timer = null, startAt = 0, nextIdx = 0, loopN = 0, playing = false, wanted = false;
   function impulse(c) {
     var len = Math.floor(c.sampleRate * 2.2), buf = c.createBuffer(2, len, c.sampleRate);
     for (var ch = 0; ch < 2; ch++) {
@@ -112,7 +112,7 @@
           if (!r.ok) throw new Error(r.status);
           return r.arrayBuffer();
         }).then(function (data) {
-          var pr = ctx.decodeAudioData(data, function (buf) { vlnBufs[k] = buf; }, function () { if (next) next(); });
+          var pr = (ctx || new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 44100)).decodeAudioData(data, function (buf) { vlnBufs[k] = buf; }, function () { if (next) next(); });
           if (pr && pr.catch) pr.catch(function () {});
         }).catch(function () { if (next) next(); });
       }
@@ -162,25 +162,36 @@
   }
   function play() {
     if (!ctx) build();
-    return ctx.resume().then(function () {
-      if (ctx.state !== 'running') { setUI(false); return false; }
+    var c = ctx; wanted = true;
+    return c.resume().then(function () {
+      if (!wanted || c !== ctx) return false;      // turned off while the browser was still starting the sound
+      if (c.state !== 'running') { setUI(false); return false; }
       if (!playing) {
-        playing = true; startAt = ctx.currentTime + 0.15; nextIdx = 0; loopN = 0; wantViolin();
+        playing = true; startAt = c.currentTime + 0.15; nextIdx = 0; loopN = 0; wantViolin();
         clearInterval(timer); timer = setInterval(schedule, 120); schedule();
       }
-      fade(VOLUME, 3); setUI(true); hint(); return true;
-    }).catch(function () { setUI(false); return false; });
+      fade(VOLUME, 4); setUI(true); hint(); return true;
+    }).catch(function () { if (c === ctx) setUI(false); return false; });
   }
+  // Off means off: no new notes from this moment, a quarter-second fade so it doesn't click, then the sound is shut down.
+  // Turning it on again starts a fresh one.
   function stop() {
-    setUI(false);
-    if (!ctx || !playing) return;
-    fade(0, 0.8);
-    setTimeout(function () { if (!btn.classList.contains('on')) { clearInterval(timer); playing = false; ctx.suspend(); } }, 900);
+    wanted = false; setUI(false); clearInterval(timer); playing = false;
+    if (!ctx) return;
+    var c = ctx; fade(0, 0.25); ctx = null; c.onstatechange = null;
+    setTimeout(function () { c.close().catch(function () {}); }, 300);
   }
 
+  // turning it off also quiets the site in any other window or tab
+  var others = null;
+  try { others = new BroadcastChannel('ncs-music'); others.onmessage = function (e) { if (e.data === 'off') { save('off'); removeFirstTouch(); stop(); } }; } catch (e) {}
+
+  var lastPress = -1000;
   btn.addEventListener('click', function (e) {
     e.stopPropagation(); removeFirstTouch();
-    if (btn.classList.contains('on')) { save('off'); stop(); } else { save('on'); play(); }
+    if (e.timeStamp - lastPress < 450) return;     // a double-click counts as one press, or it would turn straight back on
+    lastPress = e.timeStamp;
+    if (btn.classList.contains('on')) { save('off'); stop(); if (others) others.postMessage('off'); } else { save('on'); play(); }
   });
   // a gold arc circles the button for a few seconds when the music starts, so visitors see where to turn it off
   var hinted = false;
@@ -205,10 +216,12 @@
   if (!turnedOff()) {
     EVENTS.forEach(function (t) { document.addEventListener(t, firstTouch, { capture: true, passive: true }); });
     build();
-    ctx.resume().catch(function () {});
-    setTimeout(function () {
-      if (ctx.state === 'running' && !btn.classList.contains('on') && !turnedOff()) { removeFirstTouch(); play(); }
-    }, 250);
+    // a busy page can take a while to get its sound running, so start whenever that happens
+    var begin = function () {
+      if (ctx && ctx.state === 'running' && !btn.classList.contains('on') && !turnedOff()) { ctx.onstatechange = null; removeFirstTouch(); play(); }
+    };
+    ctx.onstatechange = begin;
+    ctx.resume().then(begin).catch(function () {});
   }
   document.addEventListener('visibilitychange', function () {
     if (!ctx || !playing) return;

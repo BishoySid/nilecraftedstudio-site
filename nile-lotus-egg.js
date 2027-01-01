@@ -21,10 +21,10 @@
   if (!canShow()) return;
 
   var V = '20261102b';
-  function load(src) {
+  function load(src, v) {
     return new Promise(function (ok, fail) {
       var s = document.createElement('script');
-      s.src = src + '?v=' + V; s.async = false;
+      s.src = src + '?v=' + (v || V); s.async = false;
       s.onload = ok; s.onerror = fail;
       document.body.appendChild(s);
     });
@@ -32,7 +32,7 @@
   function start() {
     load('three-r128.min.js')
       .then(function () { return load('nile-lotus-data.js'); })
-      .then(function () { return load('nile-lotus-scene.js'); })
+      .then(function () { return load('nile-lotus-scene.js', '20270101'); })
       .then(function () { pixieDust(); })
       .catch(function () { btn.classList.remove('egg-ready'); });
   }
