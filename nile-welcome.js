@@ -1,5 +1,5 @@
 /* nile-welcome.js · the soft opening on the home page (Dec 30 2026). Styles: nile-welcome.css.
-   1. A one-time invitation to sign in with Apple or Google. It can always be skipped, and nothing is locked behind it.
+   1. A one-time invitation to sign in with Apple or Google. It can always be skipped.
    2. Suggestions, opened from the section above the footer: private, no sign-in, with email or text if they can't be sent.
    3. The opening moment for the studio's own host: recognized by sign-in (a private list in Firestore) or by a private link.
    Settings: nile-firebase-config.js. Firebase loads only when it is needed. Everything here retires on the "until" date. */
@@ -16,6 +16,7 @@
   function first(u) { return ((u && u.displayName) || '').trim().split(/\s+/)[0] || ''; }
   var APPLE = '<svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.06 10.62c-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.62-1.7-3.18-1.73-1.35-.14-2.65.8-3.33.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.62 1.11 8.79.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.86-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.32-.89-2.36-3.55zM11.88 4.16c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>';
   var GOOGLE = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+  window.NileMarks = { apple: APPLE, google: GOOGLE }; // nile-members.js draws the same buttons
   var LOTUS = '<svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg>';
 
   /* ---------- Firebase, on demand ---------- */
@@ -27,7 +28,7 @@
       var ok = function () { try { NileAuth.init(cfg); res(NileAuth.ready().then(function (u) { user = u; return u; })); } catch (e) { rej(e); } };
       if (window.NileAuth) { ok(); return; }
       window.addEventListener('nile-auth-ready', ok, { once: true });
-      var s = document.createElement('script'); s.type = 'module'; s.src = 'nile-auth.js?v=20261230'; s.onerror = function () { rej(new Error('load')); };
+      var s = document.createElement('script'); s.type = 'module'; s.src = 'nile-auth.js?v=20270101m'; s.onerror = function () { rej(new Error('load')); };
       document.head.appendChild(s);
       setTimeout(function () { rej(new Error('slow')); }, 12000);
     });
@@ -120,7 +121,7 @@
       [5, 4, 3, 2, 1].map(function (n) { return '<input type="radio" name="stars" id="nw' + n + '" value="' + n + '"><label for="nw' + n + '" title="' + n + ' of 5">' + LOTUS + '<span>' + n + ' of 5</span></label>'; }).join('') + '</div></fieldset>' +
       '<label class="nw-l" for="nwText">What did you love, and what could be better?</label><textarea id="nwText" name="text" rows="4" maxlength="1500"></textarea>' +
       '<label class="nw-l" for="nwC">Email or phone, only if you’d like a reply</label><input class="nw-i" id="nwC" name="contact" maxlength="120" autocomplete="email">' +
-      '<p class="nw-msg" role="status"></p><button type="submit" class="nw-go" data-via="save">Send to the studio</button><p class="nw-fine">Only the studio reads this. It never appears on the website.</p></form>', 'nwT');
+      '<p class="nw-msg" role="status"></p><button type="submit" class="nw-go" data-via="save">Send to the studio</button><p class="nw-fine">Only the studio reads this. It never appears on the website. Checked for spam by reCAPTCHA: Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p></form>', 'nwT');
   }
   function compose(via, stars, text) {
     var body = 'My visit to nilecraftedstudio.com' + (stars ? ': ' + stars + ' of 5' : '') + '\n\n' + text;
