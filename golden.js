@@ -64,9 +64,28 @@
   }, true);
   // --- polish ---
   var stage = document.getElementById('wcStage');
+  // The open carriage is taller than the closed one, and grows a moment after the tap. Once it has settled, bring its
+  // top clear of the sticky header (scroll-margin-top). Nothing moves if it is all in view, or if the visitor scrolled on.
+  function clearHeader() {
+    var moved = false, leave = function () { moved = true; }, events = ['wheel', 'touchmove', 'keydown'];
+    events.forEach(function (n) { window.addEventListener(n, leave, { passive: true }); });
+    setTimeout(function () {
+      var growing = (stage.getAnimations ? stage.getAnimations() : []).filter(function (a) { return /height/.test(a.transitionProperty || ''); });
+      Promise.all(growing.map(function (a) { return a.finished; })).catch(function () {}).then(function () {
+        events.forEach(function (n) { window.removeEventListener(n, leave); });
+        if (moved || !stage.classList.contains('wc-open')) return;
+        var box = stage.getBoundingClientRect(), wed = blocks.weddings, top = wed.getBoundingClientRect().top;
+        var need = function (el) { return parseFloat(getComputedStyle(el).scrollMarginTop) || 0; };
+        // keep the "Wedding gift planning" heading too when both fit on the screen
+        var to = box.bottom - top + need(wed) <= innerHeight ? wed : stage;
+        if (to.getBoundingClientRect().top >= need(to) - 1 && box.bottom <= innerHeight) return;
+        to.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      });
+    }, 80);
+  }
   stage.addEventListener('click', function (e) {
     if (e.target.closest('[data-gl-fast]')) stage.classList.add('wc-fast');
-    if (e.target.closest('[data-wc-open]') && innerWidth <= 1100) setTimeout(function () { stage.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+    if (e.target.closest('[data-wc-open]')) clearHeader();
     else if (e.target.closest('[data-wc-close]') || e.target.closest('[data-wc-leave]')) setTimeout(function () { stage.classList.remove('wc-fast'); }, 300);
   }, true);
   var tabsEl = document.querySelector('.gl-tabs');
