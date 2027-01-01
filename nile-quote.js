@@ -5,6 +5,7 @@
  * nothing is sent anywhere by this site. An unfinished request is kept in this browser only (14 days),
  * so a visitor who leaves mid-way can pick up where they left off.
  * Deep link: nilecraftedstudio.com/#quote opens the form.
+ * Each category has its own menu (pieces, colors, questions): edit those in nile-menus.js. The 3D preview is nile-mock3d.js.
  */
 (function () {
   'use strict';
@@ -21,6 +22,8 @@
     budgets: ['Under $50', '$50\u2013$100', '$100\u2013$200', '$200\u2013$400', '$400+', 'Please provide a quote'],
     delivery: ['Local pickup', 'Local delivery', 'Shipping'],
     found: ['Instagram', 'Friend or family', 'Google or web search', 'Wedding vendor or venue', 'Market or event', 'I’ve ordered before', 'Somewhere else'],
+    // the occasion that goes with a collection when the card or link names none (same pills as the home page cards)
+    occasionFor: { 'Bridal & Bridal Party Gifts': 'Wedding', 'Gifts & Keepsakes': 'Just Because', 'Events & Celebrations': 'Birthday', 'Business & Group Orders': 'Corporate Event' },
     draftKey: 'ncs-order-draft',
     draftDays: 14,
     // Personalization (Dec 16 2026). Line lengths are kept short so the words stay inside the real stitch / print / engrave area.
@@ -28,10 +31,11 @@
     line2Max: 24,
     // Price tag shown beside the optional second line, e.g. '+$5'. Empty = no price on the form (quoted with the design preview).
     line2Price: '',
+    // weight, scale and caps: how the 3D preview letters it
     fonts: [
-      { id: 'Script', css: '"Pinyon Script",cursive', note: 'flowing' },
-      { id: 'Serif', css: '"Cormorant Garamond",Georgia,serif', note: 'classic' },
-      { id: 'Bold sans', css: '"Jost",system-ui,sans-serif', note: 'modern' }
+      { id: 'Script', css: '"Pinyon Script",cursive', note: 'flowing', weight: 400, scale: 1.25 },
+      { id: 'Serif', css: '"Cormorant Garamond",Georgia,serif', note: 'classic', weight: 600, scale: 1.1 },
+      { id: 'Bold sans', css: '"Jost",system-ui,sans-serif', note: 'modern', weight: 500, scale: .8, caps: true }
     ],
     colours: [
       { id: 'Gold', hex: '#b08d3e' },
@@ -46,7 +50,7 @@
       { id: 'Heart & star detail', icon: 'heart' },
       { id: 'I’ll send my logo or photo', icon: 'photo' }
     ],
-    // Mockups the live preview can show; the text box is the area we can actually print / stitch / engrave (percent of the stage).
+    // Flat drawings for browsers that can't show 3D; the text box is the area we can actually print / stitch / engrave (percent of the stage).
     products: [
       { id: 'Crewneck', zone: [30, 28, 40, 38] },
       { id: 'Mug', zone: [27, 26, 38, 48] },
@@ -56,13 +60,19 @@
 
   var CSS = [
     '.ncq-open{overflow:hidden}',
-    '.ncq-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;background:rgba(42,31,26,.55);opacity:0;transition:opacity .2s ease}',
+    '.ncq-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;overflow:clip;background:rgba(42,31,26,0);transition:background-color .25s ease}',
     '.ncq-overlay[hidden]{display:none}',
-    '.ncq-overlay.is-in{opacity:1}',
+    '.ncq-overlay.is-in{background:rgba(42,31,26,.55)}',
     '@media(min-width:640px){.ncq-overlay{align-items:center;padding:24px}}',
-    '.ncq-dialog{--ink:#3b2a1e;--muted:#6e5644;--gold:#7f6323;--cream:#fbf7f2;--line:#e3d5c6;background:var(--cream);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:20px 20px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(24px);transition:transform .25s ease;font-family:"Jost",system-ui,sans-serif}',
+    '.ncq-dialog{--ink:#3b2a1e;--muted:#6e5644;--gold:#7f6323;--cream:#fbf7f2;--line:#e3d5c6;background:var(--cream);color:var(--ink);width:100%;max-width:520px;max-height:92vh;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);transform:translateY(calc(100% + 40px));transition:transform .28s cubic-bezier(.2,.7,.3,1);font-family:"Jost",system-ui,sans-serif}',
     '.ncq-overlay.is-in .ncq-dialog{transform:none}',
-    '@media(min-width:640px){.ncq-dialog{border-radius:20px;padding:32px}}',
+    // the window itself never scrolls or fades: it slides in solid, and only this inner part scrolls
+    '.ncq-scroll{flex:1 1 auto;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}',
+    '.ncq-scroll::-webkit-scrollbar{width:12px}',
+    '.ncq-scroll::-webkit-scrollbar-track{background:transparent;margin:18px 0}',
+    '.ncq-scroll::-webkit-scrollbar-thumb{background:#d6c3ae;background-clip:content-box;border:4px solid transparent;border-radius:999px}',
+    '@supports not selector(::-webkit-scrollbar){.ncq-scroll{scrollbar-width:thin;scrollbar-color:#d6c3ae transparent}}',
+    '@media(min-width:640px){.ncq-dialog{border-radius:20px;transform:translateY(calc(50vh + 50% + 40px))}.ncq-scroll{padding:32px}}',
     '.ncq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}',
     '.ncq-eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}',
     '.ncq-title{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.15;font-weight:500}',
@@ -153,6 +163,49 @@
     '.ncq-ok small{display:block;color:var(--muted);font-size:13px}',
     '.ncq-ok:has(input[aria-invalid=true]){border-color:#a12d2d}',
     '.ncq-ok:has(input:checked){border-color:#9d7f39;background:#fbf4e6}',
+    // one menu per category: piece buttons, colors, and the 3D stage beside them on a wide screen
+    '.ncq-dialog{--tone:#f6ebe3;--tone-line:#d9b48f}',
+    '.ncq-dialog[data-tone=bridal]{--tone:#f6e7df;--tone-line:#d3a08f}.ncq-dialog[data-tone=party]{--tone:#f7e4ee;--tone-line:#cf98b8}.ncq-dialog[data-tone=apparel]{--tone:#e3edf7;--tone-line:#8fb6d6}.ncq-dialog[data-tone=gifts]{--tone:#fae9dc;--tone-line:#dba47e}.ncq-dialog[data-tone=business]{--tone:#eaf2df;--tone-line:#a0c080}',
+    '.ncq-title:focus{outline:none!important}',
+    '.ncq-switch{margin:0 0 16px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:0 12px}.ncq-switch>label{margin:0}.ncq-switch>.ncq-note{grid-column:1/-1}.ncq-switch>select{height:48px}',
+    '@media(min-width:640px){.ncq-switch>select{max-width:360px}}',
+    '.ncq-pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px;border:0;margin:0;padding:0;min-width:0}',
+    '.ncq-pieces legend{font-size:14px;font-weight:500;margin:0 0 8px;padding:0}',
+    '.ncq-piece{position:relative;display:block}',
+    '.ncq-piece input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;margin:0}',
+    '.ncq-piece span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;min-height:76px;padding:8px 4px;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:13px;line-height:1.2;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}',
+    '.ncq-piece svg{width:28px;height:28px;flex:none}',
+    '.ncq-piece span:hover{border-color:var(--gold)}',
+    '.ncq-piece input:checked+span{background:var(--tone);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}',
+    '.ncq-piece input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}',
+    '.ncq-opts{display:grid;gap:16px;min-width:0;align-content:start}',
+    '.ncq-opts>[hidden],.ncq-details>[hidden]{display:none}',
+    '.ncq-stage{max-width:none;height:min(236px,34vh);aspect-ratio:auto;background:radial-gradient(110% 90% at 50% 12%,#fff 0%,var(--tone) 78%);border:1px solid var(--tone-line);box-sizing:border-box}',
+    '.ncq-flat{position:absolute;left:50%;top:0;height:100%;aspect-ratio:240/150;max-width:100%;transform:translateX(-50%)}',
+    '.ncq-stage.is-3d .ncq-flat,.ncq-stage.is-wait .ncq-flat{display:none}',
+    '.ncq-stage.is-wait::after{content:"Setting up your preview\u2026";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:var(--muted)}',
+    '.nm3{position:absolute;inset:0;cursor:grab;touch-action:pan-y;border-radius:13px}.nm3:active{cursor:grabbing}.nm3 canvas{display:block;width:100%;height:100%}',
+    '.ncq-dialog .nm3:focus-visible{outline-offset:-3px}',
+    '.ncq-pv-btns{display:flex;gap:6px}',
+    '.ncq-pv-btns button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;min-height:36px;padding:4px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;color:var(--ink)}',
+    '.ncq-pv-btns button:hover{border-color:var(--gold)}.ncq-pv-btns button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}',
+    '.ncq-pv-btns[hidden],.ncq-pv-tip[hidden]{display:none}',
+    '.ncq-pv-tip{margin:6px 0 0;font-size:13px;color:var(--muted);text-align:center}',
+    '.ncq-logo{display:grid;gap:8px;padding:14px;border:1px dashed var(--tone-line);border-radius:14px;background:#fff}',
+    '.ncq-logo b{font-weight:500;font-size:14px}.ncq-logo p{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}',
+    '.ncq-logo .ncq-file{position:relative;display:inline-flex;align-items:center;justify-self:start;min-height:42px;padding:8px 16px;border:1px solid var(--ink);border-radius:999px;font-size:14px;cursor:pointer;margin:0}',
+    '.ncq-logo .ncq-file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;cursor:pointer;padding:0}',
+    '.ncq-logo .ncq-file:focus-within{outline:2px solid var(--gold);outline-offset:2px}',
+    '.ncq-logo-on{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:14px}.ncq-logo-on[hidden]{display:none}',
+    '.ncq-logo-on label{display:inline-flex;gap:8px;align-items:center;min-height:32px;cursor:pointer}.ncq-logo-on input{width:20px;height:20px;min-height:0;accent-color:#3b2a1e}',
+    '.ncq-logo .ncq-logoerr{color:#a12d2d}.ncq-logoerr:empty{display:none}',
+    '.ncq-logofirst .ncq-logo{order:-1}',
+    '.ncq-chip[hidden]{display:none}.ncq-chips.sm legend span{min-height:0;padding:0;font-size:inherit}',
+    '.ncq-details{display:grid;gap:16px;border-top:1px solid var(--line);margin-top:20px;padding-top:18px}',
+    '@media(max-width:639px){.ncq-stage{max-width:none}.ncq-kb .ncq-stage{max-width:none;height:128px}.ncq-kb .ncq-pv-tip{display:none}}',
+    '@media(max-height:560px){.ncq-stage{max-width:none}}',
+    '@media(min-width:900px){.ncq-dialog{max-width:1020px}.ncq-pz{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:20px 28px}.ncq-pz>.ncq-full{grid-column:1/-1}.ncq-pieces{grid-template-columns:repeat(7,minmax(0,1fr))}',
+    '.ncq-pv{align-self:start;margin:0;padding:0;top:0;box-shadow:none;background:none}.ncq-stage{height:min(440px,48vh)}.ncq-grid{gap:16px 28px}}',
     '@media(max-width:380px){.ncq-grid{grid-template-columns:minmax(0,1fr)}}',
     '@media(prefers-reduced-motion:reduce){.ncq-overlay,.ncq-dialog{transition:none}}'
   ].join('\n');
@@ -198,7 +251,7 @@
       '<path d="M56 22l30 0-34 40zM170 116l18-22v22z" fill="#fff" opacity=".7"/>' +
       '<rect x="36" y="124" width="168" height="13" rx="3" fill="#c6a65a"/><rect x="36" y="124" width="168" height="4" rx="2" fill="#e2c988"/>'
   };
-  function mock(p) { return '<svg class="ncq-mock" viewBox="0 0 240 150" aria-hidden="true" focusable="false">' + MOCKS[p] + '</svg>'; }
+  function mock2d(p) { return '<svg class="ncq-mock" viewBox="0 0 240 150" aria-hidden="true" focusable="false">' + MOCKS[p] + '</svg>'; }
   function chipGroup(name, legend, items, checked, cls, render) {
     return '<fieldset class="ncq-chips sm ' + (cls || '') + '"><legend>' + legend + '</legend>' + items.map(function (it) {
       return '<label class="ncq-chip"><input type="radio" name="' + name + '" value="' + esc(it.id) + '"' + (it.id === checked ? ' checked' : '') + '><span>' + render(it) + '</span></label>';
@@ -206,39 +259,173 @@
   }
   function personalizeHTML() {
     var c = CONFIG;
-    return '<div class="ncq-pz ncq-full" role="group" aria-labelledby="ncq-pz-h">' +
-      '<p class="ncq-note" data-ncq-chosen style="margin:0" hidden><span data-ncq-chosensay></span> <button type="button" class="ncq-link" data-ncq-change>Change</button></p>' +
-      '<h3 class="ncq-pz-h" id="ncq-pz-h" tabindex="-1">Personalize it <small>(optional)</small></h3>' +
+    return '<div class="ncq-pz" role="group" aria-labelledby="ncq-pz-h">' +
+      '<p class="ncq-note ncq-full" data-ncq-chosen style="margin:0" hidden><span data-ncq-chosensay></span> <button type="button" class="ncq-link" data-ncq-change>Change</button></p>' +
+      '<fieldset class="ncq-pieces ncq-full" data-ncq-pieces></fieldset>' +
       '<div class="ncq-pv"><div class="ncq-pv-top"><span class="ncq-pv-lbl" id="ncq-pv-lbl">Live preview</span>' +
-      '<div class="ncq-pv-prod" role="group" aria-label="Show the preview on">' + c.products.map(function (p, i) {
-        return '<button type="button" data-ncq-prod="' + p.id + '" aria-pressed="' + (i === 0) + '">' + p.id + '</button>';
-      }).join('') + '</div></div>' +
-      '<div class="ncq-stage" role="img" aria-labelledby="ncq-pv-lbl" aria-describedby="ncq-pv-say"><span data-ncq-mock></span>' +
-      '<div class="ncq-zone" aria-hidden="true"><span class="ncq-acc"></span><span class="ncq-t1">Your name</span><span class="ncq-t2"></span></div></div>' +
+      '<div class="ncq-pv-btns" data-ncq-3d hidden><button type="button" data-ncq-flip>Turn around</button><button type="button" data-ncq-save>Save picture</button></div></div>' +
+      '<div class="ncq-stage is-wait"><div class="ncq-flat" aria-hidden="true"><span data-ncq-mock></span>' +
+      '<div class="ncq-zone"><span class="ncq-acc"></span><span class="ncq-t1">Your name</span><span class="ncq-t2"></span></div></div></div>' +
+      '<p class="ncq-pv-tip" data-ncq-3d hidden>Drag to turn. A guide only: you approve Randa\u2019s real design.</p>' +
       '<span class="sr-only" id="ncq-pv-say" aria-live="polite"></span></div>' +
-      '<div class="ncq-f"><div class="ncq-lrow"><label for="ncq-l1">Line 1: name or initials</label><span class="ncq-count" id="ncq-l1-c">0 / ' + c.line1Max + '</span></div>' +
-      '<input id="ncq-l1" name="line1" type="text" maxlength="' + c.line1Max + '" autocomplete="off" autocapitalize="words" spellcheck="true" placeholder="e.g. Sarah &amp; James, or S&amp;J" aria-describedby="ncq-l1-c"></div>' +
-      '<div class="ncq-f"><div class="ncq-lrow"><label for="ncq-l2">Line 2: date or subtitle <small>(optional)</small>' + (c.line2Price ? '<span class="ncq-price">' + esc(c.line2Price) + '</span>' : '') + '</label><span class="ncq-count" id="ncq-l2-c">0 / ' + c.line2Max + '</span></div>' +
-      '<input id="ncq-l2" name="line2" type="text" maxlength="' + c.line2Max + '" autocomplete="off" spellcheck="true" placeholder="e.g. 06.14.2027 or Bride Squad" aria-describedby="ncq-l2-c"></div>' +
+      '<div class="ncq-opts">' +
+      '<h3 class="ncq-pz-h" id="ncq-pz-h" tabindex="-1">Personalize it <small>(optional)</small></h3>' +
+      '<div data-ncq-look style="display:contents"></div>' +
+      '<div class="ncq-f"><div class="ncq-lrow"><label for="ncq-l1" data-ncq-l1>Line 1: name or initials</label><span class="ncq-count" id="ncq-l1-c">0 / ' + c.line1Max + '</span></div>' +
+      '<input id="ncq-l1" name="line1" type="text" maxlength="' + c.line1Max + '" autocomplete="off" autocapitalize="words" spellcheck="true" aria-describedby="ncq-l1-c"></div>' +
+      '<div class="ncq-f"><div class="ncq-lrow"><label for="ncq-l2"><span data-ncq-l2>Line 2</span> <small>(optional)</small>' + (c.line2Price ? '<span class="ncq-price">' + esc(c.line2Price) + '</span>' : '') + '</label><span class="ncq-count" id="ncq-l2-c">0 / ' + c.line2Max + '</span></div>' +
+      '<input id="ncq-l2" name="line2" type="text" maxlength="' + c.line2Max + '" autocomplete="off" spellcheck="true" aria-describedby="ncq-l2-c"></div>' +
       chipGroup('font', 'Font style', c.fonts, 'Serif', '', function (f) { return '<b class="f-' + f.id.split(' ')[0] + '">' + esc(f.id) + '</b>'; }) +
-      chipGroup('colour', 'Thread or vinyl color', c.colours, 'Gold', '', function (k) { return '<i style="background:' + k.hex + '"></i>' + esc(k.id); }) +
+      chipGroup('colour', '<span data-ncq-inkask>Lettering color</span>', c.colours, 'Gold', '', function (k) { return '<i style="background:' + k.hex + '"></i>' + esc(k.id); }) +
+      '<p class="ncq-hint" data-ncq-faint role="status" hidden></p>' +
       chipGroup('accent', 'Studio accent <small>(optional, tap again to clear)</small>', c.accents, '', '', function (a) { return icon(a.icon) + esc(a.id); }) +
-      '<p class="ncq-hint" data-ncq-photohint hidden>When your email or text opens, attach your logo or photo before you press send, or reply with it later. Any photo straight from your phone is fine.</p>' +
-      '</div>';
+      '<div class="ncq-logo" data-ncq-logo hidden><b id="ncq-logo-h">See your logo or photo on it</b><p>It stays on your device. Attach it to your email or text before you press send, or reply with it later.</p>' +
+      '<label class="ncq-file"><span data-ncq-filesay>Choose a picture</span><input type="file" accept="image/*" data-ncq-file aria-describedby="ncq-logo-h"></label>' +
+      '<div class="ncq-logo-on" data-ncq-logoon hidden><label><input type="checkbox" data-ncq-clearbg> Hide the white background</label><button type="button" class="ncq-link" data-ncq-nologo>Remove picture</button></div>' +
+      '<p class="ncq-logoerr" data-ncq-logoerr role="alert"></p></div>' +
+      '</div></div>';
   }
+  function swatches(name, legend, list, checked) { return chipGroup(name, legend, list.map(function (k) { return { id: k[0], hex: k[1] }; }), checked, '', function (k) { return '<i style="background:' + k.hex + '"></i>' + esc(k.id); }); }
+  function plain(name, legend, list, checked) { return chipGroup(name, legend, list.map(function (v) { return { id: v }; }), checked, '', function (v) { return esc(v.id); }); }
   function byId(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return list[0]; }
   function val(name) { var el = form.querySelector('[name="' + name + '"]' + (form.querySelector('input[type=radio][name="' + name + '"]') ? ':checked' : '')); return el ? el.value.trim() : ''; }
-  var product = CONFIG.products[0].id, productPicked = false;
-  function setProduct(p) {
-    product = p;
-    Array.prototype.forEach.call(form.querySelectorAll('[data-ncq-prod]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-ncq-prod') === p)); });
-    form.querySelector('[data-ncq-mock]').innerHTML = mock(p);
-    var z = byId(CONFIG.products, p).zone, zone = form.querySelector('.ncq-zone');
-    zone.style.left = z[0] + '%'; zone.style.top = z[1] + '%'; zone.style.width = z[2] + '%'; zone.style.height = z[3] + '%';
+
+  // ---------- one menu per category ----------
+  var ANY = 'Something else', menu = null, pieceId = '', piecePicked = false, inkPicked = false, colorPicked = false, logo = null, logoRaw = null, mock = null, mockState = '';
+  function menuFor(category) { return NileMenus.menus[category] ? category : ANY; }
+  function piece() { return NileMenus.piece(menu, pieceId); }
+  function $(q) { return form.querySelector(q); }
+  function setMenu(category, want) {
+    var name = menuFor(category), m = NileMenus.menus[name];
+    if (menu !== name) {
+      menu = name;
+      dialog.setAttribute('data-tone', m.tone);
+      overlay.querySelector('.ncq-eyebrow').textContent = name === ANY ? 'Custom order' : m.label || name;
+      overlay.querySelector('#ncq-title').textContent = m.title;
+      overlay.querySelector('.ncq-sub').textContent = m.sub + ' We\u2019ll reply with a design preview and price.';
+      form.classList.toggle('ncq-logofirst', !!m.logoFirst);
+      $('[data-ncq-pieces]').innerHTML = '<legend>Which piece?</legend>' + m.pieces.map(function (id) {
+        return '<label class="ncq-piece"><input type="radio" name="piece" value="' + id + '"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + NileMenus.icons[id] + '</svg>' + esc(NileMenus.piece(name, id).name) + '</span></label>';
+      }).join('');
+      $('[data-ncq-asks]').innerHTML = (m.asks || []).map(function (a, i) { return plain('ask' + (i + 1), esc(a[0]) + ' <small>(optional)</small>', a[1], ''); }).join('') +
+        (m.text ? '<div class="ncq-f"><label for="ncq-detail">' + esc(m.text[0]) + ' <small>(optional)</small></label><input id="ncq-detail" name="detail" type="text" maxlength="120" autocomplete="off" placeholder="' + esc(m.text[1]) + '"></div>' : '');
+      $('[data-ncq-asks]').hidden = !((m.asks || []).length || m.text);
+      $('[data-ncq-occask]').textContent = m.occasionAsk || 'What\u2019s the occasion?';
+      $('[data-ncq-qtyask]').textContent = m.qty[0]; $('#ncq-qty').placeholder = m.qty[1];
+      $('#ncq-notes').placeholder = m.notes;
+      pieceId = ''; piecePicked = false;
+    }
+    offerOccasions();
+    setPiece(m.pieces.indexOf(want) > -1 ? want : pieceId || m.pieces[0]);
+  }
+  // only the occasions that suit this menu; a chosen one always stays in sight
+  function offerOccasions() {
+    var few = NileMenus.menus[menu].occasions;
+    Array.prototype.forEach.call(form.querySelectorAll('input[name=occasion]'), function (r) { r.closest('.ncq-chip').hidden = !!few && few.indexOf(r.value) < 0 && !r.checked; });
+  }
+  function setPiece(id) {
+    if (id !== pieceId) {
+      var was = { itemcolor: val('itemcolor'), place: val('place'), style: val('style') };
+      pieceId = id;
+      var p = piece(), has = function (list, v) { return list.indexOf(v) > -1 ? v : list[0]; };
+      $('input[name=piece][value=' + id + ']').checked = true;
+      $('[data-ncq-look]').innerHTML =
+        (p.colors.length ? swatches('itemcolor', p.colorAsk || 'Color of the ' + p.one, p.colors, has(p.colors.map(function (k) { return k[0]; }), colorPicked ? was.itemcolor : '')) : '') +
+        (p.style ? plain('style', p.style[0], p.style[1], has(p.style[1], was.style)) : '') +
+        (p.place ? plain('place', 'Where should it go?', p.place, has(p.place, was.place)) : '');
+      $('[data-ncq-l1]').textContent = p.l1[0]; $('#ncq-l1').placeholder = p.l1[1];
+      $('[data-ncq-l2]').textContent = p.l2[0]; $('#ncq-l2').placeholder = p.l2[1];
+      $('[data-ncq-inkask]').textContent = p.inkAsk || 'Lettering color';
+      if (!inkPicked) $('input[name=colour][value="' + (p.ink || 'Gold') + '"]').checked = true;
+      // flat drawing, for browsers that can't show 3D
+      var f = p.flat || (/robe|tee/.test(id) ? 'Crewneck' : 'Sign'), z = byId(CONFIG.products, f).zone, zone = $('.ncq-zone');
+      $('[data-ncq-mock]').innerHTML = mock2d(f);
+      zone.style.left = z[0] + '%'; zone.style.top = z[1] + '%'; zone.style.width = z[2] + '%'; zone.style.height = z[3] + '%';
+    }
     preview();
   }
-  function productFor(category) {
-    return /Gifts & Keepsakes/.test(category) ? 'Mug' : /Events/.test(category) ? 'Sign' : 'Crewneck';
+  function hexOf(list, id) { for (var i = 0; i < list.length; i++) if (list[i][0] === id) return list[i][1]; return '#ffffff'; }
+  // the 3D part is fetched the first time the form opens; until then, or where 3D can't run, the flat drawing does the job
+  function start3d() {
+    if (mockState) return;
+    mockState = 'wait';
+    var flat = function () { mockState = 'flat'; $('.ncq-stage').classList.remove('is-wait', 'is-3d'); each3d(true); if (mock) { mock.el.remove(); mock = null; } preview(); };
+    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101';
+    s.onerror = flat;
+    s.onload = function () {
+      if (!window.NileMock3D || !NileMock3D.can()) return flat();
+      mock = NileMock3D.create(); mock.fail(flat);
+      mock.el.setAttribute('aria-describedby', 'ncq-pv-say');
+      $('.ncq-stage').appendChild(mock.el);
+      draw3d().then(function () { if (!mock) return; mockState = '3d'; $('.ncq-stage').classList.remove('is-wait'); $('.ncq-stage').classList.add('is-3d'); each3d(false); }, flat);
+    };
+    document.head.appendChild(s);
+  }
+  function each3d(hide) { Array.prototype.forEach.call(form.querySelectorAll('[data-ncq-3d]'), function (e) { e.hidden = hide; }); }
+  function draw3d() {
+    var p = piece(), acc = val('accent'), col = byId(CONFIG.colours, val('colour'));
+    mock.el.setAttribute('aria-label', '3D preview of your ' + p.one + '. Use the left and right arrow keys to turn it.');
+    return mock.show(pieceId, {
+      line1: val('line1'), line2: val('line2'), font: byId(CONFIG.fonts, val('font')), ink: col.hex, logo: logo, ghost: NileMenus.menus[menu].ghost,
+      color: hexOf(p.colors, val('itemcolor')), place: val('place'), style: val('style'),
+      icon: acc ? '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="' + col.hex + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[byId(CONFIG.accents, acc).icon] + '</svg>' : ''
+    });
+  }
+  // lettering that would vanish on the chosen color: say so before they order it
+  function faint() {
+    var p = piece(), el = $('[data-ncq-faint]'), ink = val('colour'), bg = val('itemcolor');
+    var lum = function (h) { return [1, 3, 5].reduce(function (a, i, n) { var c = parseInt(h.substr(i, 2), 16) / 255; return a + [.2126, .7152, .0722][n] * (c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); }, 0); };
+    var a = lum(byId(CONFIG.colours, ink).hex), b = lum(hexOf(p.colors, bg)), low = pieceId !== 'topper' && pieceId !== 'glass' && (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 1.45;
+    var t = low ? ink + ' lettering is hard to see on ' + (bg ? bg.toLowerCase() : 'white') + '. Try another color.' : '';
+    if (el.textContent !== t) el.textContent = t;
+    el.hidden = !low;
+  }
+
+  // ---------- their logo or photo, on the preview only ----------
+  function logoError(t) { $('[data-ncq-logoerr]').textContent = t; }
+  function takeLogo(file) {
+    logoError('');
+    if (!file) return;
+    if (!/^image\//.test(file.type) || file.size > 25e6) return logoError('That file won\u2019t show here. Try a JPG or PNG, or just attach it to your message.');
+    var rd = new FileReader();
+    rd.onerror = function () { logoError('We couldn\u2019t open that file. You can still attach it to your message.'); };
+    rd.onload = function () {
+      var im = new Image();
+      im.onerror = rd.onerror;
+      im.onload = function () {
+        var k = Math.min(1, 900 / Math.max(im.naturalWidth || 900, im.naturalHeight || 900)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round((im.naturalWidth || 900) * k)); c.height = Math.max(1, Math.round((im.naturalHeight || 900) * k));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        logoRaw = c;
+        var d = c.getContext('2d'), white = [[1, 1], [c.width - 2, 1], [1, c.height - 2], [c.width - 2, c.height - 2]].every(function (q) { var x = d.getImageData(Math.max(0, q[0]), Math.max(0, q[1]), 1, 1).data; return x[3] > 250 && x[0] > 238 && x[1] > 238 && x[2] > 238; });
+        $('[data-ncq-clearbg]').checked = white;
+        $('input[name=accent][value*=photo]').checked = true;
+        dressLogo(); saveDraft();
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+  function dressLogo() {
+    if (logoRaw && $('[data-ncq-clearbg]').checked) {
+      var c = document.createElement('canvas'), g; c.width = logoRaw.width; c.height = logoRaw.height; g = c.getContext('2d'); g.drawImage(logoRaw, 0, 0);
+      var d = g.getImageData(0, 0, c.width, c.height), p = d.data;
+      for (var i = 0; i < p.length; i += 4) { var m = Math.min(p[i], p[i + 1], p[i + 2]); if (m > 225) p[i + 3] = Math.round(p[i + 3] * (255 - m) / 30); }
+      g.putImageData(d, 0, 0); logo = c;
+    } else logo = logoRaw;
+    $('[data-ncq-logoon]').hidden = !logo; $('[data-ncq-filesay]').textContent = logo ? 'Choose another picture' : 'Choose a picture';
+    preview();
+  }
+  function dropLogo() { logo = logoRaw = null; $('[data-ncq-file]').value = ''; logoError(''); dressLogo(); }
+  function savePicture() {
+    mock.picture(function (blob) {
+      if (!blob) return;
+      var name = 'my-' + piece().one.replace(/\s+/g, '-').toLowerCase() + '.png', file = null;
+      try { file = new File([blob], name, { type: 'image/png' }); } catch (e) {}
+      if (file && /iPhone|iPad|Android/.test(navigator.userAgent) && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file] }).catch(function () {}); return; }
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    });
   }
   // shrink a line until it fits the print area; past a readable minimum, let a long line wrap instead of turning to dust
   function fit(el, size, min) {
@@ -254,7 +441,7 @@
     zone.setAttribute('data-font', font.id);
     zone.style.fontFamily = font.css; zone.style.color = col.hex;
     zone.classList.toggle('is-light', col.id === 'White');
-    t1.textContent = l1 || 'Your name'; t1.classList.toggle('is-ph', !l1);
+    t1.textContent = l1 || NileMenus.menus[menu].ghost || 'Your name'; t1.classList.toggle('is-ph', !l1);
     t2.textContent = l2;
     a.innerHTML = acc ? icon(byId(CONFIG.accents, acc).icon, acc.indexOf('photo') > -1 ? ' stroke-dasharray="2 2"' : '') : '';
     var h = zone.clientHeight || 60, scale = font.id === 'Script' ? 1.25 : font.id === 'Bold sans' ? 0.8 : 1;
@@ -266,7 +453,9 @@
       var n = val(r[0]).length, c = form.querySelector('#' + r[1]);
       c.textContent = n + ' / ' + r[2]; c.classList.toggle('is-near', n >= r[2] - 3);
     });
-    form.querySelector('[data-ncq-photohint]').hidden = !(acc && acc.indexOf('photo') > -1);
+    $('[data-ncq-logo]').hidden = !(NileMenus.menus[menu].logoFirst || (acc && acc.indexOf('photo') > -1));
+    faint();
+    if (mock) draw3d().catch(function () {});
     var ok = form.querySelector('.ncq-ok');
     ok.hidden = !(l1 || l2);
   }
@@ -277,11 +466,11 @@
     sayTimer = setTimeout(function () {
       var l1 = val('line1'), l2 = val('line2');
       if (!l1 && !l2) return;
-      form.querySelector('#ncq-pv-say').textContent = 'Preview on ' + product.toLowerCase() + ': ' + [l1, l2].filter(Boolean).join(', ') + ', ' + val('font') + ' font, ' + val('colour') + (val('accent') ? ', ' + val('accent') : '') + '.';
+      form.querySelector('#ncq-pv-say').textContent = 'Preview on ' + piece().one + ': ' + [l1, l2].filter(Boolean).join(', ') + ', ' + val('font') + ' font, ' + val('colour') + (val('accent') ? ', ' + val('accent') : '') + '.';
     }, 900);
   }
 
-  var overlay, dialog, form, done, lastFocus, hideTimer, fromHash = false, ref = '', sent = false, wasSent = false;
+  var overlay, dialog, scroller, form, done, lastFocus, hideTimer, fromHash = false, ref = '', sent = false, wasSent = false;
 
   function pick(id, name, list) {
     return '<select id="' + id + '" name="' + name + '"><option value="">Choose one</option>' + list.map(function (v) { return '<option>' + esc(v) + '</option>'; }).join('') + '</select>';
@@ -291,45 +480,95 @@
   // Tells the optional visitor statistics (nile-events.js) what happened. Never carries anything the visitor typed.
   function track(name, params) { try { document.dispatchEvent(new CustomEvent('ncs:track', { detail: { name: name, params: params || {} } })); } catch (e) {} }
 
-  // ---- Unfinished request, kept in this browser only ----
-  var FIELDS = ['occasion', 'category', 'sizes', 'date', 'qty', 'line1', 'line2', 'font', 'colour', 'accent', 'notes', 'budget', 'delivery', 'where', 'name', 'contact', 'found'];
-  var TYPED = /^(occasion|category|sizes|date|qty|line1|line2|accent|notes|budget|delivery|where|name|contact)$/;
-  function saveDraft() {
-    var d = { t: Date.now(), product: productPicked ? product : '', ref: ref, sent: sent }, any = false;
-    FIELDS.forEach(function (k) { d[k] = val(k); if (d[k] && TYPED.test(k)) any = true; });
-    try { if (any) localStorage.setItem(CONFIG.draftKey, JSON.stringify(d)); else localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
+  // ---- Unfinished requests, kept in this browser only ----
+  // One draft per collection, so a wedding order never shows up inside a business order:
+  // { v: 2, last: 'Gifts & Keepsakes', drafts: { 'Gifts & Keepsakes': { t, from, piece, ink, tint, ref, sent, ...fields } } }
+  var FIELDS = ['occasion', 'category', 'itemcolor', 'style', 'place', 'ask1', 'ask2', 'detail', 'sizes', 'date', 'qty', 'line1', 'line2', 'font', 'colour', 'accent', 'notes', 'budget', 'delivery', 'where', 'name', 'contact', 'found'];
+  var TYPED = /^(occasion|category|ask1|ask2|detail|sizes|date|qty|line1|line2|accent|notes|budget|delivery|where|name|contact)$/;
+  var journey = null;                          // the collection whose draft is on the form ('' = none picked yet)
+  var from = '';                               // the occasion the card or link asked for, to tell it from one the visitor picked
+  var asked = { category: '', occasion: '' };  // what the last card or button named, for "Start fresh"
+  var displaced = null;                        // a draft covered up while the visitor changes the collection by hand
+  function readStore() {
+    var s = null, out = { v: 2, last: '', drafts: {} };
+    try { s = JSON.parse(localStorage.getItem(CONFIG.draftKey) || 'null'); } catch (e) {}
+    if (!s || typeof s !== 'object') return out;
+    // before Jan 1 2027 there was a single draft for everything: file it under its own collection
+    if (s.v !== 2) { var d = {}; d[typeof s.category === 'string' ? s.category : ''] = s; s = { last: s.category, drafts: d }; }
+    [''].concat(CONFIG.categories).forEach(function (k) {
+      var d = s.drafts && s.drafts[k];
+      if (d && typeof d === 'object' && Date.now() - d.t < CONFIG.draftDays * 864e5) out.drafts[k] = d;
+    });
+    if (out.drafts[s.last]) out.last = s.last;
+    return out;
   }
-  function clearDraft() { try { localStorage.removeItem(CONFIG.draftKey); } catch (e) {} }
-  // trusted field by field: only text, only known choices, never a past date; returns true if something worth keeping came back
+  function writeStore(s) {
+    try { if (Object.keys(s.drafts).length) localStorage.setItem(CONFIG.draftKey, JSON.stringify(s)); else localStorage.removeItem(CONFIG.draftKey); } catch (e) {}
+  }
+  // did the visitor add anything, beyond what the card filled in for them?
+  function typed(k, v, category, occasion) { return !!v && TYPED.test(k) && !(k === 'category' && v === category) && !(k === 'occasion' && v === occasion); }
+  function saveDraft() {
+    var s = readStore(), d = { t: Date.now(), from: from, piece: pieceId, ink: inkPicked, tint: colorPicked, ref: ref, sent: sent }, any = piecePicked || colorPicked;
+    FIELDS.forEach(function (k) { d[k] = val(k); if (typed(k, d[k], asked.category, from)) any = true; });
+    if (any) { s.drafts[journey] = d; s.last = journey; } else delete s.drafts[journey];
+    writeStore(s);
+  }
+  // the visitor chose another collection on the form itself: the same order carries on under its new name,
+  // and a draft already waiting there is put back if they move on again
+  function moveDraft(to) {
+    var s = readStore();
+    if (to === journey) return;
+    if (displaced) s.drafts[journey] = displaced; else delete s.drafts[journey];
+    displaced = s.drafts[to] || null;
+    journey = to;
+    writeStore(s);
+  }
+  function resetForm(to) {
+    form.reset();
+    form.querySelector('[data-ncq-chosen]').hidden = true;
+    form.querySelector('#ncq-cat').value = to;
+    journey = to; from = ''; displaced = null; ref = ''; wasSent = false; inkPicked = colorPicked = false; menu = null; dropLogoQuiet();
+    overlay.querySelector('[data-ncq-kept]').hidden = true;
+    setMenu(to); sync();
+  }
+  // throw this order away and begin a new one
+  function freshForm(to) {
+    var s = readStore(); delete s.drafts[journey]; writeStore(s);
+    resetForm(to || '');
+  }
+  // put a collection's own draft on the form, or a clean form if it has none
+  function enter(to) {
+    if (to !== journey) { resetForm(to); loadDraft(); }
+    var d = readStore().drafts[to];
+    overlay.querySelector('[data-ncq-keptsay]').textContent = wasSent ? 'This is your last request, ' + ref + '. Change it and send again, or start a new one.' : 'We kept what you filled in last time.';
+    overlay.querySelector('[data-ncq-kept]').hidden = !(d && FIELDS.some(function (k) { return typed(k, val(k), to, d.from || CONFIG.occasionFor[to]); }));
+  }
+  // trusted field by field: only text, only known choices, never a past date
   function loadDraft() {
-    var d = null, any = false;
-    try { d = JSON.parse(localStorage.getItem(CONFIG.draftKey) || 'null'); } catch (e) {}
-    if (!d || typeof d !== 'object' || !(Date.now() - d.t < CONFIG.draftDays * 864e5)) { clearDraft(); return false; }
+    var d = readStore().drafts[journey];
+    if (!d) return;
+    if (typeof d.piece === 'string') setMenu(journey, d.piece); // the piece first: it brings its own questions
+    inkPicked = d.ink === true || (d.ink === undefined && !!d.colour);
+    colorPicked = d.tint === true;
     FIELDS.forEach(function (k) {
       var v = d[k];
       if (typeof v !== 'string' || !v) return;
       if (k === 'date' && !(/^\d{4}-\d{2}-\d{2}$/.test(v) && v >= today())) return;
-      var radios = form.querySelectorAll('input[type=radio][name="' + k + '"]'), hit = false;
-      if (radios.length) Array.prototype.forEach.call(radios, function (r) { if (r.value === v) { r.checked = true; hit = true; } });
+      var radios = form.querySelectorAll('input[type=radio][name="' + k + '"]');
+      if (radios.length) Array.prototype.forEach.call(radios, function (r) { if (r.value === v) r.checked = true; });
       else {
         var el = form.querySelector('[name="' + k + '"]');
+        if (!el) return; // a question this menu doesn't ask
         el.value = el.maxLength > 0 ? v.slice(0, el.maxLength) : v;
-        hit = !!el.value;
       }
-      if (hit && TYPED.test(k)) any = true;
     });
-    if (CONFIG.products.some(function (p) { return p.id === d.product; })) { product = d.product; productPicked = true; }
+    if (typeof d.from === 'string') from = d.from;
     // already handed to their email or messages app once: say so, and keep its reference if they send it again
-    if (any && /^NCS-\d{4}-[A-Z2-9]{4}$/.test(d.ref)) {
-      ref = d.ref;
-      wasSent = d.sent === true;
-      if (wasSent) overlay.querySelector('[data-ncq-keptsay]').textContent = 'This is your last request, ' + ref + '. Change it and send again, or start a new one.';
-    }
-    return any;
+    if (/^NCS-\d{4}-[A-Z2-9]{4}$/.test(d.ref)) { ref = d.ref; wasSent = d.sent === true; }
   }
   // everything on the form that follows from another answer
   function sync() {
-    dateLabel(); soonNote(); whereField();
+    dateLabel(); soonNote(); whereField(); if (menu) offerOccasions();
     var apparel = val('category') === 'Personalized Apparel';
     form.querySelector('[data-ncq-app]').hidden = !(apparel && window.NileApparel);
     form.querySelector('[data-ncq-sizes]').hidden = !apparel;
@@ -346,13 +585,7 @@
     box.hidden = !v || /pickup/i.test(v);
     form.querySelector('[data-ncq-wherelabel]').textContent = /Shipping/.test(v) ? 'ZIP code, or city and country' : 'Neighborhood or ZIP code';
   }
-  function freshForm() {
-    form.querySelector('[data-ncq-chosen]').hidden = true;
-    form.reset(); clearDraft(); ref = ''; productPicked = false; wasSent = false;
-    overlay.querySelector('[data-ncq-kept]').hidden = true;
-    sync();
-  }
-
+  function dropLogoQuiet() { logo = logoRaw = null; $('[data-ncq-logoon]').hidden = true; $('[data-ncq-filesay]').textContent = 'Choose a picture'; logoError(''); }
   function build() {
     var style = document.createElement('style');
     style.textContent = CSS;
@@ -364,23 +597,24 @@
     overlay.className = 'ncq-overlay';
     overlay.hidden = true;
     overlay.innerHTML =
-      '<div class="ncq-dialog" role="dialog" aria-modal="true" aria-labelledby="ncq-title">' +
-      ' <div class="ncq-head"><div><p class="ncq-eyebrow">Custom order</p><h2 class="ncq-title" id="ncq-title">Start a custom order</h2></div>' +
+      '<div class="ncq-dialog" role="dialog" aria-modal="true" aria-labelledby="ncq-title"><div class="ncq-scroll">' +
+      ' <div class="ncq-head"><div><p class="ncq-eyebrow">Custom order</p><h2 class="ncq-title" id="ncq-title" tabindex="-1">Start a custom order</h2></div>' +
       '  <button type="button" class="ncq-x" data-ncq-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
       ' <p class="ncq-sub">Tell us a little about your piece and we’ll reply with a design preview and price.</p>' +
       ' <p class="ncq-note" data-ncq-kept style="margin:-6px 0 16px" hidden><span data-ncq-keptsay>We kept what you filled in last time.</span> <button type="button" class="ncq-link" data-ncq-fresh>Start fresh</button></p>' +
       ' <form novalidate>' +
-      '  <div class="ncq-grid">' +
-      '   <fieldset class="ncq-chips ncq-full"><legend>What’s the occasion?</legend>' +
-            (window.NileOccasions ? NileOccasions.offer(CONFIG.occasions) : CONFIG.occasions).map(function (o) { return '<label class="ncq-chip"><input type="radio" name="occasion" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</fieldset>' +
-      '   <div class="ncq-f ncq-full"><label for="ncq-cat">What are you looking for?</label><select id="ncq-cat" name="category" required><option value="">Choose one</option>' +
+      '  <div class="ncq-f ncq-switch"><label for="ncq-cat">Looking for</label><select id="ncq-cat" name="category" required><option value="">Choose one</option>' +
             CONFIG.categories.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select>' +
             '<p class="ncq-note" data-ncq-app hidden>Several sizes, or pajamas? Our apparel form goes size by size. <button type="button" class="ncq-link" data-ncq-toapp>Use it instead</button></p></div>' +
+      '  ' + personalizeHTML() +
+      '  <div class="ncq-details"><h3 class="ncq-pz-h">A few details</h3><div data-ncq-asks style="display:grid;gap:16px"></div>' +
+      '  <div class="ncq-grid">' +
+      '   <fieldset class="ncq-chips ncq-full"><legend data-ncq-occask>What’s the occasion?</legend>' +
+            (window.NileOccasions ? NileOccasions.offer(CONFIG.occasions) : CONFIG.occasions).map(function (o) { return '<label class="ncq-chip"><input type="radio" name="occasion" value="' + esc(o) + '"><span>' + esc(o) + '</span></label>'; }).join('') + '</fieldset>' +
       '   <div class="ncq-f ncq-full" data-ncq-sizes hidden><label for="ncq-sizes">Sizes needed <small>(optional)</small></label><input id="ncq-sizes" name="sizes" type="text" autocomplete="off" maxlength="160" placeholder="e.g. 2 Adult M, 1 Adult XL, 1 Youth S"></div>' +
       '   <div class="ncq-f"><label for="ncq-date"><span data-ncq-datelabel>Event date</span> <small>(or need-by)</small></label><input id="ncq-date" name="date" type="date" min="' + min + '"></div>' +
-      '   <div class="ncq-f"><label for="ncq-qty">Quantity or guests <small>(optional)</small></label><input id="ncq-qty" name="qty" type="number" inputmode="numeric" min="1" max="5000" placeholder="e.g. 1, 25, 120"></div>' +
+      '   <div class="ncq-f"><label for="ncq-qty"><span data-ncq-qtyask>How many?</span> <small>(optional)</small></label><input id="ncq-qty" name="qty" type="number" inputmode="numeric" min="1" max="5000" placeholder="e.g. 1, 25, 120"></div>' +
       '   <p class="ncq-note ncq-full" data-ncq-soon role="status" style="margin:0" hidden></p>' +
-      '   ' + personalizeHTML() +
       '   <div class="ncq-f ncq-full"><label for="ncq-notes">Anything else? <small>(optional)</small></label><textarea id="ncq-notes" name="notes" maxlength="2000" placeholder="Theme, wording for more pieces, or a design you loved. Anything that helps us picture it."></textarea></div>' +
       '   <div class="ncq-f"><label for="ncq-budget">Budget <small>(optional)</small></label>' + pick('ncq-budget', 'budget', CONFIG.budgets) + '</div>' +
       '   <div class="ncq-f"><label for="ncq-delivery">Getting it to you <small>(optional)</small></label>' + pick('ncq-delivery', 'delivery', CONFIG.delivery) + '</div>' +
@@ -389,16 +623,17 @@
       '   <div class="ncq-f"><label for="ncq-contact">Phone or email</label><input id="ncq-contact" name="contact" type="text" autocomplete="email" maxlength="120" required></div>' +
       '   <div class="ncq-f ncq-full"><label for="ncq-found">How did you find us? <small>(optional)</small></label>' + pick('ncq-found', 'found', CONFIG.found) + '</div>' +
       '   <div class="ncq-hp" aria-hidden="true"><label for="ncq-web">Leave empty</label><input id="ncq-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
-      '  </div>' +
+      '  </div></div>' +
       '  <label class="ncq-ok" hidden><input type="checkbox" name="proofed" id="ncq-ok" value="yes"><span>Spelling &amp; preview confirmed<small>I checked every letter above. Randa still sends a design proof before anything is made.</small></span></label>' +
       '  <p class="ncq-err" role="alert"></p>' +
       '  <div class="ncq-actions"><button type="submit" class="ncq-btn" data-via="email">Send by email</button><button type="submit" class="ncq-btn alt" data-via="sms">Send by text</button></div>' +
       '  <p class="ncq-fine">Opens your email or messages app with everything filled in, ready to send.<br>Nothing is made until you approve your design. If it arrives damaged or incorrect, send photos and we’ll make it right.<br>We accept Venmo and Zelle<sup>\u00ae</sup>.</p>' +
       ' </form>' +
-      '</div>';
+      '</div></div>';
     document.body.appendChild(overlay);
 
     dialog = overlay.querySelector('.ncq-dialog');
+    scroller = overlay.querySelector('.ncq-scroll');
     form = overlay.querySelector('form');
 
     overlay.addEventListener('click', function (e) {
@@ -411,8 +646,15 @@
     form.addEventListener('submit', onSubmit);
     form.addEventListener('change', function (e) {
       if (/^(occasion|category|date|delivery)$/.test(e.target.name)) sync();
-      if (e.target.name === 'category' && !productPicked) setProduct(productFor(e.target.value));
-      if (/^(font|colour|accent)$/.test(e.target.name)) { preview(); say(); }
+      var n = e.target.name;
+      if (n === 'category') { moveDraft(e.target.value); setMenu(e.target.value); }
+      if (n === 'piece') { piecePicked = true; setPiece(e.target.value); say(); track('order_piece', { piece: e.target.value, category: menu }); }
+      if (n === 'colour') inkPicked = true;
+      if (n === 'itemcolor') colorPicked = true;
+      if (n === 'accent' && logo && !/photo/.test(e.target.value)) dropLogo();
+      if (/^(font|colour|accent|itemcolor|style|place)$/.test(n)) { preview(); say(); }
+      if (e.target.hasAttribute('data-ncq-file')) takeLogo(e.target.files[0]);
+      if (e.target.hasAttribute('data-ncq-clearbg')) dressLogo();
       saveDraft();
     });
     form.addEventListener('input', saveDraft);
@@ -422,10 +664,10 @@
       if (ok.checked) ok.checked = false; // wording changed: confirm the new spelling again
       preview(); say();
     });
-    form.addEventListener('reset', function () { setTimeout(function () { sync(); productPicked = false; setProduct(productFor(form.querySelector('#ncq-cat').value)); }, 0); });
     form.addEventListener('click', function (e) {
-      var b = e.target.closest('[data-ncq-prod]');
-      if (b) { productPicked = true; setProduct(b.getAttribute('data-ncq-prod')); saveDraft(); }
+      if (e.target.closest('[data-ncq-flip]') && mock) mock.flip();
+      if (e.target.closest('[data-ncq-save]') && mock) savePicture();
+      if (e.target.closest('[data-ncq-nologo]')) { dropLogo(); $('[data-ncq-file]').focus(); }
     });
     // Studio accent is optional: tapping the chosen accent again clears it
     var accWas = null;
@@ -434,23 +676,24 @@
     form.addEventListener('keydown', function (e) { if (e.key === ' ') accDown(e); });
     form.addEventListener('click', function (e) {
       var r = e.target.closest('input[name=accent]');
-      if (r && r === accWas) { r.checked = false; accWas = null; preview(); say(); saveDraft(); }
+      if (r && r === accWas) { r.checked = false; accWas = null; if (logo) dropLogo(); preview(); say(); saveDraft(); }
     });
     overlay.querySelector('[data-ncq-fresh]').addEventListener('click', function () {
-      freshForm(); setProduct(productFor('')); form.querySelector('#ncq-cat').focus();
+      // start this card's order over: its own collection and occasion stay picked
+      freshForm(asked.category);
+      if (asked.occasion) setOccasion(asked.occasion);
+      from = asked.occasion;
+      sync(); form.querySelector('#ncq-cat').focus();
     });
     overlay.querySelector('[data-ncq-change]').addEventListener('click', function () {
       form.querySelector('[data-ncq-chosen]').hidden = true;
-      dialog.scrollTop = 0; form.querySelector('#ncq-cat').focus({ preventScroll: true });
+      scroller.scrollTop = 0; form.querySelector('#ncq-cat').focus({ preventScroll: true });
     });
     overlay.querySelector('[data-ncq-toapp]').addEventListener('click', function () {
       var from = { occasion: val('occasion'), date: val('date'), place: 'order form' };
       lastFocus = null; close();
       window.NileApparel.start(from);
     });
-    if (loadDraft()) overlay.querySelector('[data-ncq-kept]').hidden = false;
-    sync();
-    setProduct(product);
     window.addEventListener('resize', function () { if (isOpen()) preview(); });
     if (window.visualViewport) visualViewport.addEventListener('resize', function () {
       dialog.classList.toggle('ncq-kb', visualViewport.height < window.innerHeight * 0.75);
@@ -480,30 +723,44 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
-  function open(category, date, occasion) {
+  function offered(v) { return Array.prototype.some.call(form.querySelectorAll('input[name=occasion]'), function (r) { return r.value === v; }); }
+
+  // category, occasion: what the card or link stands for. chosen: the visitor picked the occasion themselves (quick start bar)
+  function open(category, date, occasion, chosen) {
     if (!overlay) build();
     if (done) { done.remove(); done = null; form.hidden = overlay.querySelector('.ncq-sub').hidden = false; }
+    if (CONFIG.categories.indexOf(category) < 0) category = '';
+    if (occasion && !offered(occasion)) occasion = CONFIG.occasionFor[category] || ''; // its season has passed
     if (sent) { sent = false; freshForm(); } // the last request was handed to their email or messages app: start clean
+    // a plain "Start an order" button names nothing: carry on with what is there, or with the latest draft
+    enter(category || (journey == null ? readStore().last : journey));
     // back after sending one request, and now tapping something in particular: that's a new order, not a change to the old one
-    if (wasSent && category) freshForm();
+    if (wasSent && category) freshForm(category);
+    asked = { category: category || '', occasion: occasion || '' };
     form.querySelector('#ncq-date').min = today(); // the page may have been left open overnight
     form.querySelector('.ncq-err').textContent = '';
     Array.prototype.forEach.call(form.querySelectorAll('[aria-invalid]'), function (f) { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
-    var sel = form.querySelector('#ncq-cat'), was = sel.value;
-    if (category) {
-      Array.prototype.forEach.call(sel.options, function (o) { if (o.text === category) sel.value = o.text; });
-    }
-    // keep a mockup the buyer picked by hand when a draft is reopened; a different category starts from its own default
-    if (sel.value !== was) productPicked = false;
-    setProduct(productPicked ? product : productFor(sel.value));
+    var sel = form.querySelector('#ncq-cat');
+    setMenu(sel.value);
+    start3d();
     if (date) form.querySelector('#ncq-date').value = date;
-    // a plain "Start an order" button names neither: keep what was already chosen
-    if (occasion || (category && occasion != null)) setOccasion(occasion);
+    // the same card again keeps the occasion the visitor picked; a card for another occasion sets its own
+    if (occasion) {
+      if (chosen || !val('occasion') || occasion !== (from || CONFIG.occasionFor[category])) setOccasion(occasion);
+      from = occasion;
+    }
     sync();
     track('order_form_open', { category: sel.value || 'none' });
-    if (overlay.hidden) lastFocus = document.activeElement;
+    if (overlay.hidden) {
+      lastFocus = document.activeElement;
+      // a link inside the gift box: that box closes now, so come back to the button that opened it
+      var box = lastFocus && lastFocus.closest && lastFocus.closest('dialog[id]');
+      if (box) lastFocus = document.querySelector('[aria-controls="' + box.id + '"]') || lastFocus;
+    }
+    var opening = overlay.hidden;
     clearTimeout(hideTimer);
     overlay.hidden = false;
+    if (opening) scroller.scrollTop = 0; // works only once it is shown
     document.documentElement.classList.add('ncq-open');
     requestAnimationFrame(function () { overlay.classList.add('is-in'); preview(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(preview);
@@ -512,9 +769,15 @@
     chosen.hidden = !ready;
     if (ready) form.querySelector('[data-ncq-chosensay]').textContent = [val('occasion'), sel.value, new Date(date + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })].filter(Boolean).join(' \u00b7 ');
     setTimeout(function () {
-      if (!ready) { form.querySelector('#ncq-cat').focus(); return; }
+      if (!ready) {
+        if (category) { overlay.querySelector('#ncq-title').focus({ preventScroll: true }); return; }
+        // the window is still sliding in: focus without letting the browser scroll it, then bring the field into view ourselves
+        var cat = form.querySelector('#ncq-cat'); cat.focus({ preventScroll: true });
+        scroller.scrollTop += Math.max(0, cat.getBoundingClientRect().bottom + 16 - scroller.getBoundingClientRect().bottom);
+        return;
+      }
       form.querySelector('#ncq-pz-h').focus({ preventScroll: true });
-      dialog.scrollTop += form.querySelector('.ncq-pz').getBoundingClientRect().top - dialog.getBoundingClientRect().top;
+      scroller.scrollTop += form.querySelector('.ncq-pz').getBoundingClientRect().top - scroller.getBoundingClientRect().top;
     }, 60);
   }
 
@@ -525,9 +788,18 @@
     overlay.classList.remove('is-in');
     document.documentElement.classList.remove('ncq-open');
     clearTimeout(hideTimer);
-    hideTimer = setTimeout(function () { overlay.hidden = true; }, 200);
+    hideTimer = setTimeout(function () { overlay.hidden = true; }, 280);
     if (location.hash === '#quote') history.replaceState(null, '', location.pathname + location.search);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  // what was chosen on this menu, in the menu's own words
+  function pieceLines(d) {
+    var p = piece(), m = NileMenus.menus[menu], out = ['Piece: ' + p.name], add = function (k, label) { var v = (d.get(k) || '').trim(); if (v) out.push(label.replace(/\?$/, '') + ': ' + v); };
+    add('itemcolor', p.colorAsk || 'Color'); add('style', p.style ? p.style[0] : ''); if (p.place) add('place', 'Placement');
+    (m.asks || []).forEach(function (a, i) { add('ask' + (i + 1), a[0]); });
+    if (m.text) add('detail', m.text[0]);
+    return out;
   }
 
   function onSubmit(e) {
@@ -566,18 +838,18 @@
       'Order reference: ' + ref,
       '',
       'Occasion: ' + (d.get('occasion') || 'Not set'),
-      'Looking for: ' + d.get('category'),
+      'Looking for: ' + d.get('category')
+    ].concat(pieceLines(d), [
       'Date: ' + dateTxt,
-      'Quantity / guests: ' + (qty || 'N/A')
-    ].concat(d.get('category') === 'Personalized Apparel' ? ['Sizes: ' + ((d.get('sizes') || '').trim() || 'Not set')] : []).concat(l1 || l2 || accent ? [
+      'Quantity: ' + (qty || 'N/A')
+    ]).concat(d.get('category') === 'Personalized Apparel' ? ['Sizes: ' + ((d.get('sizes') || '').trim() || 'Not set')] : []).concat(l1 || l2 || accent ? [
       '',
       '--- Personalization ---',
       'Line 1 (name / initials): ' + (l1 || '-'),
       'Line 2 (date / subtitle): ' + (l2 ? l2 + (CONFIG.line2Price ? ' (' + CONFIG.line2Price + ' add-on)' : '') : '-'),
       'Font: ' + d.get('font'),
-      'Thread / vinyl color: ' + d.get('colour'),
+      'Lettering color: ' + d.get('colour'),
       'Studio accent: ' + (accent || 'None'),
-      'Previewed on: ' + product,
       'Spelling & preview confirmed: ' + (l1 || l2 ? 'Yes' : 'N/A')
     ].concat(accent.indexOf('photo') > -1 ? ['Logo / photo: attached to this message, or I’ll reply with it.'] : []) : []).concat([
       '',
@@ -597,7 +869,7 @@
     window.location.href = link(via);
     sent = true;
     saveDraft(); // in case the phone closes this tab while they are in the other app
-    track('order_request', { form: 'custom', method: via, category: d.get('category'), occasion: d.get('occasion') || 'none', budget: d.get('budget') || 'none', delivery: delivery || 'none', found_us: d.get('found') || 'none' });
+    track('order_request', { form: 'custom', method: via, piece: pieceId, category: d.get('category'), occasion: d.get('occasion') || 'none', budget: d.get('budget') || 'none', delivery: delivery || 'none', found_us: d.get('found') || 'none' });
 
     // "Didn't open?": webmail on a computer, where mailto: often does nothing, and the other app everywhere
     var web = matchMedia('(hover:hover) and (pointer:fine)').matches ? '<a data-ncq-web="gmail" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=' + encodeURIComponent(CONFIG.email) + '&amp;su=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(body) + '">Open it in Gmail<span class="sr-only"> (opens in a new tab)</span></a> or <a data-ncq-web="outlook" target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/mail/0/deeplink/compose?to=' + encodeURIComponent(CONFIG.email) + '&amp;subject=' + encodeURIComponent(subject) + '&amp;body=' + encodeURIComponent(body) + '">Outlook.com<span class="sr-only"> (opens in a new tab)</span></a>, or ' : '';
@@ -615,7 +887,7 @@
       '<p class="ncq-sub ncq-next">Planning with family or friends? <button type="button" class="ncq-share" data-ncq-share>Send them our site</button><br>See our latest pieces on <a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram<span class="sr-only"> (opens in a new tab)</span></a>.</p>' +
       '<div class="ncq-actions"><button type="button" class="ncq-btn" data-ncq-copy>Copy my request</button><button type="button" class="ncq-btn alt" data-ncq-edit>Change something</button></div>' +
       '<p class="ncq-sub" style="margin:14px 0 0"><button type="button" class="ncq-link" data-ncq-close>Close</button></p>';
-    dialog.appendChild(done);
+    scroller.appendChild(done);
     // the submit button just disappeared with the form: move focus into the confirmation so Esc and Tab keep working
     var h = done.querySelector('h3'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
     var sh = done.querySelector('[data-ncq-share]');
@@ -644,7 +916,8 @@
     var a = e.target.closest('[data-quote]');
     if (!a) return;
     e.preventDefault();
-    open(a.getAttribute('data-category'), null, a.getAttribute('data-occasion') || '');
+    var c = a.getAttribute('data-category');
+    open(c, null, a.getAttribute('data-occasion') || CONFIG.occasionFor[c] || '');
   });
 
   // Quick start bar under the hero: carries the chosen category and date into the form
@@ -659,7 +932,7 @@
       if (window.NileApparel) window.NileApparel.start({ occasion: o && o.value, date: d && d.value, place: 'quick start' });
       return;
     }
-    open(c && c.value, d && d.value, o && o.value);
+    open(c && c.value, d && d.value, o && o.value, true);
   });
 
   // #quote opens the form; going Back past #quote closes it again instead of leaving it open over the page

@@ -197,7 +197,8 @@
     },
     function design() {
       var place = PLACEMENTS.filter(function (p) { return S.items.indexOf('Pajamas') > -1 || !/Pajama/.test(p); });
-      return '<fieldset class="nca-set"><legend>Where should the design go? <small>Pick all that apply</small></legend>' + chips('placement', place, S.placement, 'checkbox') + '</fieldset>' +
+      return '<div class="nca-3d" data-nca-3d hidden><div class="nca-3d-stage"></div><p class="nca-hint" data-nca-3dsay></p></div>' +
+        '<fieldset class="nca-set"><legend>Where should the design go? <small>Pick all that apply</small></legend>' + chips('placement', place, S.placement, 'checkbox') + '</fieldset>' +
         field('wording', 'Exact names, wording, ages and initials' + req(), '<textarea id="nca-wording" data-k="wording" maxlength="2000" rows="5" placeholder="Type it exactly as it should print.\nMia – Birthday Girl – 5\nMom of the Birthday Girl">' + esc(S.wording) + '</textarea>', 'Spelling and capitals print exactly as typed.') +
         field('inspiration', 'Inspiration photos or design links <small>(optional)</small>', '<textarea id="nca-inspiration" data-k="inspiration" maxlength="800" rows="2" placeholder="Paste Pinterest or Instagram links. You can also text photos after sending.">' + esc(S.inspiration) + '</textarea>') +
         '<fieldset class="nca-set"><legend>Who will provide the shirts or pajamas?</legend>' + chips('provider', PROVIDERS, S.provider) + '</fieldset>';
@@ -318,7 +319,8 @@
     root.innerHTML =
       '<div class="nca-head"><p class="nca-eyebrow">Personalized T-shirts &amp; Pajamas</p><h2 class="nca-title">Design your custom apparel</h2>' +
       '<ol class="nca-progress" aria-label="Steps">' + STEPS.map(function (n, i) { return '<li class="' + (i < s ? 'done' : i === s ? 'now' : '') + '"' + (i === s ? ' aria-current="step"' : '') + '><button type="button" data-go="' + i + '"' + (i > furthest ? ' disabled' : '') + '><span>' + (i + 1) + '</span><em>' + n + '</em></button></li>'; }).join('') + '</ol></div>' +
-      (back ? '<p class="nca-warn">This is your last order, ' + S.ref + '. Change it and send again, or <button type="button" class="nca-link" data-new>start a new one</button>.</p>' : '') +
+      (back ? '<p class="nca-warn">This is your last order, ' + S.ref + '. Change it and send again, or <button type="button" class="nca-link" data-new>start a new one</button>.' + (kept && !s ? ' <button type="button" class="nca-link" data-resume>Open it</button>' : '') + '</p>'
+        : kept && !s ? '<p class="nca-warn nca-kept"><span>We kept your draft' + (occasionText() ? ': <b>' + esc(occasionText()) + '</b>' : '') + '.</span> <button type="button" class="nca-link" data-resume>Continue draft</button> <button type="button" class="nca-link" data-new>Start fresh</button></p>' : '') +
       '<form class="nca-body" novalidate><h3 class="nca-stepname">' + (s + 1) + '. ' + STEPS[s] + '</h3>' + VIEWS[s]() +
       '<div class="nca-nav">' + (s ? '<button type="button" class="nca-btn ghost" data-back>Back</button>' : '<span></span>') +
       (last ? '<div class="nca-send"><button type="button" class="nca-btn" data-send="email">Send by email</button><button type="button" class="nca-btn alt" data-send="sms">Send by text</button></div>'
@@ -331,14 +333,51 @@
       requestAnimationFrame(function () { requestAnimationFrame(function () { ring.classList.remove('nca-still'); }); });
       if (!orbitDrift) startDrift();
     } else stopDrift(false);
+    if (S.step === 3) show3d();
   }
-  var furthest = 0, swiped = false;
+
+  // ---------- 3D preview on the Design step (nile-mock3d.js, fetched the first time it is needed) ----------
+  var mock = null, mockLoad = null;
+  var CLOTH = [['navy', '#26324d'], ['black', '#26221f'], ['white', '#ffffff'], ['cream', '#efe3cf'], ['ivory', '#f3ead9'], ['beige', '#dfcdb3'], ['tan', '#cfb48f'], ['blush', '#f0c9c2'], ['hot pink', '#d8326a'], ['pink', '#f2b8c6'], ['burgundy', '#6f1f30'], ['maroon', '#6f1f30'], ['red', '#b3242f'],
+    ['light blue', '#a9c8e2'], ['royal blue', '#2c4fa3'], ['baby blue', '#b7d3ea'], ['blue', '#3f6ea8'], ['teal', '#2c7d7c'], ['sage', '#a9b79a'], ['green', '#4c7a54'], ['yellow', '#edc45a'], ['orange', '#df8242'], ['coral', '#ee8672'], ['lilac', '#cdb5dd'], ['lavender', '#c9b8e2'], ['purple', '#6e4b93'], ['gray', '#b3b1b0'], ['grey', '#b3b1b0'], ['brown', '#6b4a35'], ['rose gold', '#c98e80'], ['gold', '#b08d3e'], ['silver', '#a7a9ac']];
+  // "white tees with gold lettering": the first color is the shirt, the one after it the lettering
+  function readColors(t) {
+    var s = ' ' + t.toLowerCase() + ' ', hits = [];
+    CLOTH.slice().sort(function (a, b) { return b[0].length - a[0].length; }).forEach(function (c) { var m = new RegExp('[^a-z]' + c[0] + '[^a-z]').exec(s); if (m) { hits.push([m.index, c[1]]); s = s.slice(0, m.index + 1) + c[0].replace(/./g, '#') + s.slice(m.index + 1 + c[0].length); } });
+    hits.sort(function (a, b) { return a[0] - b[0]; });
+    var cloth = hits[0] ? hits[0][1] : '#ffffff', dark = parseInt(cloth.substr(1, 2), 16) + parseInt(cloth.substr(3, 2), 16) + parseInt(cloth.substr(5, 2), 16) < 330;
+    return { cloth: cloth, ink: hits[1] ? hits[1][1] : dark ? '#ffffff' : '#3b2a1e' };
+  }
+  function show3d() {
+    var box = root.querySelector('[data-nca-3d]');
+    if (!box) return;
+    mockLoad = mockLoad || new Promise(function (ok, no) {
+      if (window.NileMock3D) return ok();
+      var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+    }).then(function () { if (!NileMock3D.can()) throw 0; mock = NileMock3D.create(); mock.fail(function () { var b = root.querySelector('[data-nca-3d]'); if (b) b.hidden = true; mockLoad = Promise.reject(); mockLoad.catch(function () {}); mock = null; }); });
+    mockLoad.then(function () { if (!mock || !root.contains(box)) return; box.hidden = false; box.querySelector('.nca-3d-stage').appendChild(mock.el); paint3d(); }).catch(function () { box.hidden = true; });
+  }
+  function paint3d() {
+    var box = root.querySelector('[data-nca-3d]');
+    if (!mock || !box || box.hidden) return;
+    var lines = S.wording.split('\n').map(function (l) { return l.trim(); }).filter(Boolean), parts = (lines[0] || '').split(/\s+[\u2013\u2014-]\s+/), col = readColors(S.colors), pl = S.placement.join(' ');
+    var id = /robe/i.test(S.style) ? 'robe' : /long-sleeve/i.test(S.style) ? 'sweat' : 'tee', what = id === 'robe' ? 'robe' : S.items.length === 1 && S.items[0] === 'Pajamas' ? 'pajama top' : 'shirt';
+    mock.el.setAttribute('aria-label', '3D preview of your ' + what + '. Use the left and right arrow keys to turn it.');
+    mock.show(id, { line1: (parts[0] || '').slice(0, 24), line2: parts.slice(1).join(' ').slice(0, 24), ghost: 'Your words', ink: col.ink, color: col.cloth, font: { css: '"Jost",system-ui,sans-serif', weight: 500, scale: .9 },
+      place: /Front and back/.test(pl) || (/Back/.test(pl) && /Front|chest/.test(pl)) ? 'Front and back' : /Back/.test(pl) ? 'Back' : /chest/.test(pl) ? 'Small chest design' : 'Front center' }).catch(function () {});
+    box.querySelector('[data-nca-3dsay]').textContent = 'A rough idea of your ' + what + (lines.length > 1 ? ', with your first line on it' : '') + '. Drag to turn. Randa sends the real design for you to approve.';
+  }
+  var furthest = 0, swiped = false, kept = false;   // kept: this visit began with a draft, offered on step 1
+  function begun() { var b = blank(); return Object.keys(b).some(function (k) { return k !== 'step' && JSON.stringify(S[k]) !== JSON.stringify(b[k]); }); }
+  // where a draft was left: the first step that still needs an answer, or the review
+  function leftAt() { var i = 0; while (i < STEPS.length - 1 && validate(i)) i++; errs = {}; return i; }
 
   function go(n) {
     clearTimeout(pending); pending = null;
     n = Math.max(0, Math.min(STEPS.length - 1, n));
     if (n > S.step) { for (var i = S.step; i < n; i++) { if (!validate(i)) { S.step = i; render(); focusErr(); return; } } }
     if (n >= STEPS.length - 1 || n < S.step) returnTo = null;
+    if (n) kept = false;
     errs = {}; S.step = n; furthest = Math.max(furthest, n); save(); render(true);
     track('apparel_step', { step: STEPS[n] });
     scrollTo(root.querySelector('.nca-stepname'));
@@ -480,6 +519,7 @@
     if (e.type === 'input' && (el.type === 'radio' || el.type === 'checkbox')) return;   // handled once, on change
     if (k) {
       S[k] = el.type === 'checkbox' ? el.checked : el.value; save();
+      if (k === 'wording') paint3d();
       if (errs[k] && (el.value || el.checked)) { errs[k] = ''; var p = root.querySelector('#nca-err-' + k); if (p) p.textContent = ''; }
       if (e.type === 'change' && el.type === 'date' && el.value) { render(); advance(root.querySelector('#nca-' + k)); }
       else if (e.type === 'change' && k === 'agree' && el.checked) advance(el);
@@ -487,7 +527,7 @@
     }
     if (el.name === 'occasion') { S.occasion = el.value; errs.occasion = ''; save(); render(); advance(root.querySelector('input[name=occasion]')); return; }
     if (el.name === 'items') { var v = el.value.replace('Personalized ', ''); S.items = ITEMS.filter(function (i) { return i === v ? el.checked : S.items.indexOf(i) > -1; }); errs.items = ''; save(); render(); var f = root.querySelector('#' + el.id); if (f) f.focus({ preventScroll: true }); if (S.items.length) advanceSoon('input[name=items]', S.items.length === ITEMS.length ? 300 : 1200); return; }
-    if (el.name === 'placement') { S.placement = Array.prototype.map.call(root.querySelectorAll('input[name=placement]:checked'), function (i) { return i.value; }); save(); if (S.placement.length) advanceSoon('input[name=placement]', 1400); return; }
+    if (el.name === 'placement') { S.placement = Array.prototype.map.call(root.querySelectorAll('input[name=placement]:checked'), function (i) { return i.value; }); save(); paint3d(); if (S.placement.length) advanceSoon('input[name=placement]', 1400); return; }
     if (['style', 'provider', 'budget', 'delivery'].indexOf(el.name) > -1) {
       S[el.name] = el.value; save();
       if (el.name === 'delivery') { errs.delivery = ''; render(); }
@@ -523,6 +563,7 @@
     }
     if (b.hasAttribute('data-rm')) { delete S.qty[b.getAttribute('data-rm')]; save(); render(); return; }
     if (b.hasAttribute('data-go')) { var to = +b.getAttribute('data-go'); if (b.classList.contains('nca-edit')) { go(to); returnTo = STEPS.length - 1; render(true); } else go(to); return; }
+    if (b.hasAttribute('data-resume')) { var at = leftAt(); if (at) go(at); else { kept = false; render(true); } return; }
     if (b.hasAttribute('data-back')) { returnTo = null; go(S.step - 1); return; }
     if (b.hasAttribute('data-send')) { send(b.getAttribute('data-send')); return; }
     if (b.hasAttribute('data-reopen')) { root.querySelector('.nca-done').hidden = true; root.querySelector('.nca-body').hidden = false; return; }
@@ -533,7 +574,7 @@
     }
     if (b.hasAttribute('data-other')) { resend(/text/.test(b.textContent) ? 'sms' : 'email'); return; }
     if (b.hasAttribute('data-share')) { shareSite(b); return; }
-    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); back = false; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
+    if (b.hasAttribute('data-new')) { clearDraft(); S = blank(); back = kept = false; returnTo = null; errs = {}; furthest = 0; orbitIdx = 0; orbitRot = 0; orbitTouched = false; sizeGroup = -1; render(true); }
   }
 
   var CSS = [
@@ -574,8 +615,11 @@
     '.nca input:not([type=radio]):not([type=checkbox]),.nca textarea{width:100%;min-height:48px;padding:11px 13px;border:1px solid var(--nca-line);border-radius:12px;background:var(--nca-paper);color:var(--nca-ink);font:400 16px var(--nca-sans)}',
     '.nca textarea{min-height:96px;resize:vertical;line-height:1.5}',
     '.nca input:focus,.nca textarea:focus{outline:none;border-color:var(--nca-gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--nca-gold) 22%,transparent)}',
+    '.nca-3d{display:grid;gap:8px}.nca-3d .nca-hint{text-align:center}.nca-3d-stage{position:relative;height:min(330px,44vh);border:1px solid #8fb6d6;border-radius:16px;overflow:hidden;background:radial-gradient(110% 90% at 50% 12%,#fff 0%,#e3edf7 78%)}',
+    '.nca .nm3{position:absolute;inset:0;cursor:grab;touch-action:pan-y;border-radius:15px}.nca .nm3:active{cursor:grabbing}.nca .nm3 canvas{display:block;width:100%;height:100%}.nca .nm3:focus-visible{outline:2px solid var(--nca-gold);outline-offset:-3px}',
     '.nca-hint{margin:0;font-size:13.5px;color:var(--nca-soft)}',
     '.nca-warn{margin:0;padding:10px 14px;border-radius:12px;background:var(--nca-tint);font-size:14px}',
+    '.nca-kept{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline}.nca-kept span{flex:1 1 auto}.nca-kept b{font-weight:500}',
     '.nca-err{margin:0;color:#b4473c;font-size:14px}.nca-err:empty{display:none}',
     '.nca-qty{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--nca-tint)}',
     '.nca-qrow{display:grid;grid-template-columns:minmax(64px,1fr) auto auto auto;align-items:center;gap:6px 14px;padding:6px 0;border-bottom:1px solid var(--nca-line)}',
@@ -647,7 +691,9 @@
   function mount(el) {
     if (el.__nca) return; el.__nca = true; root = el; el.classList.add('nca');
     if (!document.getElementById('nca-css')) { var st = document.createElement('style'); st.id = 'nca-css'; st.textContent = CSS; document.head.appendChild(st); }
-    load(); furthest = S.step; back = !!S.ref;
+    load(); back = !!S.ref;
+    // a returning visitor starts at step 1, with their draft one tap away
+    kept = begun(); furthest = kept ? leftAt() : 0; S.step = 0;
     OCCASIONS.forEach(function (g, i) { if (g[1].indexOf(S.occasion) > -1) { orbitIdx = i; orbitRot = i * 360 / OCCASIONS.length; } });
     render();
     var sx = null;
@@ -701,7 +747,7 @@
     if (from.place) track('apparel_open', { place: from.place });
     var occ = FROM_QUICK[from.occasion] || '', ring = RING[from.occasion];
     // the last order was already handed to their email or messages app: this is a new one
-    if (back || !root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); back = false; returnTo = null; furthest = 0; sizeGroup = -1; }
+    if (back || !root.querySelector('.nca-done').hidden) { clearDraft(); S = blank(); back = kept = false; returnTo = null; furthest = 0; sizeGroup = -1; }
     if (occ) S.occasion = occ;
     if (from.date) S.eventDate = from.date;
     if (from.items) S.items = ITEMS.filter(function (i) { return from.items.indexOf(i) > -1 || S.items.indexOf(i) > -1; });
