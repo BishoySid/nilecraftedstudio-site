@@ -29,7 +29,7 @@
     document.getElementById(k === 'c' ? 'glFeatC' : 'glFeatTop').appendChild(feat);
     if (k === 'c') document.getElementById('Mid').appendChild(tl); else blocks.weddings.appendChild(tl);
     var pil = document.getElementById('glPillars');
-    if (k === 'c') { blocks.gallery.appendChild(pil); pil.open = true; } else { blocks.story.appendChild(pil); pil.open = false; }
+    if (k === 'c') { blocks.gallery.appendChild(pil); pil.open = true; pil.querySelector('summary').tabIndex = -1; } else { blocks.story.appendChild(pil); pil.open = false; }
     document.querySelectorAll('[data-a]').forEach(function (el) { el.innerHTML = el.getAttribute(k === 'a' ? 'data-a' : k === 'c' ? 'data-c' : 'data-bb'); });
     tabL.textContent = L.tabs[0]; tabR.textContent = L.tabs[1];
     document.querySelectorAll('[data-layout]').forEach(function (b) { if (b.tagName === 'BUTTON') b.setAttribute('aria-pressed', b.getAttribute('data-layout') === k); });
@@ -113,4 +113,11 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { document.body.classList.toggle('gl-crest-seen', es[0].isIntersecting && document.body.getAttribute('data-layout') === 'c'); }, { rootMargin: '-76px 0px 0px 0px' }).observe(crest);
   layout('c', true);
   if (location.hash.length > 1) reveal(location.hash.slice(1));
+  // Back and Forward between #shop and #weddings: on a phone the other tab may be showing, so open the right one and go there
+  window.addEventListener('hashchange', function () {
+    var id = location.hash.slice(1), el = id && id !== 'apparel' && document.getElementById(id);
+    if (!el || el.getClientRects().length) return;
+    reveal(id);
+    el.scrollIntoView({ block: 'start' });
+  });
 })();

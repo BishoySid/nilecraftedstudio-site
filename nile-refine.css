@@ -280,3 +280,26 @@ body #shop .cats.ncs-fun .cat::after{transform:none}
 .music-btn:not(.egg-ready) .music-label{display:none}
 html:has(.ncq-overlay.is-in) :is(.music-btn,.lotus-dust){visibility:hidden}
 @media (max-width:699px){.music-btn.egg-ready{left:1px;width:44px;height:57px}.music-btn:not(.egg-ready){left:4px;padding:5px;min-height:44px}}
+
+/* Jan 1, 2027, second pass: small things seen on phones, tablets and computers */
+/* no single word left alone on the last line of a centred text */
+.gl-block>.story,#glPillars .story,#glPillars .pillars span,#faq summary,.contact-sub,.founder-body .eyebrow,.promise{text-wrap:balance}
+/* the eye keeps its size when the line beside it wraps */
+.promise svg{flex:none}
+/* the founder's panel fills its column, level with the gallery beside it */
+@media (min-width:700px){
+  #L2 .gl-block>.founder{flex:1 0 auto;grid-template-rows:1fr auto;row-gap:clamp(20px,2.2vw,30px)}
+  #L2 .founder>.gl-more:not([open]){margin-top:auto}
+}
+@media (min-width:700px) and (max-width:1099px){
+  #L2 .gl-block>.founder{grid-template-rows:1fr auto auto}
+  #L2 .gl-block .founder-portrait{width:min(92%,380px)}
+}
+/* her story keeps clear of the gold frame line when it is open */
+#L2 .founder>.gl-more[open]>:not(summary){margin-inline:clamp(8px,1vw,16px)}
+#L2 .founder>.gl-more[open]>.btn{margin-inline:auto;max-width:calc(100% - 16px);padding-inline:18px;text-wrap:balance}
+/* footer links on two rows sit together */
+@media (min-width:701px){.foot nav{row-gap:0}}
+/* links inside the answers: the line sits under the link's own words (it used to run through the words of the next line) */
+#faq details p a{border-bottom:0;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+.nw-f legend,.nw-fine,.wl-sub{text-wrap:balance}

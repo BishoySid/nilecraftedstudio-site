@@ -107,6 +107,8 @@ a{color:var(--gold);text-underline-offset:4px;text-decoration-thickness:1px}
 .chrono .btn{min-width:88px;min-height:44px;justify-content:center;padding:0 18px;color:var(--cream)}.chrono .btn:hover:not(:disabled){background:#f0cd7222}.chrono .btn:disabled{opacity:.45;cursor:default}
 .run{font:500 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--gold);min-width:4.1em;white-space:nowrap}.run small{font-size:.7em}
 @media (max-width:699px) and (max-aspect-ratio:11/10){.chrono{justify-content:center}.run{font-size:28px}}
+/* tablets held upright: Start and Reset stay side by side under the reading */
+@media (min-width:700px) and (max-width:900px){.chrono .run{flex-basis:100%}}
 /* in the home page's frame: the watch, the time and the chronograph */
 .face,.face body{background:none}.face .works,.face .charms,.face .name,.face .makes,.face .enter,.face .notify,.face .reach,.face .trim{display:none!important}
 .face .words{gap:14px}.face .watch::before{box-shadow:0 calc(var(--d)*.02) calc(var(--d)*.05) #000b}
