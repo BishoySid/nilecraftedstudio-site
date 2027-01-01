@@ -25,7 +25,7 @@
   if (!cx) return;
 
   var W = 0, H = 0, D = 1, split = false, words = [], ready = false;
-  var gx = function () { return W / 2; }, gy = function () { return H * 0.7; };
+  var gx = function () { return W / 2; }, gy = function () { return H * 0.55; };
   // [centre, body, halo] of each ink
   var LIGHT = [['255,253,240', '255,222,150', '255,200,110'], ['255,250,235', '255,196,190', '255,150,170'], ['255,255,250', '255,240,205', '255,220,160']];
   var DEEP = [['214,150,40', '190,128,30', '226,168,70'], ['214,120,120', '196,98,106', '232,150,150'], ['236,184,84', '200,146,50', '240,200,120']];
@@ -97,7 +97,7 @@
     W = cv.width = Math.round(b.width * D); H = cv.height = Math.round(b.height * D);
     split = window.innerWidth >= 700;
     var u = W / 1.52;   // the book's own width
-    words = [lines([['Once upon a time…', 1, 0.25]], u * 0.168), lines([['Explore', 1, 0.17], ['the Portfolio', 1, 0.345]], u * 0.2)];
+    words = [lines([['Once upon a time…', 1, 0.22]], u * 0.16), lines([['Explore', 1, 0.15], ['the Portfolio', 1, 0.315]], u * 0.19)];
     ready = true;
   }
 
@@ -179,7 +179,7 @@
       if (n && !move(p)) continue;
       out.push(p); f = p.l / p.m; a = Math.sin(Math.PI * Math.min(1, f * 1.02));
       if (p.k === 0) { x = p.x; y = p.y; a *= p.star ? 0.55 + 0.45 * Math.sin(p.l * 0.16 + p.p) : 0.9; }
-      else if (p.k === 1) { var rad = W * (0.03 + 0.25 * f * f + p.j); x = gx() + Math.cos(p.a) * rad; y = gy() - H * 0.62 * f + Math.sin(p.a) * rad * 0.2; a *= 0.45 + 0.4 * Math.sin(p.a); }
+      else if (p.k === 1) { var rad = W * (0.03 + 0.25 * f * f + p.j); x = gx() + Math.cos(p.a) * rad; y = gy() - H * 0.5 * f + Math.sin(p.a) * rad * 0.2; a *= 0.45 + 0.4 * Math.sin(p.a); }
       else if (p.k === 2) { x = p.x; y = p.y; a = 1 - f; }
       else { x = p.x; y = p.y; }
       stamp(x, y, p.r * (p.star ? 1 : 1.25), a, p.h, p.star, p.rot);

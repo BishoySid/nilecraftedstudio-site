@@ -51,26 +51,29 @@ body.gl-crest-seen header .brand img{opacity:1!important;width:auto!important;ma
 /* 4 ─ the open storybook at the foot of the gold divider, where the two columns meet (Dec 30 2026: enchanted) */
 /* No logo floats over it any more: pixie dust pours out of the pages and writes "Explore the Portfolio" in the air
    (nile-tale.js draws the dust and the words on .wn-dust). --bw is the book's width; everything around it is set from it. */
-:root{--bw:clamp(250px,20vw,420px);--under:calc(var(--bw)*.98)}
+:root{--bw:clamp(250px,25vw,480px);--side:clamp(250px,20vw,420px);--under:calc(var(--bw)*1.05)}
+/* The book is a sculpted 3D picture (Jan 1 2027): candlelight on the weddings half, daylight on the shop half. nile-leaf.js turns its page. */
 .gl-first{position:relative;padding-bottom:0!important;overflow-x:clip}
 body[data-layout="c"] .gl-first>.gl-col{padding-bottom:var(--under)!important}
 .wn-book{position:absolute;left:50%;bottom:calc(var(--bw)*.03);transform:translateX(-50%);z-index:6;display:block;width:var(--bw);text-decoration:none;color:inherit;border-radius:18px;-webkit-tap-highlight-color:transparent}
-.wn-stage{position:relative;display:block;aspect-ratio:560/520}
+.wn-stage{position:relative;display:block;aspect-ratio:1/1}
 .wn-dust{position:absolute;inset:-8% -26% 0;width:152%;height:108%;z-index:3;pointer-events:none}
-.wn-svg{position:absolute;left:0;bottom:0;width:100%;z-index:2;filter:drop-shadow(0 10px 14px rgba(40,24,16,.35));transition:filter .5s ease-out}
-.wn-halo{position:absolute;left:50%;top:60%;width:125%;aspect-ratio:1.5/1;transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.6),rgba(255,206,130,.2) 50%,rgba(255,200,130,0));animation:wn-pulse 5.2s ease-in-out infinite;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
+.wn-svg,.wn-leaf{position:absolute;left:0;bottom:0;width:100%;height:auto;aspect-ratio:960/691;z-index:2;transition:filter .5s ease-out}
+.wn-leaf{opacity:0}.wn-book.wn-turns .wn-leaf{opacity:1}.wn-book.wn-turns .wn-svg{visibility:hidden}
+.wn-shade{position:absolute;left:-7%;right:-7%;bottom:3.5%;height:15%;z-index:1;background:radial-gradient(closest-side,rgba(20,8,8,.62),rgba(20,8,8,.3) 55%,rgba(20,8,8,0))}
+.wn-halo{position:absolute;left:50%;top:52%;width:130%;aspect-ratio:1.5/1;transform:translate(-50%,-50%);z-index:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,160,.6),rgba(255,206,130,.2) 50%,rgba(255,200,130,0));animation:wn-pulse 5.2s ease-in-out infinite;transition:scale .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes wn-pulse{0%,100%{opacity:.7}50%{opacity:1}}
-.wn-book:hover .wn-svg,.wn-book.wn-go .wn-svg{filter:brightness(1.07) saturate(1.05) drop-shadow(0 -6px 18px rgba(255,214,150,.5)) drop-shadow(0 10px 14px rgba(40,24,16,.35))}
+.wn-book:hover :is(.wn-svg,.wn-leaf),.wn-book.wn-go :is(.wn-svg,.wn-leaf){filter:brightness(1.05)}
 .wn-book:hover .wn-halo{scale:1.08}.wn-book.wn-go .wn-halo{scale:1.5}
 .wn-book:focus-visible{outline:2px solid #c6a65a;outline-offset:6px}
 /* if the canvas can't run, the words are still there */
 .wn-words{position:absolute;left:-10%;right:-10%;top:4%;text-align:center;font:400 calc(var(--bw)*.17)/1 'Pinyon Script',cursive;color:#c6a65a;z-index:3}
 .wn-book.wn-live .wn-words{visibility:hidden}
-@media (max-width:699px){:root{--bw:min(80vw,320px);--under:calc(var(--bw)*1.06)}}
+@media (max-width:699px){:root{--bw:min(80vw,320px);--side:var(--bw);--under:calc(var(--bw)*1.1)}}
 @media (prefers-reduced-motion:reduce){.wn-halo{animation:none}}
 
 /* 4b ─ the wedding side's answer to the shop's gift box: an invitation that opens the gift timeline */
-.wn-invite{position:absolute;left:25%;bottom:calc(var(--bw)*.05);transform:translateX(-50%);z-index:6;width:calc(var(--bw)*.55);text-decoration:none;color:inherit;border-radius:14px}
+.wn-invite{position:absolute;left:25%;bottom:calc(var(--side)*.05);transform:translateX(-50%);z-index:6;width:calc(var(--side)*.55);text-decoration:none;color:inherit;border-radius:14px}
 .wn-invite svg{display:block;width:100%;height:auto;overflow:visible}
 .wi-cap{display:block;text-align:center;white-space:nowrap;font:500 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fbe6b0;margin:0 -40% 2px}
 .wi-cap em{display:block;font:italic 500 19px/1.1 var(--serif);letter-spacing:.01em;text-transform:none;color:#fff6e8;margin-bottom:4px}
@@ -123,7 +126,7 @@ body[data-layout="c"] .gl-first>.gl-line{-webkit-mask:linear-gradient(to bottom,
 @media (prefers-reduced-motion:reduce){#shop .cats.ncs-fun .cat img{animation:none}}
 
 /* 6. Shop gift box: the shop's counterpart to the storybook (opens a lookbook) */
-.wn-gift{position:absolute;left:75%;bottom:calc(var(--bw)*.05);transform:translateX(-50%);z-index:6;width:calc(var(--bw)*.5);padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+.wn-gift{position:absolute;left:75%;bottom:calc(var(--side)*.05);transform:translateX(-50%);z-index:6;width:calc(var(--side)*.5);padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 /* the focus ring goes round the words above the box too, not through them */
 .wn-gift:focus-visible{outline:none}
 .wn-gift:focus-visible::after{content:"";position:absolute;inset:-52px -16px -8px;border:2px solid #9d7f39;border-radius:16px;pointer-events:none}
