@@ -223,7 +223,7 @@
         ['Needed by', fmtDate(S.needBy) + (S.eventDate ? ' · event ' + fmtDate(S.eventDate) : ''), 1], ['Theme', S.theme, 1],
         ['Sizes', breakdown().join('; ') + ' — ' + t.all + ' total', 2], ['Colors', S.colors, 2], ['Style', S.style, 2],
         ['Placement', S.placement.join(', '), 3], ['Wording', S.wording, 3], ['Items from', S.provider, 3],
-        ['Budget', S.budget, 4], ['Delivery', S.delivery + (S.location ? ' · ' + S.location : ''), 4],
+        ['Budget', S.budget, 4], ['Delivery', S.delivery + (goesTo() ? ' · ' + goesTo() : ''), 4],
         ['You', [S.name, S.phone, S.email].join(' · '), 5]
       ].filter(function (r) { return r[1]; });
       return '<dl class="nca-review">' + rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]).replace(/\n/g, '<br>') + '</dd><dd class="nca-ed"><button type="button" class="nca-edit" data-go="' + r[2] + '" aria-label="Edit ' + esc(r[0]) + '">Edit</button></dd></div>'; }).join('') + '</dl>' +
@@ -454,6 +454,8 @@
   }
   function focusErr() { var e = root.querySelector('.nca-err:not(:empty)'); if (e) { var f = e.parentNode.querySelector('input,textarea') || e.previousElementSibling; if (f && f.focus) f.focus(); e.scrollIntoView({ block: 'center', behavior: 'smooth' }); } }
 
+  // where it's going; an address typed before they changed their mind and chose pickup stays out of the order
+  function goesTo() { return /pickup/i.test(S.delivery) ? '' : S.location.trim(); }
   // ---------- send ----------
   function message(ref) {
     var t = totals();
@@ -473,7 +475,7 @@
       'Inspiration: ' + (S.inspiration || 'N/A'),
       'Items provided by: ' + (S.provider || 'N/A'), '',
       'Budget: ' + (S.budget || 'N/A'),
-      'Delivery: ' + S.delivery + (S.location ? ' (' + S.location + ')' : ''), '',
+      'Delivery: ' + S.delivery + (goesTo() ? ' (' + goesTo() + ')' : ''), '',
       'Name: ' + S.name, 'Phone: ' + S.phone, 'Email: ' + S.email,
       'Agreed to Custom Order & Refund Policy: Yes',
       'Seasonal updates: ' + (S.updates ? 'Yes please' : 'No thanks')

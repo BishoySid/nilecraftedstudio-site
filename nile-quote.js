@@ -719,7 +719,8 @@
     });
     if (!list.length) return;
     var first = list[0], last = list[list.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    // the title takes focus when the form opens; it sits before the first button, so going back from it wraps round too
+    if (e.shiftKey && (document.activeElement === first || document.activeElement.id === 'ncq-title')) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 

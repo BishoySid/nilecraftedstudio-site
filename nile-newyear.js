@@ -18,7 +18,7 @@
   var P = [
     { t: 'Float a lotus wish', p: 'One word for the year ahead. Write it, and send it down the Nile.', wish: true },
     { t: 'The gift box', p: 'Lift the lid and see what is inside the Nile Crafted Studio Shop.', a: 'Open the gift box', h: '/#gift-box' },
-    { t: 'Your name, in gold', p: 'Type a name and watch it appear on a sweatshirt, a mug or a sign.', a: 'Try your name', h: '/#gift-order' },
+    { t: 'Your name, in gold', p: 'Type a name and watch it appear on a mug, a tumbler or a gift box.', a: 'Try your name', h: '/#gift-order' },
     { t: 'The golden carriage', p: 'The doors are open. Step inside and plan your wedding gifts.', a: 'Step inside', h: '/#weddings-open' },
     { t: 'The storybook', p: 'Turn the pages of Randa’s work, one chapter at a time.', a: 'Open the book', h: '/storybook.html#open' },
     { t: 'Your date, your timeline', p: 'Add your wedding date and see when to order each piece.', a: 'See my timeline', h: '/#wedding-timeline' },
@@ -67,7 +67,7 @@
     box.querySelector('.ny-art').innerHTML = flower();
     box.querySelector('.ny-days').innerHTML = P.map(function (d, i) {
       var st = state(i);
-      return '<button type="button" class="ny-day ' + st + '" data-p="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="January ' + (i + 1) + ': ' + (st === 'open' ? d.t : st === 'ready' ? 'ready to open' : 'not open yet') + '">Jan<b>' + (i + 1) + '</b></button>';
+      return '<button type="button" class="ny-day ' + st + '" data-p="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="Jan ' + (i + 1) + ': ' + (st === 'open' ? d.t : st === 'ready' ? 'ready to open' : 'not open yet') + '">Jan<b>' + (i + 1) + '</b></button>';
     }).join('');
     box.querySelector('.ny-card').innerHTML = card();
   }
