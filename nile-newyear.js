@@ -67,7 +67,7 @@
     box.querySelector('.ny-art').innerHTML = flower();
     box.querySelector('.ny-days').innerHTML = P.map(function (d, i) {
       var st = state(i);
-      return '<button type="button" class="ny-day ' + st + '" data-p="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="Jan ' + (i + 1) + ': ' + (st === 'open' ? d.t : st === 'ready' ? 'ready to open' : 'not open yet') + '">Jan<b>' + (i + 1) + '</b></button>';
+      return '<button type="button" class="ny-day ' + st + '" data-p="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="Jan ' + (i + 1) + ': ' + (st === 'open' ? d.t : st === 'ready' ? 'ready to open' : 'not open yet') + '">Jan <b>' + (i + 1) + '</b></button>';
     }).join('');
     box.querySelector('.ny-card').innerHTML = card();
   }
