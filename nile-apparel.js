@@ -353,7 +353,7 @@
     if (!box) return;
     mockLoad = mockLoad || new Promise(function (ok, no) {
       if (window.NileMock3D) return ok();
-      var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101b'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
     }).then(function () { if (!NileMock3D.can()) throw 0; mock = NileMock3D.create(); mock.fail(function () { var b = root.querySelector('[data-nca-3d]'); if (b) b.hidden = true; mockLoad = Promise.reject(); mockLoad.catch(function () {}); mock = null; }); });
     mockLoad.then(function () { if (!mock || !root.contains(box)) return; box.hidden = false; box.querySelector('.nca-3d-stage').appendChild(mock.el); paint3d(); }).catch(function () { box.hidden = true; });
   }
@@ -363,7 +363,7 @@
     var lines = S.wording.split('\n').map(function (l) { return l.trim(); }).filter(Boolean), parts = (lines[0] || '').split(/\s+[\u2013\u2014-]\s+/), col = readColors(S.colors), pl = S.placement.join(' ');
     var id = /robe/i.test(S.style) ? 'robe' : /long-sleeve/i.test(S.style) ? 'sweat' : 'tee', what = id === 'robe' ? 'robe' : S.items.length === 1 && S.items[0] === 'Pajamas' ? 'pajama top' : 'shirt';
     mock.el.setAttribute('aria-label', '3D preview of your ' + what + '. Use the left and right arrow keys to turn it.');
-    mock.show(id, { line1: (parts[0] || '').slice(0, 24), line2: parts.slice(1).join(' ').slice(0, 24), ghost: 'Your words', ink: col.ink, color: col.cloth, font: { css: '"Jost",system-ui,sans-serif', weight: 500, scale: .9 },
+    mock.show(id, { line1: (parts[0] || '').slice(0, 24), line2: parts.slice(1).join(' ').slice(0, 24), ghost: 'Your words', guide: true, ink: col.ink, color: col.cloth, font: { css: '"Jost",system-ui,sans-serif', weight: 500, scale: .9 },
       place: /Front and back/.test(pl) || (/Back/.test(pl) && /Front|chest/.test(pl)) ? 'Front and back' : /Back/.test(pl) ? 'Back' : /chest/.test(pl) ? 'Small chest design' : 'Front center' }).catch(function () {});
     box.querySelector('[data-nca-3dsay]').textContent = 'A rough idea of your ' + what + (lines.length > 1 ? ', with your first line on it' : '') + '. Drag to turn. Randa sends the real design for you to approve.';
   }

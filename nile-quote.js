@@ -266,7 +266,7 @@
       '<div class="ncq-pv-btns" data-ncq-3d hidden><button type="button" data-ncq-flip>Turn around</button><button type="button" data-ncq-save>Save picture</button></div></div>' +
       '<div class="ncq-stage is-wait"><div class="ncq-flat" aria-hidden="true"><span data-ncq-mock></span>' +
       '<div class="ncq-zone"><span class="ncq-acc"></span><span class="ncq-t1">Your name</span><span class="ncq-t2"></span></div></div></div>' +
-      '<p class="ncq-pv-tip" data-ncq-3d hidden>Drag to turn. A guide only: you approve Randa\u2019s real design.</p>' +
+      '<p class="ncq-pv-tip" data-ncq-3d hidden>Drag to turn. <span data-ncq-dots>The dotted line is roughly where the design can go. </span>A guide only: you approve Randa\u2019s real design.</p>' +
       '<span class="sr-only" id="ncq-pv-say" aria-live="polite"></span></div>' +
       '<div class="ncq-opts">' +
       '<h3 class="ncq-pz-h" id="ncq-pz-h" tabindex="-1">Personalize it <small>(optional)</small></h3>' +
@@ -291,7 +291,7 @@
   function val(name) { var el = form.querySelector('[name="' + name + '"]' + (form.querySelector('input[type=radio][name="' + name + '"]') ? ':checked' : '')); return el ? el.value.trim() : ''; }
 
   // ---------- one menu per category ----------
-  var ANY = 'Something else', menu = null, pieceId = '', piecePicked = false, inkPicked = false, colorPicked = false, placePicked = false, logo = null, logoRaw = null, mock = null, mockState = '';
+  var ANY = 'Something else', menu = null, pieceId = '', piecePicked = false, inkPicked = false, colorPicked = false, placePicked = false, stylePicked = false, logo = null, logoRaw = null, mock = null, mockState = '';
   function menuFor(category) { return NileMenus.menus[category] ? category : ANY; }
   function piece() { return NileMenus.piece(menu, pieceId); }
   function $(q) { return form.querySelector(q); }
@@ -331,12 +331,13 @@
       $('input[name=piece][value=' + id + ']').checked = true;
       $('[data-ncq-look]').innerHTML =
         (p.colors.length ? swatches('itemcolor', p.colorAsk || 'Color of the ' + p.one, p.colors, has(p.colors.map(function (k) { return k[0]; }), colorPicked ? was.itemcolor : '')) : '') +
-        (p.style ? plain('style', p.style[0], p.style[1], has(p.style[1], was.style)) : '') +
+        (p.style ? plain('style', p.style[0], p.style[1], has(p.style[1], stylePicked ? was.style : '')) : '') +
         (p.place ? plain('place', 'Where should it go?', p.place, has(p.place, placePicked ? was.place : '')) : '');
       $('[data-ncq-l1]').textContent = p.l1[0]; $('#ncq-l1').placeholder = p.l1[1];
       $('[data-ncq-l2]').textContent = p.l2[0]; $('#ncq-l2').placeholder = p.l2[1];
       $('[data-ncq-inkask]').textContent = p.inkAsk || 'Lettering color';
       if (!inkPicked) $('input[name=colour][value="' + (p.ink || 'Gold') + '"]').checked = true;
+      $('[data-ncq-dots]').hidden = id === 'topper' || id === 'elephant'; // cut out, or on the ears: no frame to show
       // flat drawing, for browsers that can't show 3D
       var f = p.flat || (/robe|tee/.test(id) ? 'Crewneck' : 'Sign'), z = byId(CONFIG.products, f).zone, zone = $('.ncq-zone');
       $('[data-ncq-mock]').innerHTML = mock2d(f);
@@ -350,7 +351,7 @@
     if (mockState) return;
     mockState = 'wait';
     var flat = function () { mockState = 'flat'; $('.ncq-stage').classList.remove('is-wait', 'is-3d'); each3d(true); if (mock) { mock.el.remove(); mock = null; } preview(); };
-    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101';
+    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101b';
     s.onerror = flat;
     s.onload = function () {
       if (!window.NileMock3D || !NileMock3D.can()) return flat();
@@ -367,7 +368,7 @@
     mock.el.setAttribute('aria-label', '3D preview of your ' + p.one + '. Use the left and right arrow keys to turn it.');
     return mock.show(pieceId, {
       line1: val('line1'), line2: val('line2'), font: byId(CONFIG.fonts, val('font')), ink: col.hex, logo: logo, ghost: NileMenus.menus[menu].ghost,
-      color: hexOf(p.colors, val('itemcolor')), place: val('place'), style: val('style'),
+      color: hexOf(p.colors, val('itemcolor')), place: val('place'), style: val('style'), guide: true,
       icon: acc ? '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="' + col.hex + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[byId(CONFIG.accents, acc).icon] + '</svg>' : ''
     });
   }
@@ -508,7 +509,7 @@
   // did the visitor add anything, beyond what the card filled in for them?
   function typed(k, v, category, occasion) { return !!v && TYPED.test(k) && !(k === 'category' && v === category) && !(k === 'occasion' && v === occasion); }
   function saveDraft() {
-    var s = readStore(), d = { t: Date.now(), from: from, piece: pieceId, ink: inkPicked, tint: colorPicked, spot: placePicked, ref: ref, sent: sent }, any = piecePicked || colorPicked || placePicked;
+    var s = readStore(), d = { t: Date.now(), from: from, piece: pieceId, ink: inkPicked, tint: colorPicked, spot: placePicked, look: stylePicked, ref: ref, sent: sent }, any = piecePicked || colorPicked || placePicked || stylePicked;
     FIELDS.forEach(function (k) { d[k] = val(k); if (typed(k, d[k], asked.category, from)) any = true; });
     if (any) { s.drafts[journey] = d; s.last = journey; } else delete s.drafts[journey];
     writeStore(s);
@@ -527,7 +528,7 @@
     form.reset();
     form.querySelector('[data-ncq-chosen]').hidden = true;
     form.querySelector('#ncq-cat').value = to;
-    journey = to; from = ''; displaced = null; ref = ''; wasSent = false; inkPicked = colorPicked = placePicked = false; menu = null; dropLogoQuiet();
+    journey = to; from = ''; displaced = null; ref = ''; wasSent = false; inkPicked = colorPicked = placePicked = stylePicked = false; menu = null; dropLogoQuiet();
     overlay.querySelector('[data-ncq-kept]').hidden = true;
     setMenu(to); sync();
   }
@@ -551,6 +552,7 @@
     inkPicked = d.ink === true || (d.ink === undefined && !!d.colour);
     colorPicked = d.tint === true;
     placePicked = d.spot === true;
+    stylePicked = d.look === true;
     FIELDS.forEach(function (k) {
       var v = d[k];
       if (typeof v !== 'string' || !v) return;
@@ -652,6 +654,7 @@
       if (n === 'piece') { piecePicked = true; setPiece(e.target.value); say(); track('order_piece', { piece: e.target.value, category: menu }); }
       if (n === 'colour') inkPicked = true;
       if (n === 'itemcolor') colorPicked = true;
+      if (n === 'style') stylePicked = true;
       if (n === 'place') placePicked = true; // a robe starts on the back; a shirt chosen after it still starts on the front
       if (n === 'accent' && logo && !/photo/.test(e.target.value)) dropLogo();
       if (/^(font|colour|accent|itemcolor|style|place)$/.test(n)) { preview(); say(); }
