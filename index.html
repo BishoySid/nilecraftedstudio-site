@@ -526,7 +526,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
 <link rel="stylesheet" href="nile-countdown.css?v=20270101">
 <link rel="stylesheet" href="nile-welcome.css?v=20261230">
 <link rel="stylesheet" href="nile-watch.css?v=20261231">
-<link rel="stylesheet" href="nile-guestbook.css?v=20261231b">
+<link rel="stylesheet" href="nile-guestbook.css?v=20270101g">
 </head>
 <body data-layout="c" id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -586,6 +586,18 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   <p class="gl-crest-r gl-crest-h"><em>Designed for Your Story</em></p>
 </div>
 <p class="gl-crest-what">Custom apparel, gifts &amp; wedding keepsakes</p>
+<!-- The guest book and suggestions, drawn as an open book near the top (Jan 1 2027). Styles: nile-guestbook.css.
+     A lotus opens the suggestion form with that many already picked (nile-welcome.js). -->
+<div class="gt"><div class="gt-book">
+  <section class="gt-pg" aria-labelledby="gtS1" data-guestbook>
+    <div class="gt-say"><p class="gt-eye">We just opened</p><h2 id="gtS1">Sign our guest book</h2><p class="gt-p">Leave the studio a few words, the way guests do at a wedding.</p></div>
+    <div class="gt-do"><p class="gt-ink" aria-hidden="true"><span>Dear Nile Crafted Studio,</span><svg viewBox="0 0 40 52"><path d="M3 50C9 30 17 12 37 2 38 18 28 33 12 38z" fill="#c98b80" stroke="#8a5a3c" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 50C11 33 20 18 33 7M14 31l9-1M19 23l9-2" fill="none" stroke="#8a5a3c" stroke-width="1.2" stroke-linecap="round"/></svg></p><button type="button" class="gt-go" data-guestbook>Sign the book</button></div>
+  </section>
+  <section class="gt-pg" aria-labelledby="gtS2">
+    <div class="gt-say"><p class="gt-eye">How was your visit?</p><h2 id="gtS2">Help us get better</h2><p class="gt-p">Tell us what you loved and what we could improve. Only the studio reads it.</p></div>
+    <div class="gt-do"><div class="gt-lots" role="group" aria-label="Rate your visit"><button type="button" data-fb="1" aria-label="Rate your visit 1 of 5"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></button><button type="button" data-fb="2" aria-label="Rate your visit 2 of 5"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></button><button type="button" data-fb="3" aria-label="Rate your visit 3 of 5"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></button><button type="button" data-fb="4" aria-label="Rate your visit 4 of 5"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></button><button type="button" data-fb="5" aria-label="Rate your visit 5 of 5"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></button></div><button type="button" class="gt-go gt-ghost" data-fb>Make a suggestion</button></div>
+  </section>
+</div></div>
 <div id="glFeatTop"><section class="features" aria-label="Why shop with us">
       <ul class="wrap">
         <li>
@@ -986,16 +998,12 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   </div>
 </div>
 </main>
-<div class="gb-row">
-<section class="gb-side" aria-labelledby="gbS1"><span class="nw-mark"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M0 2C-6-8-5-18 0-25 5-18 6-8 0 2zM0 2C-10-2-16-10-16-18-8-16-3-10 0 2zM0 2C10-2 16-10 16-18 8-16 3-10 0 2zM0 2C-12 2-19-3-22-9-13-10-5-5 0 2zM0 2C12 2 19-3 22-9 13-10 5-5 0 2z"/></svg></span><h2 id="gbS1">Sign our guest book</h2><p>Leave the studio a few words, the way guests do at a wedding.</p><button type="button" class="nw-go" data-guestbook>Open the guest book</button></section>
-<section class="gb-side" aria-labelledby="gbS2"><span class="nw-mark"><svg viewBox="-24 -26 48 32" aria-hidden="true"><path d="M-17 6C-10-8 0-19 17-24 15-9 5 1-9 3M-17 6L4-12M-9 3C-4 3 0 2 3 0M-3-6C0-6 4-7 7-8" fill="none"/></svg></span><h2 id="gbS2">Help us get better</h2><p>Tell us what you loved and what we could improve. Only the studio reads it.</p><button type="button" class="nw-go gb-ghost" data-fb>Make a suggestion</button></section>
-</div>
 
   <footer>
     <div class="wrap foot">
       <a class="brand" href="#top"><img src="logo-main.webp?v=20261213r" srcset="logo-main-480.webp?v=20261227 480w, logo-main.webp?v=20261213r 960w" sizes="240px" alt="Nile Crafted Studio" width="960" height="274" loading="lazy"></a>
       <nav aria-label="Footer">
-        <a href="#shop">Shop</a><a href="#custom-orders">Custom Orders</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#watch">Our Watch</a><a href="#faq">FAQ</a><a href="#policy">Refund Policy</a><a href="privacy.html">Privacy</a><a href="terms.html">Copyright &amp; Terms</a><a href="#contact">Contact</a><a href="studio.html" rel="nofollow">Studio sign-in</a>
+        <a href="#shop">Shop</a><a href="#custom-orders">Custom Orders</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#watch">Our Watch</a><a href="#faq">FAQ</a><a href="#guestbook">Guest Book</a><a href="#top" data-fb>Suggestions</a><a href="#policy">Refund Policy</a><a href="privacy.html">Privacy</a><a href="terms.html">Copyright &amp; Terms</a><a href="#contact">Contact</a><a href="studio.html" rel="nofollow">Studio sign-in</a>
       </nav>
       <div class="foot-contact"><a href="tel:+18624140499">(862) 414-0499</a><a href="mailto:nilecraftedstudio@gmail.com">nilecraftedstudio@gmail.com</a><a href="https://www.instagram.com/nilecraftedstudio/" target="_blank" rel="noopener noreferrer">Instagram @nilecraftedstudio</a></div>
       <p class="foot-pay"><a href="#payment">We accept <b>Venmo</b> <span aria-hidden="true">&middot;</span> <b>Zelle<sup>&reg;</sup></b></a></p>
@@ -1037,7 +1045,7 @@ body[data-layout="c"] .gl-crest{display:flex!important;flex-wrap:wrap;align-item
   <script src="nile-tale.js?v=20270101" defer></script>
   <script src="nile-leaf.js?v=20270101b" defer></script>
   <script src="nile-firebase-config.js?v=20270101m" defer></script>
-  <script src="nile-welcome.js?v=20270101n" defer></script>
+  <script src="nile-welcome.js?v=20270101g" defer></script>
   <script src="nile-members.js?v=20270101n" defer></script>
   <script src="nile-guestbook.js?v=20270101m" defer></script>
 <script src="nile-analytics.js?v=20270101n" defer></script>
