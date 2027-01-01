@@ -129,7 +129,7 @@ footer small{text-wrap:balance}
 /* The music egg steps aside (slides mostly off the edge) while a keyboard-focused control sits underneath it,
    and comes straight back as soon as focus moves on. See nile-polish.js. */
 .music-btn{transition:background .2s,transform .2s,translate .35s ease,opacity .35s ease}
-.music-btn.egg-tuck{translate:calc(100% - 24px) 0;opacity:.6}
+.music-btn.egg-tuck{translate:calc(24px - 100%) 0;opacity:.6}
 @media (prefers-reduced-motion:reduce){.music-btn{transition:none}}
 
 /* Music egg: the "tap for music" ring and glow were made for the old round pill button. On the egg they drew a
@@ -271,3 +271,12 @@ body #shop .cats.ncs-fun .cat::after{transform:none}
 }
 /* 6. Phones: links to Shop and Weddings stop below the fixed header and tabs, so the card's logo shows whole */
 @media (max-width:699px){.gl-first #shop,.gl-first #weddings{scroll-margin-top:168px}}
+
+/* Jan 1, 2027: the music button sits at the bottom LEFT, over the empty corner of the weddings side. At the bottom right it
+   covered the Business & Group Orders card. Where the 3D egg can't show, the gold pill is a small round icon. While the order
+   form is open the button steps out of the way. nile-lotus-egg.js reads the side from here for the gold dust. */
+.music-btn,.music-btn.egg-ready{right:auto;left:6px}
+.music-btn:not(.egg-ready){left:14px;padding:8px}
+.music-btn:not(.egg-ready) .music-label{display:none}
+html:has(.ncq-overlay.is-in) :is(.music-btn,.lotus-dust){visibility:hidden}
+@media (max-width:699px){.music-btn.egg-ready{left:1px;width:44px;height:57px}.music-btn:not(.egg-ready){left:4px;padding:5px;min-height:44px}}

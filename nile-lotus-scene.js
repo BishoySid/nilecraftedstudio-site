@@ -494,7 +494,7 @@ const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').m
 // v28 DANCE: instead of a full turntable spin (which would sweep her train through the hinged back), the couple sway in a slow,
 // gentle turn of +-0.6 rad (8 s) around a pose facing the viewer, so their faces stay in view; still when the music stops.
 /* v34: turned so both faces read in profile */const YAW0=.2,SWAY=.7;let ph=0;couple.rotation.y=YAW0;
-const clock=new T.Clock();let open=0,spd=0,amp=0;const OPEN_T=reduce?1.6:3.6,SWAY_T=2.4;/* v44: seconds for a full open / for the dance to fade in or out */const full=Math.PI*2/(reduce?16:8);
+const clock=new T.Clock();let open=0,spd=0,amp=0;const OPEN_T=reduce?1.6:3.6,CLOSE_T=1.5,SWAY_T=2.4;/* v44: seconds for a full open / for the dance to fade in or out */const full=Math.PI*2/(reduce?16:8);
 // PERFORMANCE (v26): couple mesh quadric-decimated 187k->94k tris (decimate.py); small bead/pearl/petal spheres and fine scroll tubes use fewer segments.
 // v42 hinge: gold pin with five knuckles alternating between the halves, end caps, and a slim gold column down the pin's line to the base dome
 (function(){const PZ=PIVOT.z,y0=EY+A-.2;
@@ -556,11 +556,11 @@ function loop(){raf=0;const dt=Math.min(clock.getDelta(),.05);
  // v44 SMOOTH MOTION: open/close is a constant-rate progress eased with smoothstep (starts and stops with zero speed, reverses cleanly mid-way);
  // the dance amplitude fades in after the halves are open and fades out back to the rest pose before they close.
  const ss=x=>x*x*(3-2*x),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
- open=clamp(open+clamp((playing||amp>0?1:0)-open,-dt/OPEN_T,dt/OPEN_T),0,1);const e=ss(open);
+ /* Jan 1, 2027: closes the moment the music is turned off */open=clamp(open+clamp((playing?1:0)-open,-dt/CLOSE_T,dt/OPEN_T),0,1);const e=ss(open);
  const le=ss(clamp(open/.42,0,1)),he=ss(clamp((open-.28)/.72,0,1));// leaves lead, halves follow
  cupLeaves.forEach(P=>{P.rotation.x=le*PEEL*(P.userData.k>.9?1:.92);});
  halves.forEach(([h,s])=>{h.quaternion.setFromAxisAngle(_yA,s*he*(window._OA||DOOR));_pv.copy(PIVOT).applyQuaternion(h.quaternion);h.position.set(PIVOT.x-_pv.x,EY,PIVOT.z-_pv.z);});
- amp=clamp(amp+((playing&&open>.92)?dt:-dt)/SWAY_T,0,1);const as=ss(amp);spd=full*Math.min(1,as*2.5);ph+=spd*dt;const SW=SWAY*as;couple.rotation.y=YAW0+SW*Math.sin(ph);couple.rotation.z=.04*as*Math.sin(ph*2);mood(e,spd/full,dt);
+ amp=clamp(amp+(playing&&open>.92?dt/SWAY_T:-dt/.5),0,1);const as=ss(amp);spd=full*Math.min(1,as*2.5);ph+=spd*dt;const SW=SWAY*as;couple.rotation.y=YAW0+SW*Math.sin(ph);couple.rotation.z=.04*as*Math.sin(ph*2);mood(e,spd/full,dt);
  veil.rotation.y=Math.sin(clock.elapsedTime*.9)*.03*(spd/full);
  controls.update();renderer.render(scene,camera);
  if(playing||open>0||amp>0)frames=3;else frames--;
