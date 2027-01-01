@@ -14,6 +14,6 @@ window.NILE_OPENING = {
   until: "2027-02-01T00:00:00-05:00",   // after this, the invitation and the feedback band retire on their own
   apple: true,                          // false hides the Apple button (while only Google is switched on)
   from: "2027-01-01T00:00:00-05:00",
-  door: "2026-12-31T18:00:00-05:00",    // from this moment the real cut opens the site to everyone; earlier ones are rehearsals
+  door: "2027-01-01T00:00:00-05:00",    // from this moment a cut also opens the site to everyone; before it, a cut is the full ceremony and nothing is sent (the site opens by itself at midnight, nile-door.js)
   key: "75f44c0c806bb939215ad4df68bca62b702cd5306aa845f54b3f89d44efdf6cc"
 };
