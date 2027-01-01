@@ -32,7 +32,7 @@
   function check(el) {
     var kb = false;
     try { kb = el.matches(':focus-visible'); } catch (e) { kb = false; }
-    mb.classList.toggle('egg-tuck', kb && el !== mb && !mb.contains(el) && overlaps(el));
+    mb.classList.toggle('egg-tuck', kb && el.tabIndex >= 0 && el !== mb && !mb.contains(el) && overlaps(el));
   }
   document.addEventListener('focusin', function (e) {
     var el = e.target;
