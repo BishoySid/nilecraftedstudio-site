@@ -124,7 +124,9 @@ body[data-layout="c"] .gl-first>.gl-line{-webkit-mask:linear-gradient(to bottom,
 
 /* 6. Shop gift box: the shop's counterpart to the storybook (opens a lookbook) */
 .wn-gift{position:absolute;left:75%;bottom:calc(var(--bw)*.05);transform:translateX(-50%);z-index:6;width:calc(var(--bw)*.5);padding:0;border:0;background:none;cursor:pointer;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
-.wn-gift:focus-visible{outline:2px solid #9d7f39;outline-offset:6px;border-radius:14px}
+/* the focus ring goes round the words above the box too, not through them */
+.wn-gift:focus-visible{outline:none}
+.wn-gift:focus-visible::after{content:"";position:absolute;inset:-52px -16px -8px;border:2px solid #9d7f39;border-radius:16px;pointer-events:none}
 .wg-stage{position:relative;display:block;aspect-ratio:200/170}
 .wg-svg{width:100%;height:100%;display:block;overflow:visible}
 .wg-ink{fill:none;stroke:#2a2220;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
