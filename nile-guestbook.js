@@ -22,8 +22,13 @@
   function api(what, body) {
     if (cfg.demoNotes) return Promise.resolve([]); // the private preview: nothing is sent
     if (!live || !cfg.projectId) return Promise.reject(new Error('off'));
-    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 9000);
-    return fetch((local ? 'http://127.0.0.1:' + cfg.testDb : 'https://firestore.googleapis.com') + '/v1/' + root + what, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: c.signal })
+    return token().then(function (t) { return call(what, body, t); });
+  }
+  function token() { return cfg.checkKey && !local ? import('/nile-fire.js?v=20261231').then(function (m) { return m.token(); }).catch(function () { return ''; }) : Promise.resolve(''); }
+  function call(what, body, pass) {
+    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 9000), h = { 'Content-Type': 'application/json' };
+    if (pass) h['X-Firebase-AppCheck'] = pass;
+    return fetch((local ? 'http://127.0.0.1:' + cfg.testDb : 'https://firestore.googleapis.com') + '/v1/' + root + what, { method: 'POST', headers: h, body: JSON.stringify(body), signal: c.signal })
       .then(function (r) { clearTimeout(t); if (!r.ok) throw new Error(r.status); return r.json(); });
   }
   function save(id, m) { return send('guestbook/' + id, { name: { stringValue: m.name }, message: { stringValue: m.text }, shown: { booleanValue: false } }); }
@@ -70,7 +75,7 @@
       '<label>Your name<input name="who" maxlength="60" autocomplete="name" autocapitalize="words" required></label>' +
       '<label class="gb-hp" aria-hidden="true">Leave this empty<input name="site" tabindex="-1" autocomplete="off"></label>' +
       '<p class="gb-msg" role="alert"></p><button class="gb-go" type="submit">Sign the book</button>' +
-      '<p class="gb-fine">The studio reads each message first, and may then show it here with the name you sign. <a href="privacy.html" style="color:#7f6323">Privacy</a></p>' +
+      '<p class="gb-fine">The studio reads each message first, and may then show it here with the name you sign. <a href="privacy.html" style="color:#7f6323">Privacy</a>. Checked for spam by reCAPTCHA: Google’s <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:#7f6323">Privacy Policy</a> and <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:#7f6323">Terms</a> apply.</p>' +
       '<button type="button" class="gb-alt gb-swap" data-gb="read">Read what others wrote</button></form>';
     $('.gb-f').addEventListener('submit', sign);
   }
