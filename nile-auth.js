@@ -18,6 +18,7 @@ function providerName(user) {
 
 async function record(user, appleName) {
   if (!db) return;
+  try { if (localStorage.getItem('ncs-owner')) return; } catch (e) {} // Bishop and Randa aren't visitors
   await checked();
   const ref = doc(db, 'visitors', user.uid);
   const name = (user.displayName || appleName || '').slice(0, 120);

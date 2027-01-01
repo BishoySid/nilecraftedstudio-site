@@ -1,0 +1,18 @@
+# Copies the website's visitor numbers from Google Analytics into the studio desk (studio.html), once an hour.
+# No password or key is stored: GitHub proves to Google that this is the main branch of this repository.
+# Logs of a public repository are public, so the script never prints a number.
+name: Studio desk numbers
+on:
+  schedule: [{ cron: '23 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: read, id-token: write }
+concurrency: studio-stats
+jobs:
+  copy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - run: node .github/studio-stats.mjs

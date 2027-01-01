@@ -1,7 +1,7 @@
 /* nile-analytics.js · visitor statistics with Google Analytics 4 (free tier; property "Nile Crafted Studio").
    A separate file because the site's security policy blocks inline scripts. To switch it off: empty ID below.
    - Counts only on nilecraftedstudio.com, never on copies or previews.
-   - Counts nothing while the door is closed, and never the studio's own browsers (they hold a door key).
+   - Counts nothing while the door is closed, and never the studio's own browsers (they hold a door key, or signed in at studio.html).
    - Never sends the part of an address after "#", or unknown "?" parameters: private links live there.
    - No advertising features. On a European time zone it stores no cookies. */
 (function () {
@@ -9,7 +9,7 @@
   var ID = 'G-YSGMH8YSYP';
   if (!/^G-[A-Z0-9]{6,}$/.test(ID) || !/^(www\.)?nilecraftedstudio\.com$/.test(location.hostname)) return;
 
-  function keyHolder() { try { return !!localStorage.getItem('ncs-door'); } catch (e) { return false; } }
+  function keyHolder() { try { return !!(localStorage.getItem('ncs-door') || localStorage.getItem('ncs-owner')); } catch (e) { return false; } }
 
   // By time zone: Google's own per-country consent setting refused cookies everywhere when tested.
   function inEurope() {
