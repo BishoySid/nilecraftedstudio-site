@@ -33,8 +33,9 @@
     line2Price: '',
     // weight, scale and caps: how the 3D preview letters it
     fonts: [
-      { id: 'Script', css: '"Pinyon Script",cursive', note: 'flowing', weight: 400, scale: 1.25 },
-      { id: 'Serif', css: '"Cormorant Garamond",Georgia,serif', note: 'classic', weight: 600, scale: 1.1 },
+      { id: 'Script', css: '"Pinyon Script",cursive', note: 'flowing', weight: 400, scale: 1.25, thin: .022 },
+      { id: 'Brush script', css: '"Pacifico","Pinyon Script",cursive', note: 'bold and rounded', weight: 400, scale: .86 },
+      { id: 'Serif', css: '"Cormorant Garamond",Georgia,serif', note: 'classic', weight: 600, scale: 1.1, thin: .008 },
       { id: 'Bold sans', css: '"Jost",system-ui,sans-serif', note: 'modern', weight: 500, scale: .8, caps: true }
     ],
     colours: [
@@ -42,8 +43,12 @@
       { id: 'Rose gold', hex: '#c98e80' },
       { id: 'Espresso', hex: '#3b2a1e' },
       { id: 'Black', hex: '#1d1a18' },
-      { id: 'White', hex: '#ffffff' }
+      { id: 'White', hex: '#ffffff' },
+      { id: 'Soft pink', hex: '#f2b8c2' },
+      { id: 'Bright blue', hex: '#3f9be8' }
     ],
+    // the line around the letters, as on the studio's zip pouches
+    finishes: ['Plain', 'Outlined'],
     accents: [
       { id: 'Floral monogram', icon: 'floral' },
       { id: 'Minimalist crest', icon: 'crest' },
@@ -148,6 +153,7 @@
     '.ncq-count.is-near{color:#a2582f}',
     '.ncq-price{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:999px;background:#f3e6c9;color:#6b531c;font-size:12px;font-weight:500}',
     '.ncq-chips.sm span{min-height:40px;padding:6px 13px;font-size:14px}',
+    '.ncq-chips .f-Brush{font-family:"Pacifico","Pinyon Script",cursive;font-weight:400;font-size:16px;line-height:1.3}',
     '.ncq-chips .f-Script{font-family:"Pinyon Script",cursive;font-size:21px}',
     '.ncq-chips .f-Serif{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-weight:600}',
     '.ncq-chips .f-Bold{font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:13px}',
@@ -277,6 +283,7 @@
       '<input id="ncq-l2" name="line2" type="text" maxlength="' + c.line2Max + '" autocomplete="off" spellcheck="true" aria-describedby="ncq-l2-c"></div>' +
       chipGroup('font', 'Font style', c.fonts, 'Serif', '', function (f) { return '<b class="f-' + f.id.split(' ')[0] + '">' + esc(f.id) + '</b>'; }) +
       chipGroup('colour', '<span data-ncq-inkask>Lettering color</span>', c.colours, 'Gold', '', function (k) { return '<i style="background:' + k.hex + '"></i>' + esc(k.id); }) +
+      plain('finish', 'Lettering look', c.finishes, 'Plain') +
       '<p class="ncq-hint" data-ncq-faint role="status" hidden></p>' +
       chipGroup('accent', 'Studio accent <small>(optional, tap again to clear)</small>', c.accents, '', '', function (a) { return icon(a.icon) + esc(a.id); }) +
       '<div class="ncq-logo" data-ncq-logo hidden><b id="ncq-logo-h">See your logo or photo on it</b><p>It stays on your device. Attach it to your email or text before you press send, or reply with it later.</p>' +
@@ -351,7 +358,7 @@
     if (mockState) return;
     mockState = 'wait';
     var flat = function () { mockState = 'flat'; $('.ncq-stage').classList.remove('is-wait', 'is-3d'); each3d(true); if (mock) { mock.el.remove(); mock = null; } preview(); };
-    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101c';
+    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270102w';
     s.onerror = flat;
     s.onload = function () {
       if (!window.NileMock3D || !NileMock3D.can()) return flat();
@@ -368,7 +375,7 @@
     mock.el.setAttribute('aria-label', '3D preview of your ' + p.one + '. Use the left and right arrow keys to turn it.');
     return mock.show(pieceId, {
       line1: val('line1'), line2: val('line2'), font: byId(CONFIG.fonts, val('font')), ink: col.hex, logo: logo, ghost: NileMenus.menus[menu].ghost,
-      color: hexOf(p.colors, val('itemcolor')), place: val('place'), style: val('style'), guide: true,
+      color: hexOf(p.colors, val('itemcolor')), place: val('place'), style: val('style'), finish: val('finish'), guide: true,
       icon: acc ? '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 24 24" fill="none" stroke="' + col.hex + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">' + ICONS[byId(CONFIG.accents, acc).icon] + '</svg>' : ''
     });
   }
@@ -376,7 +383,8 @@
   function faint() {
     var p = piece(), el = $('[data-ncq-faint]'), ink = val('colour'), bg = val('itemcolor');
     var lum = function (h) { return [1, 3, 5].reduce(function (a, i, n) { var c = parseInt(h.substr(i, 2), 16) / 255; return a + [.2126, .7152, .0722][n] * (c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); }, 0); };
-    var a = lum(byId(CONFIG.colours, ink).hex), b = lum(hexOf(p.colors, bg)), low = pieceId !== 'topper' && pieceId !== 'glass' && (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 1.45;
+    var a = lum(byId(CONFIG.colours, ink).hex), b = lum(hexOf(p.colors, bg)), low = val('finish') !== 'Outlined' && pieceId !== 'topper' && pieceId !== 'glass' && (Math.max(a, b) + .05) / (Math.min(a, b) + .05) < 1.45;
+    if (pieceId === 'cross' && /^Gold flakes/.test(val('style')) && val('finish') !== 'Outlined' && /gold/i.test(ink)) { low = true; bg = 'gold flakes'; }
     var t = low ? ink + ' lettering is hard to see on ' + (bg ? bg.toLowerCase() : 'white') + '. Try another color.' : '';
     if (el.textContent !== t) el.textContent = t;
     el.hidden = !low;
@@ -445,7 +453,7 @@
     t1.textContent = l1 || NileMenus.menus[menu].ghost || 'Your name'; t1.classList.toggle('is-ph', !l1);
     t2.textContent = l2;
     a.innerHTML = acc ? icon(byId(CONFIG.accents, acc).icon, acc.indexOf('photo') > -1 ? ' stroke-dasharray="2 2"' : '') : '';
-    var h = zone.clientHeight || 60, scale = font.id === 'Script' ? 1.25 : font.id === 'Bold sans' ? 0.8 : 1;
+    var h = zone.clientHeight || 60, scale = font.id === 'Script' ? 1.25 : font.id === 'Bold sans' ? 0.8 : font.id === 'Brush script' ? 0.86 : 1;
     var share = (acc ? 0.62 : 0.78) / (l2 ? 1.55 : 1);
     t1.style.maxWidth = t2.style.maxWidth = zone.clientWidth + 'px';
     fit(t1, h * share * 0.74 * scale, Math.max(9, h * 0.15 * scale));
@@ -484,7 +492,7 @@
   // ---- Unfinished requests, kept in this browser only ----
   // One draft per collection, so a wedding order never shows up inside a business order:
   // { v: 2, last: 'Gifts & Keepsakes', drafts: { 'Gifts & Keepsakes': { t, from, piece, ink, tint, ref, sent, ...fields } } }
-  var FIELDS = ['occasion', 'category', 'itemcolor', 'style', 'place', 'ask1', 'ask2', 'detail', 'sizes', 'date', 'qty', 'line1', 'line2', 'font', 'colour', 'accent', 'notes', 'budget', 'delivery', 'where', 'name', 'contact', 'found'];
+  var FIELDS = ['occasion', 'category', 'itemcolor', 'style', 'place', 'ask1', 'ask2', 'detail', 'sizes', 'date', 'qty', 'line1', 'line2', 'font', 'colour', 'finish', 'accent', 'notes', 'budget', 'delivery', 'where', 'name', 'contact', 'found'];
   var TYPED = /^(occasion|category|ask1|ask2|detail|sizes|date|qty|line1|line2|accent|notes|budget|delivery|where|name|contact)$/;
   var journey = null;                          // the collection whose draft is on the form ('' = none picked yet)
   var from = '';                               // the occasion the card or link asked for, to tell it from one the visitor picked
@@ -657,7 +665,7 @@
       if (n === 'style') stylePicked = true;
       if (n === 'place') placePicked = true; // a robe starts on the back; a shirt chosen after it still starts on the front
       if (n === 'accent' && logo && !/photo/.test(e.target.value)) dropLogo();
-      if (/^(font|colour|accent|itemcolor|style|place)$/.test(n)) { preview(); say(); }
+      if (/^(font|colour|finish|accent|itemcolor|style|place)$/.test(n)) { preview(); say(); }
       if (e.target.hasAttribute('data-ncq-file')) takeLogo(e.target.files[0]);
       if (e.target.hasAttribute('data-ncq-clearbg')) dressLogo();
       saveDraft();
@@ -855,6 +863,7 @@
       'Line 2 (date / subtitle): ' + (l2 ? l2 + (CONFIG.line2Price ? ' (' + CONFIG.line2Price + ' add-on)' : '') : '-'),
       'Font: ' + d.get('font'),
       'Lettering color: ' + d.get('colour'),
+      'Lettering look: ' + d.get('finish'),
       'Studio accent: ' + (accent || 'None'),
       'Spelling & preview confirmed: ' + (l1 || l2 ? 'Yes' : 'N/A')
     ].concat(accent.indexOf('photo') > -1 ? ['Logo / photo: attached to this message, or I’ll reply with it.'] : []) : []).concat([
