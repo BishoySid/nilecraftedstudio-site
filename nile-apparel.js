@@ -353,7 +353,7 @@
     if (!box) return;
     mockLoad = mockLoad || new Promise(function (ok, no) {
       if (window.NileMock3D) return ok();
-      var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101b'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
+      var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101c'; s.onload = ok; s.onerror = no; document.head.appendChild(s);
     }).then(function () { if (!NileMock3D.can()) throw 0; mock = NileMock3D.create(); mock.fail(function () { var b = root.querySelector('[data-nca-3d]'); if (b) b.hidden = true; mockLoad = Promise.reject(); mockLoad.catch(function () {}); mock = null; }); });
     mockLoad.then(function () { if (!mock || !root.contains(box)) return; box.hidden = false; box.querySelector('.nca-3d-stage').appendChild(mock.el); paint3d(); }).catch(function () { box.hidden = true; });
   }

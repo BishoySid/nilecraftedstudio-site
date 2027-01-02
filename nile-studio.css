@@ -39,3 +39,5 @@ summary{min-height:44px;padding-top:10px;color:var(--gold);cursor:pointer}table{
 .reply{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:24px 40px}.form{display:flex;flex-direction:column;gap:14px;align-items:stretch}label{display:flex;flex-direction:column;gap:4px;color:var(--soft)}
 input,select,textarea{width:100%;min-height:46px;padding:9px 12px;border:1px solid #b9a48f;border-radius:8px;background:#fff;color:var(--ink)}textarea{resize:vertical;line-height:1.5}.send{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.two,.reply{grid-template-columns:minmax(0,1fr)}.me span{display:none}.logo img{width:130px}.bar{flex-wrap:nowrap}.me{flex-wrap:nowrap}.plot{height:150px}}
+/* phones: the number of waiting messages stays beside its tab */
+@media (max-width:520px){nav{justify-content:space-around}nav button{flex:0 1 auto;white-space:nowrap}nav b{margin-left:4px}}

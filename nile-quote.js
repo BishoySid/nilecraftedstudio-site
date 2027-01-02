@@ -351,7 +351,7 @@
     if (mockState) return;
     mockState = 'wait';
     var flat = function () { mockState = 'flat'; $('.ncq-stage').classList.remove('is-wait', 'is-3d'); each3d(true); if (mock) { mock.el.remove(); mock = null; } preview(); };
-    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101b';
+    var s = document.createElement('script'); s.src = 'nile-mock3d.js?v=20270101c';
     s.onerror = flat;
     s.onload = function () {
       if (!window.NileMock3D || !NileMock3D.can()) return flat();
