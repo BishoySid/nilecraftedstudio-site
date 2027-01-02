@@ -450,7 +450,8 @@
       var top = mesh(new T.ExtrudeGeometry(sh, { depth: .07, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 2, curveSegments: 20 }), w); top.position.set(0, .5, -.08); g.add(top, at(mesh(new T.CylinderGeometry(.025, .025, .6, 8), w), 0, -.2, -.05));
       [[-.44, .1, '#c98e80', .2], [-.12, .2, '#fbf3ea', .22], [.24, .14, '#d9a79d', .21], [.5, .02, '#fbf3ea', .17], [-.28, -.12, '#fbf3ea', .18], [.16, -.14, '#c98e80', .18]].forEach(function (r, i) { var q = rose(r[2], r[3]); q.position.set(r[0], -.46 + (i % 2) * .05, r[1]); q.rotation.set(.55, i, 0); g.add(q); });
       for (var i = 0; i < 12; i++) { var l = leaf(.17), a = i / 12 * 2 * PI; l.position.set(Math.cos(a) * .66, -.52 - (i % 3) * .03, Math.sin(a) * .3); l.rotation.set(0, -a, .25); g.add(l); }
-      return { g: g, into: g, zones: [{ geo: new T.PlaneGeometry(1.24, .4).translate(0, -.8, .316), px: [1240, 400] }], view: [.34, .12] };
+      g.position.y = -.09; // the cross on top is tall: centre the whole piece and step back a little, so nothing is cut off
+      return { g: group(g), into: g, zones: [{ geo: new T.PlaneGeometry(1.24, .4).translate(0, -.8, .316), px: [1240, 400] }], view: [.34, .12], fit: 1.08 };
     },
     cross: function (s) { // a thick block of resin that stands on its own
       var fl = /Flower/i.test(s.style), gold = /Gold/.test(s.style), silver = /Silver/.test(s.style), white = /fff/i.test(s.color), sh = new T.Shape(), g = group(); crossPath(sh, 1.0);
